@@ -76,8 +76,8 @@ jobs:
           PROD_HTML=$(curl -sSL --fail https://marvel-multiverse-roadmap.vercel.app/)
 
           # Check Title
-          echo "$PROD_HTML" | grep -F "Marvel Multiverse Roadmap: Complete Release-Order Watch List to Avengers: Doomsday (1998-2026)" > /dev/null || {
-            echo "::error::Production homepage title missing or incorrect!"
+          echo "$PROD_HTML" | grep -F "Marvel Multiverse Roadmap: Complete Release-Order Watch List (1998-Present)" > /dev/null || {
+            echo "::error::Homepage roadmap title missing or incorrect!"
             exit 1
           }
 
@@ -87,9 +87,9 @@ jobs:
             exit 1
           }
 
-          # Check Card #122 (Doomsday)
+          # Check the final roadmap card
           echo "$PROD_HTML" | grep -F 'id="title-card-122"' > /dev/null || {
-            echo "::error::Card #122 (Avengers: Doomsday) missing from production HTML!"
+            echo "::error::Final roadmap card (#122) missing from production HTML!"
             exit 1
           }
 

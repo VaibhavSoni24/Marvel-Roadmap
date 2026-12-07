@@ -1,4 +1,4 @@
-# 🎬 Marvel Multiverse Roadmap (1998 - 2026)
+# 🎬 Marvel Multiverse Roadmap (1998 - Present)
 
 [![CI/CD Pipeline](https://github.com/VaibhavSoni24/Marvel-Roadmap/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/VaibhavSoni24/Marvel-Roadmap/actions/workflows/ci-cd.yml)
 [![Vercel Deployment](https://img.shields.io/badge/Deployment-Live-22c55e?style=flat&logo=vercel)](https://marvel-multiverse-roadmap.vercel.app/)
@@ -6,7 +6,7 @@
 [![Contributors](https://img.shields.io/github/contributors/VaibhavSoni24/Marvel-Roadmap?style=flat&logo=github&color=orange)](CONTRIBUTORS.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-> **Complete release-order marathon across MCU, Fox X-Men, Sony Spider-Man, Marvel Television Defenders, and Legacy universes leading to Avengers: Doomsday.**
+> **The complete, continuously updated release-order Marvel watch tracker across MCU, Fox X-Men, Sony Spider-Man, Marvel Television Defenders, and Legacy universes from 1998 to today.**
 >
 > 🌐 **Live Application**: [https://marvel-multiverse-roadmap.vercel.app/](https://marvel-multiverse-roadmap.vercel.app/)
 >
@@ -16,13 +16,17 @@
 
 ## ✨ Features
 
-- **🎯 Exact 122-Item Multiverse Path**: Complete chronological release marathon from *Blade (1998)* through *Spider-Man: (Brand New) Brand New Day (2026)* and *Avengers: Doomsday (December 18, 2026)*.
+- **🎯 Complete 122-Title Marvel Roadmap**: Browse the release-order collection from *Blade (1998)* through the latest listed Marvel releases, including upcoming titles.
 - **📝 Contextual One-Line Descriptions**: Every single movie and series card includes a concise one-line synopsis detailing what the entry is and its role in the Marvel Multiverse.
 - **📊 Interactive Sticky HUD Rail**:
   - **LEFT**: Live watch hours & minutes remaining across unwatched & unskipped titles.
-  - **PACE**: Calculated hours/day needed to finish before *Avengers: Doomsday* premiere.
+  - **PACE**: Calculated hours/day pace tracker to finish before the latest scheduled upcoming release.
   - **SKIPPED**: Live watch time of skipped titles, omitted from remaining watch time and pace calculations.
   - **DONE**: Live completion counter (`x/122`) with real-time percentage and progress bar.
+- **🔒 Unreleased Title Lock & Re-release Watch-Time Rule**:
+  - Upcoming releases whose date has not arrived yet are automatically locked from being marked as watched until release day.
+  - Theatrical re-releases and extended cuts (e.g., *Avengers: Endgame Encore*, *Spider-Man: (Brand New) Brand New Day*) track only the duration of newly added scenes and post-credits stingers so total watch time is never double-counted.
+- **🕒 Transparent Last Updated Stamp**: Header and footer pills display the exact dataset update date (`DD|MM|YYYY`).
 - **🎨 Dynamic Ambient Landscape Backdrop**:
   - Full-screen high-definition backdrop automatically transitions as you scroll or hover over movie cards.
   - Dark cinematic vignette preserves high contrast and legibility.
@@ -52,7 +56,7 @@
   - Quick chips with exact dataset counts: **All (122)**, **MCU (65)**, **Fox (18)**, **Defenders (16)**, **Sony (13)**, and **Legacy (10)**.
   - Status filters: **All**, **Remaining**, **Watched**, and **Skipped**.
 - **🚀 One-Click "Continue" & "Go to Bottom" Navigation**:
-  - Instant navigation to either your next unwatched milestone or directly to the final multiverse milestone (*Avengers: Doomsday*).
+  - Instant navigation to either your next unwatched milestone or directly to the latest title on the roadmap.
 - **📱 Responsive Multi-Device Architecture**:
   - Engineered for clean presentation across all screen sizes: ultra-compact phones (320px-360px), modern iOS & Android devices (375px-430px), tablets (768px-1024px), up to 4K desktop screens.
   - Features zero horizontal overflow, touch-friendly 33px uniform action buttons, iOS safe-area insets, and aspect-ratio constrained tablet cards.
@@ -185,7 +189,7 @@ For detailed contribution breakdowns, PR links, and milestones, please see [CONT
 
 ## 📽️ Multiverse Scope (122 Titles)
 
-- **Marvel Cinematic Universe (65 titles)**: Phases 1 through 6, including *Avengers: Endgame Encore* (new scenes bridge), *VisionQuest*, *Spider-Man: (Brand New) Brand New Day*, culminating in *Avengers: Doomsday (December 18, 2026)*.
+- **Marvel Cinematic Universe (65 titles)**: Phases 1 through 6 from *Iron Man (2008)* to the latest theatrical and streaming releases (including *Avengers: Endgame Encore* and *Spider-Man: (Brand New) Brand New Day*).
 - **Fox X-Men & Fantastic Four (18 titles)**: *X-Men 1-3, First Class, Days of Future Past, Apocalypse, Logan, Deadpool 1 & 2, Dark Phoenix, The New Mutants, Fantastic Four*.
 - **Marvel Television Defenders Saga (16 titles)**: *Daredevil, Jessica Jones, Luke Cage, Iron Fist, The Defenders, The Punisher*.
 - **Sony's Spider-Man Universes (13 titles)**: *Sam Raimi Trilogy, The Amazing Spider-Man 1 & 2, Into/Across the Spider-Verse, Venom 1-3, Morbius, Madame Web, Kraven the Hunter*.

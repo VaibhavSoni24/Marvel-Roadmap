@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you reference, use, or build upon this roadmap, dataset, or watch-time calculations in your project or academic research, please cite it as below."
-title: "Marvel Multiverse Roadmap: Complete Release-Order Watch List to Avengers: Doomsday (1998-2026)"
+title: "Marvel Multiverse Roadmap: Complete Release-Order Watch List (1998-Present)"
 authors:
   - family-names: "Soni"
     given-names: "Vaibhav"
@@ -21,4 +21,4 @@ keywords:
   - "timeline"
   - "responsive-design"
   - "streaming-guide"
-abstract: "An interactive, curated release-order marathon guide and pace calculator spanning 122 canonical and multiverse Marvel titles across MCU, Fox X-Men, Sony Spider-Verse, Marvel Television Defenders, and Legacy classics leading up to Avengers: Doomsday (December 18, 2026)."
+abstract: "An interactive, curated release-order Marvel watch tracker and pace calculator spanning 122 canonical and multiverse titles across MCU, Fox X-Men, Sony Spider-Verse, Marvel Television Defenders, and Legacy classics up to the present day."

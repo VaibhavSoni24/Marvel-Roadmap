@@ -1,6 +1,6 @@
 # 🌟 Marvel Multiverse Roadmap Contributors
 
-Thank you to everyone who has contributed to making the **Marvel Multiverse Roadmap** the definitive release-order marathon guide leading to *Avengers: Doomsday (2026)*.
+Thank you to everyone who has contributed to making the **Marvel Multiverse Roadmap** the complete release-order Marvel watch tracker from 1998 to today.
 
 This project is built and maintained by open-source contributors who dedicate their time to curating data, building features, fixing bugs, and improving the fan marathon experience.
 

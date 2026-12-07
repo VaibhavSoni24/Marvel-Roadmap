@@ -2,7 +2,7 @@
 
 Welcome to the official documentation and reference wiki for the **Marvel Multiverse Roadmap**!
 
-The Marvel Multiverse Roadmap is the definitive interactive release-order marathon guide spanning **122 canonical and multiverse titles** across 28 years (1998-2026), leading up to the historic theatrical premiere of **Avengers: Doomsday** on **December 18, 2026**.
+The Marvel Multiverse Roadmap is a complete, continuously maintained release-order guide and watch tracker for **122 canonical and multiverse titles** across 28 years (1998-Present), with filters, runtimes, trailers, and personal progress tracking.
 
 🌐 **Live Web Application**: [https://marvel-multiverse-roadmap.vercel.app/](https://marvel-multiverse-roadmap.vercel.app/)  
 📂 **Source Code Repository**: [https://github.com/VaibhavSoni24/Marvel-Roadmap](https://github.com/VaibhavSoni24/Marvel-Roadmap)
@@ -15,7 +15,7 @@ Explore the dedicated guides in this wiki:
 
 ### 1. Marathon & Watch Order Strategy
 * **[Watch Order Philosophy](Watch-Order-Philosophy)**: Why pure release order preserves narrative shock, post-credits reveals, and character debuts better than in-universe chronological order.
-* **[Marathon Calculator & Pace Guide](Marathon-Calculator-and-Pace)**: How the daily watch pace formula works, how skipped titles are calculated, and how to reach the Doomsday premiere on schedule.
+* **[Marathon Calculator & Pace Guide](Marathon-Calculator-and-Pace)**: How daily watch pace is calculated against the latest scheduled release and how skipped titles affect remaining time.
 
 ### 2. Multiverse Timelines & Universes
 * **[Fox X-Men Timeline Guide](Fox-X-Men-Timeline)**: How *X-Men (2000)*, *First Class*, *Days of Future Past*, *Logan*, and *Deadpool* weave into the overarching Multiverse.
@@ -30,16 +30,15 @@ Explore the dedicated guides in this wiki:
 
 ```text
 Total Multiverse Titles:     122
-Total Marathon Watch Time:   ~428 Hours, 31 Minutes
-Target Premiere Date:        December 18, 2026 (Avengers: Doomsday)
-Date Range:                  August 1998 (Blade) to December 2026
+Total Watch Time:            ~426 Hours, 09 Minutes
+Date Range:                  August 1998 (Blade) to Present
 ```
 
 ### Universe Breakdown
 
-| Universe / Franchise | Number of Titles | Earliest Title | Latest Title |
+| Universe / Franchise | Number of Titles | Earliest Title | Latest Listed Title |
 | :--- | :---: | :--- | :--- |
-| **Marvel Cinematic Universe (MCU)** | **65** | *Iron Man (2008)* | *Avengers: Doomsday (2026)* |
+| **Marvel Cinematic Universe (MCU)** | **65** | *Iron Man (2008)* | *Avengers: Doomsday (upcoming)* |
 | **Fox X-Men & Fantastic Four** | **18** | *X-Men (2000)* | *Deadpool & Wolverine (2024)* |
 | **Marvel Television Defenders Saga** | **16** | *Daredevil S1 (2015)* | *Jessica Jones S3 (2019)* |
 | **Sony's Spider-Man Universes** | **13** | *Spider-Man (2002)* | *Kraven the Hunter (2024)* |

@@ -1,7 +1,7 @@
 {
   "name": "marvel-multiverse-roadmap",
   "version": "1.0.0",
-  "description": "Ultimate Marvel watch order till 2026 leading up to Avengers: Doomsday. Full release-order marathon across MCU, Fox, Sony, Defenders, and Legacy universes.",
+  "description": "A complete Marvel release-order roadmap and watch tracker across MCU, Fox, Sony, Defenders, and Legacy universes, from 1998 through the latest releases.",
   "main": "index.html",
   "scripts": {
     "prerender": "node scripts/prerender.js",
@@ -15,8 +15,8 @@
   "keywords": [
     "marvel",
     "mcu",
-    "doomsday",
-    "avengers-doomsday",
+    "marvel-movies",
+    "marvel-series",
     "watch-order",
     "roadmap",
     "multiverse"
