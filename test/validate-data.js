@@ -119,6 +119,7 @@ check(fs.existsSync(indexHtmlPath), 'index.html must exist');
 const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
 
 check(indexHtml.includes('<title>Marvel Multiverse Roadmap: Complete Watch Tracker (1998-Present)</title>'), 'index.html missing targeted consistent SEO <title>');
+check(indexHtml.includes('src="data/data.js?v=8"'), 'index.html must use the current dataset cache version');
 const ciWorkflowPath = path.resolve(__dirname, '../.github/workflows/ci-cd.yml');
 const ciWorkflow = fs.readFileSync(ciWorkflowPath, 'utf8');
 check(ciWorkflow.includes('Marvel Multiverse Roadmap: Complete Watch Tracker (1998-Present)'), 'CI production smoke test title must match the generated homepage title');
@@ -195,8 +196,11 @@ check(indexHtml.includes('class="last-updated-badge footer-last-updated"'), 'ind
 const c112 = data.find(x => x.id === 112);
 const c119 = data.find(x => x.id === 119);
 const c121 = data.find(x => x.id === 121);
-check(Boolean(c112 && c112.total_watch_time === '2h 04m (Predicted)'), 'Card #112 must label its watch time as predicted');
-check(indexHtml.includes('2h 04m (Predicted)'), 'Card #112 predicted watch time must be present in the generated homepage');
+const c122 = data.find(x => x.id === 122);
+check(Boolean(c112 && c112.total_watch_time === '2h 04m'), 'Card #112 watch time must not carry the predicted label');
+check(!indexHtml.includes('2h 04m (Predicted)'), 'Card #112 predicted label must not appear in the generated homepage');
+check(Boolean(c122 && c122.watch_time === '2h 30m (Predicted)'), 'Card #122 must label its watch time as predicted');
+check(indexHtml.includes('2h 30m (Predicted)'), 'Card #122 predicted watch time must be present in the generated homepage');
 check(Boolean(c119 && c119.runtime_mins === 6 && c119.watch_time === '0h 06m'), 'Card #119 Encore must record only 6m added footage watch time');
 check(Boolean(c119 && /re-release/i.test(c119.description) && c119.description.length <= 125 && !/watch only/i.test(c119.description)), 'Card #119 must have a concise, neutral re-release description');
 check(indexHtml.includes(c119.description), 'Card #119 description must be present in generated HTML and SEO data');

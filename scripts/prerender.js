@@ -402,7 +402,7 @@ html = html.replace(
 
 // Style & Script cache busters
 html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=9');
-html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=7');
+html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=8');
 html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=9');
 
 // Structured data replacement
