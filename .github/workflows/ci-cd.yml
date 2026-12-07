@@ -76,7 +76,7 @@ jobs:
           PROD_HTML=$(curl -sSL --fail https://marvel-multiverse-roadmap.vercel.app/)
 
           # Check Title
-          echo "$PROD_HTML" | grep -F "Marvel Multiverse Roadmap: Complete Release-Order Watch List (1998-Present)" > /dev/null || {
+          echo "$PROD_HTML" | grep -F "Marvel Multiverse Roadmap: Complete Watch Tracker (1998-Present)" > /dev/null || {
             echo "::error::Homepage roadmap title missing or incorrect!"
             exit 1
           }

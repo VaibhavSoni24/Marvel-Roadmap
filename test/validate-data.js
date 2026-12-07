@@ -119,6 +119,9 @@ check(fs.existsSync(indexHtmlPath), 'index.html must exist');
 const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
 
 check(indexHtml.includes('<title>Marvel Multiverse Roadmap: Complete Watch Tracker (1998-Present)</title>'), 'index.html missing targeted consistent SEO <title>');
+const ciWorkflowPath = path.resolve(__dirname, '../.github/workflows/ci-cd.yml');
+const ciWorkflow = fs.readFileSync(ciWorkflowPath, 'utf8');
+check(ciWorkflow.includes('Marvel Multiverse Roadmap: Complete Watch Tracker (1998-Present)'), 'CI production smoke test title must match the generated homepage title');
 check(indexHtml.includes('name="description"'), 'index.html missing meta description');
 check(indexHtml.includes('property="og:title" content="Marvel Multiverse Roadmap: Complete Watch Tracker (1998-Present)"'), 'index.html missing consistent OpenGraph title');
 check(indexHtml.includes('name="twitter:title" content="Marvel Multiverse Roadmap: Complete Watch Tracker (1998-Present)"'), 'index.html missing consistent Twitter title');
