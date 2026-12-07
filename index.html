@@ -55,7 +55,7 @@
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;0,800;0,900;1,700&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="style/style.css?v=10" />
+  <link rel="stylesheet" href="style/style.css?v=11" />
 
   <!-- Structured Data: JSON-LD for Google Rich Results & Carousel -->
   <script type="application/ld+json">
@@ -2394,7 +2394,7 @@
           "name": "What is the Marvel Multiverse Roadmap?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It is a complete release-order guide and personal watch tracker covering 284 Marvel screen productions from Captain America (1944) through the latest releases, organized into seven primary sections: All, Core Timeline, Animation, Shorts & Specials, LEGO & Crossovers, Documentaries & Extras, and Legacy & Archive."
+            "text": "It is a complete release-order guide and personal watch tracker covering 284 Marvel screen productions from Captain America (1944) through the latest releases, organized into seven primary sections: All, Core Timeline (default view), Animation, Shorts & Specials, LEGO & Crossovers, Documentaries & Extras, and Legacy & Archive."
           }
         },
         {
@@ -2402,7 +2402,7 @@
           "name": "How are the seven roadmap sections organized?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "All - Complete Catalogue tracks all 284 productions in chronological release order. Core Timeline (116) focuses on main live-action movies and scripted series; Animation (80) unites animated films, TV series, anime, and Marvel Rising; Shorts & Specials (34) covers One-Shots, web shorts, and Special Presentations; LEGO & Crossovers (8) groups LEGO and franchise crossovers; Documentaries & Extras (9) collects behind-the-scenes specials; and Legacy & Archive (37) preserves vintage serials, TV films, pilots, and motion comics."
+            "text": "Core Timeline (116, selected by default) tracks the main live-action movies and scripted series; All - Complete Catalogue (284) displays every included Marvel screen production in chronological release order; Animation (80) unites animated films, TV series, anime, and Marvel Rising; Shorts & Specials (34) covers One-Shots, web shorts, and Special Presentations; LEGO & Crossovers (8) groups LEGO and franchise crossovers; Documentaries & Extras (9) collects behind-the-scenes specials; and Legacy & Archive (37) preserves vintage serials, TV films, pilots, and motion comics."
           }
         },
         {
@@ -2410,7 +2410,7 @@
           "name": "Do watch-time calculations, Pace, Continue, and Go to Bottom adapt per section?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Selecting any section recalculates the Sticky HUD (LEFT, PACE, SKIPPED, DONE, and progress bar) as well as Continue and Go to Bottom strictly for that section in real time, while All - Complete Catalogue tracks totals across the full dataset."
+            "text": "Yes. Selecting any section recalculates the Sticky HUD (LEFT, PACE, SKIPPED, DONE, and progress bar) as well as Continue and Go to Bottom strictly for that section in real time. Sections with an upcoming scheduled release (such as All and Core Timeline) calculate daily PACE against that future release date; sections without an upcoming scheduled release calculate PACE against December 31 of the current year."
           }
         },
         {
@@ -2527,7 +2527,7 @@
             <circle cx="12" cy="12" r="10"></circle>
             <polyline points="12 6 12 12 16 14"></polyline>
           </svg>
-          <span>Last Updated: <strong class="last-updated-date">07|12|2026</strong></span>
+          <span>Last Updated: <strong class="last-updated-date">08|12|2026</strong></span>
         </div>
       </div>
 
@@ -2538,7 +2538,7 @@
               stroke="currentColor" stroke-width="2.5">
               <polyline points="9 18 15 12 9 6"></polyline>
             </svg></span>
-          <span class="continue-title" id="continueTitle">Captain America (1944 Serial) (1944)</span>
+          <span class="continue-title" id="continueTitle">Blade (1998)</span>
         </button>
 
         <button type="button" class="bottom-pill-btn" id="bottomBtn" title="Jump to latest title on the roadmap">
@@ -2568,8 +2568,8 @@
           <!-- 7 Primary Sections Navigation -->
           <nav class="chips-group chips-group-sections" id="sectionFilters" aria-label="Primary roadmap sections">
             <span class="filter-label">Sections:</span>
-            <button type="button" class="chip-btn section-chip-btn active" data-section="all" title="Every included Marvel screen production in release order">All <span class="section-chip-count">(284)</span></button>
-            <button type="button" class="chip-btn section-chip-btn" data-section="Core Timeline" title="Main live-action movies and scripted TV series">Core Timeline <span class="section-chip-count">(116)</span></button>
+            <button type="button" class="chip-btn section-chip-btn" data-section="all" title="Every included Marvel screen production in release order">All <span class="section-chip-count">(284)</span></button>
+            <button type="button" class="chip-btn section-chip-btn active" data-section="Core Timeline" title="Main live-action movies and scripted TV series">Core Timeline <span class="section-chip-count">(116)</span></button>
             <button type="button" class="chip-btn section-chip-btn" data-section="Animation" title="Animated movies, TV series, anime, Marvel Rising and animated specials">Animation <span class="section-chip-count">(80)</span></button>
             <button type="button" class="chip-btn section-chip-btn" data-section="Shorts & Specials" title="Marvel One-Shots, short films, web series, special presentations and bonus stories">Shorts &amp; Specials <span class="section-chip-count">(34)</span></button>
             <button type="button" class="chip-btn section-chip-btn" data-section="LEGO & Crossovers" title="LEGO Marvel productions and crossovers with other franchises">LEGO &amp; Crossovers <span class="section-chip-count">(8)</span></button>
@@ -2592,19 +2592,19 @@
     <!-- Sticky HUD Progress Rail -->
     <div class="sticky-hud-rail" id="stickyHud" role="region" aria-label="Roadmap progress HUD">
       <div class="sticky-hud-inner">
-        <span class="hud-scope-pill" id="hudScopeLabel" title="Active section for HUD calculations">All - Complete Catalogue</span>
+
 
         <div class="hud-stats-row">
           <div class="hud-stat-item stat-left">
             <span class="hud-stat-label">LEFT</span>
-            <span class="hud-stat-value" id="hudHoursLeft">1780h 29m</span>
+            <span class="hud-stat-value" id="hudHoursLeft">668h 32m</span>
           </div>
 
           <div class="hud-stat-divider"></div>
 
           <div class="hud-stat-item stat-pace">
-            <span class="hud-stat-label" title="Daily watch time needed to finish by the latest scheduled release">PACE</span>
-            <span class="hud-stat-value" id="hudPace">161.9h/d</span>
+            <span class="hud-stat-label" title="Daily watch time needed to finish by the section's latest scheduled release, or December 31 of the current year if none are scheduled">PACE</span>
+            <span class="hud-stat-value" id="hudPace">66.9h/d</span>
           </div>
 
           <div class="hud-stat-divider"></div>
@@ -2620,7 +2620,7 @@
           <div class="hud-stat-item stat-done">
             <span class="hud-stat-label">DONE</span>
             <span class="hud-stat-value">
-              <span id="hudDoneCount">0</span>/<span id="hudTotalCount">284</span>
+              <span id="hudDoneCount">0</span>/<span id="hudTotalCount">116</span>
               <span class="hud-stat-pct" id="hudDonePct">0%</span>
             </span>
           </div>
@@ -38428,7 +38428,7 @@
               </svg>
             </summary>
             <div class="faq-answer">
-              <p>It is a complete release-order guide and personal watch tracker covering 284 Marvel screen productions from Captain America (1944) through the latest releases, organized into seven primary sections: All, Core Timeline, Animation, Shorts & Specials, LEGO & Crossovers, Documentaries & Extras, and Legacy & Archive.</p>
+              <p>It is a complete release-order guide and personal watch tracker covering 284 Marvel screen productions from Captain America (1944) through the latest releases, organized into seven primary sections: All, Core Timeline (default view), Animation, Shorts & Specials, LEGO & Crossovers, Documentaries & Extras, and Legacy & Archive.</p>
             </div>
           </details>
           <details class="faq-item">
@@ -38439,7 +38439,7 @@
               </svg>
             </summary>
             <div class="faq-answer">
-              <p>All - Complete Catalogue tracks all 284 productions in chronological release order. Core Timeline (116) focuses on main live-action movies and scripted series; Animation (80) unites animated films, TV series, anime, and Marvel Rising; Shorts & Specials (34) covers One-Shots, web shorts, and Special Presentations; LEGO & Crossovers (8) groups LEGO and franchise crossovers; Documentaries & Extras (9) collects behind-the-scenes specials; and Legacy & Archive (37) preserves vintage serials, TV films, pilots, and motion comics.</p>
+              <p>Core Timeline (116, selected by default) tracks the main live-action movies and scripted series; All - Complete Catalogue (284) displays every included Marvel screen production in chronological release order; Animation (80) unites animated films, TV series, anime, and Marvel Rising; Shorts & Specials (34) covers One-Shots, web shorts, and Special Presentations; LEGO & Crossovers (8) groups LEGO and franchise crossovers; Documentaries & Extras (9) collects behind-the-scenes specials; and Legacy & Archive (37) preserves vintage serials, TV films, pilots, and motion comics.</p>
             </div>
           </details>
           <details class="faq-item">
@@ -38450,7 +38450,7 @@
               </svg>
             </summary>
             <div class="faq-answer">
-              <p>Yes. Selecting any section recalculates the Sticky HUD (LEFT, PACE, SKIPPED, DONE, and progress bar) as well as Continue and Go to Bottom strictly for that section in real time, while All - Complete Catalogue tracks totals across the full dataset.</p>
+              <p>Yes. Selecting any section recalculates the Sticky HUD (LEFT, PACE, SKIPPED, DONE, and progress bar) as well as Continue and Go to Bottom strictly for that section in real time. Sections with an upcoming scheduled release (such as All and Core Timeline) calculate daily PACE against that future release date; sections without an upcoming scheduled release calculate PACE against December 31 of the current year.</p>
             </div>
           </details>
           <details class="faq-item">
@@ -38511,7 +38511,7 @@
             <circle cx="12" cy="12" r="10"></circle>
             <polyline points="12 6 12 12 16 14"></polyline>
           </svg>
-          <span>Last Updated: <strong class="last-updated-date">07|12|2026</strong></span>
+          <span>Last Updated: <strong class="last-updated-date">08|12|2026</strong></span>
         </div>
         <p class="footer-desc">The complete release-order Marvel screen tracker spanning live-action cinema &amp; series,
           animation, One-Shots &amp; shorts, LEGO crossovers, documentaries, and vintage archives up to today.</p>
@@ -38645,8 +38645,8 @@
   </button>
 
   <!-- Scripts -->
-  <script src="data/data.js?v=9"></script>
-  <script src="scripts/app.js?v=10"></script>
+  <script src="data/data.js?v=10"></script>
+  <script src="scripts/app.js?v=11"></script>
 </body>
 
 </html>

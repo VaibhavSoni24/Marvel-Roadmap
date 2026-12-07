@@ -559,22 +559,6 @@ body {
   max-width: 90%;
 }
 
-.hud-scope-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 11px;
-  border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  color: #e2e8f0;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
 .hud-stats-row {
   display: flex;
   align-items: center;
@@ -1919,14 +1903,6 @@ body {
     padding-top: 12px;
   }
 
-  .sticky-hud-inner {
-    flex-direction: column;
-    gap: 8px;
-    border-radius: var(--radius-lg);
-    padding: 10px 18px;
-    max-width: 96%;
-  }
-
   .timeline-central-rail {
     left: 28px;
   }
@@ -2019,16 +1995,8 @@ body {
   }
 
   .sticky-hud-inner {
-    flex-direction: column;
-    border-radius: var(--radius-lg);
-    padding: 8px 14px;
-    gap: 6px;
-    max-width: 100%;
-  }
-
-  .hud-scope-pill {
-    font-size: 0.65rem;
-    padding: 3px 9px;
+    padding: 6px 14px;
+    gap: 8px;
   }
 
   .timeline-card {

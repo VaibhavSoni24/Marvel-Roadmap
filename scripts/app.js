@@ -1,6 +1,6 @@
 /**
  * Marvel Multiverse Roadmap - Main Application Logic
- * Complete chronological release-order tracker across all Marvel universes (1998-Present).
+ * Complete chronological release-order tracker across all Marvel universes (1944-Present).
  */
 
 (function () {
@@ -11,7 +11,7 @@
   const STORAGE_KEY_SKIPPED = 'marvel_roadmap_skipped_v1';
   const STORAGE_KEY_RATINGS = 'marvel_roadmap_ratings_v1';
   const STORAGE_KEY_MIGRATED_V2 = 'marvel_roadmap_migrated_v2_284';
-  const ASSET_VERSION = 'v=20261207_4';
+  const ASSET_VERSION = 'v=20261208_1';
 
   // Maps legacy v1 IDs (1-122) to chronological v2 IDs (1-284) so returning users keep 100% of progress
   const LEGACY_ID_MAP = {1:37,2:40,3:43,4:44,5:45,6:46,7:47,8:49,9:50,10:51,11:52,12:54,13:56,14:61,15:62,16:63,17:66,18:67,19:70,20:74,21:80,22:86,23:88,24:91,25:94,26:98,27:99,28:105,29:108,30:115,31:122,32:123,33:125,34:127,35:133,36:134,37:135,38:136,39:139,40:141,41:142,42:143,43:144,44:146,45:148,46:153,47:155,48:157,49:159,50:161,51:166,52:167,53:172,54:174,55:175,56:176,57:180,58:181,59:183,60:186,61:187,62:189,63:191,64:194,65:196,66:198,67:199,68:200,69:210,70:215,71:217,72:219,73:220,74:223,75:224,76:225,77:226,78:228,79:229,80:230,81:231,82:232,83:233,84:235,85:236,86:237,87:238,88:239,89:240,90:242,91:245,92:246,93:247,94:248,95:249,96:250,97:252,98:253,99:254,100:255,101:257,102:258,103:259,104:260,105:261,106:262,107:264,108:265,109:266,110:267,111:268,112:269,113:271,114:273,115:274,116:275,117:277,118:279,119:281,120:282,121:283,122:284};
@@ -30,15 +30,17 @@
     return Boolean(item && item.release_date && item.release_date > getLocalTodayIso());
   }
 
-  function getLatestUpcomingReleaseDate(scopeItems) {
+  function getSectionPaceTargetDate(scopeItems) {
     const source = Array.isArray(scopeItems) ? scopeItems : items;
     const today = getLocalTodayIso();
-    return source.reduce((latestDate, item) => {
+    const upcomingRelease = source.reduce((latestDate, item) => {
       if (item.release_date > today && (!latestDate || item.release_date > latestDate)) {
         return item.release_date;
       }
       return latestDate;
     }, null);
+    if (upcomingRelease) return upcomingRelease;
+    return `${new Date().getFullYear()}-12-31`;
   }
 
   // State
@@ -52,7 +54,7 @@
   let watchedSet = new Set();
   let skippedSet = new Set();
   let ratingsMap = {}; // { [id]: number }
-  let activeSection = 'all';
+  let activeSection = 'Core Timeline';
   let activeStatus = 'all';
   let searchQuery = '';
   let activeHeroLayer = 'A';
@@ -79,7 +81,6 @@
   const resetFiltersBtn = document.getElementById('resetFiltersBtn');
 
   // HUD Elements
-  const hudScopeLabel = document.getElementById('hudScopeLabel');
   const hudHoursLeft = document.getElementById('hudHoursLeft');
   const hudPace = document.getElementById('hudPace');
   const hudHoursSkipped = document.getElementById('hudHoursSkipped');
@@ -114,15 +115,21 @@
   function init() {
     loadStorage();
     setupEventListeners();
-    hydrateInitialTimeline();
+    if (activeSection === 'all' && activeStatus === 'all' && !searchQuery) {
+      hydrateInitialTimeline();
+    } else {
+      renderTimeline();
+    }
     updateStats();
     updateContinueButton();
     updateBottomButton();
     startOnlinePresence();
 
-    // Set initial background to #1 or first item
-    if (items.length > 0) {
-      setBackground(items[0].id);
+    // Set initial background to active section's first item
+    const initialSectionItems = getSectionItems();
+    const initialItem = initialSectionItems[0] || items[0];
+    if (initialItem) {
+      setBackground(initialItem.id);
     }
 
     setupIntersectionObserver();
@@ -227,10 +234,6 @@
       }
     });
 
-    if (hudScopeLabel) {
-      hudScopeLabel.textContent = activeSection === 'all' ? 'All - Complete Catalogue' : activeSection;
-    }
-
     // Watch Time Left (unwatched & unskipped only within active section)
     const hours = Math.floor(remainingMinutes / 60);
     const mins = remainingMinutes % 60;
@@ -238,17 +241,20 @@
       hudHoursLeft.textContent = `${hours}h ${mins.toString().padStart(2, '0')}m`;
     }
 
-    // Pace targets the latest scheduled upcoming release within the active section
-    const targetReleaseDate = getLatestUpcomingReleaseDate(sectionItems);
-    const diffDays = targetReleaseDate
+    // Pace targets the latest scheduled upcoming release within the active section,
+    // or December 31 of the current year if the section has no upcoming titles
+    const targetReleaseDate = getSectionPaceTargetDate(sectionItems);
+    const targetYear = parseInt(targetReleaseDate.slice(0, 4), 10);
+    const todayIso = getLocalTodayIso();
+    const diffDays = targetReleaseDate > todayIso
       ? Math.max(1, Math.ceil((new Date(`${targetReleaseDate}T00:00:00`) - new Date()) / (1000 * 60 * 60 * 24)))
-      : null;
+      : Math.max(1, Math.ceil((new Date(`${targetYear}-12-31T00:00:00`) - new Date()) / (1000 * 60 * 60 * 24)));
 
     // Pace (hours/day needed) - based strictly on remaining unskipped watch time
     const hoursLeft = remainingMinutes / 60;
-    const paceHPerDay = diffDays === null ? null : (hoursLeft / diffDays).toFixed(1);
+    const paceHPerDay = (hoursLeft / diffDays).toFixed(1);
     if (hudPace) {
-      hudPace.textContent = paceHPerDay === null ? '--' : `${paceHPerDay}h/d`;
+      hudPace.textContent = `${paceHPerDay}h/d`;
     }
 
     // Skipped Watch Time
@@ -990,10 +996,10 @@ function getWatchProvidersHtml(item) {
       searchInput.value = '';
       searchQuery = '';
       clearSearchBtn.style.display = 'none';
-      activeSection = 'all';
+      activeSection = 'Core Timeline';
       activeStatus = 'all';
       document.querySelectorAll('.chip-btn').forEach(b => {
-        if (b.dataset.section === 'all' || b.dataset.status === 'all') {
+        if (b.dataset.section === 'Core Timeline' || b.dataset.status === 'all') {
           b.classList.add('active');
         } else {
           b.classList.remove('active');

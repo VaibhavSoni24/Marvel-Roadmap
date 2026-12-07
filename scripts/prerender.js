@@ -24,33 +24,37 @@ const categoryCounts = items.reduce((acc, it) => {
   return acc;
 }, {});
 
-// 1. Calculate HUD initial values
+// 1. Calculate HUD initial values (scoped to default section: Core Timeline)
+const DEFAULT_SECTION = 'Core Timeline';
+const defaultSectionItems = items.filter(it => it.category === DEFAULT_SECTION);
+const activeInitialItems = defaultSectionItems.length > 0 ? defaultSectionItems : items;
+const initialTotalCount = activeInitialItems.length;
+
 let totalRuntimeMins = 0;
-items.forEach(it => {
+activeInitialItems.forEach(it => {
   totalRuntimeMins += (it.runtime_mins || 120);
 });
 const totalHours = Math.floor(totalRuntimeMins / 60);
 const totalMins = totalRuntimeMins % 60;
 const hudHoursFormatted = `${totalHours}h ${totalMins.toString().padStart(2, '0')}m`;
 
-const LAST_UPDATED_ISO = '2026-12-07';
-const LAST_UPDATED_DISPLAY = '07|12|2026';
+const LAST_UPDATED_ISO = '2026-12-08';
+const LAST_UPDATED_DISPLAY = '08|12|2026';
 
-const latestUpcomingReleaseDate = items.reduce((latestDate, item) => {
+const latestUpcomingReleaseDate = activeInitialItems.reduce((latestDate, item) => {
   if (item.release_date > LAST_UPDATED_ISO && (!latestDate || item.release_date > latestDate)) {
     return item.release_date;
   }
   return latestDate;
 }, null);
+const targetPaceDate = latestUpcomingReleaseDate || `${LAST_UPDATED_ISO.slice(0, 4)}-12-31`;
 const refDate = new Date(`${LAST_UPDATED_ISO}T00:00:00`);
-const diffDays = latestUpcomingReleaseDate
-  ? Math.max(1, Math.ceil((new Date(`${latestUpcomingReleaseDate}T00:00:00`) - refDate) / (1000 * 60 * 60 * 24)))
-  : null;
-const paceFormatted = diffDays === null ? '--' : `${((totalRuntimeMins / 60) / diffDays).toFixed(1)}h/d`;
+const diffDays = Math.max(1, Math.ceil((new Date(`${targetPaceDate}T00:00:00`) - refDate) / (1000 * 60 * 60 * 24)));
+const paceFormatted = `${((totalRuntimeMins / 60) / diffDays).toFixed(1)}h/d`;
 
 const LOCK_ICON_SVG = `<svg class="watched-lock-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
 
-console.log(`📊 Initial HUD: ${hudHoursFormatted} left, ${paceFormatted} pace, ${items.length} total titles`);
+console.log(`📊 Initial HUD (${DEFAULT_SECTION}): ${hudHoursFormatted} left, ${paceFormatted} pace (target ${targetPaceDate}), ${initialTotalCount} section titles / ${items.length} total`);
 
 // 2. Generate HTML for rating widget
 function getRatingWidgetHtml(itemId, title) {
@@ -236,15 +240,15 @@ const jsonLdItemListElements = items.map(item => ({
 const faqs = [
   {
     q: 'What is the Marvel Multiverse Roadmap?',
-    a: `It is a complete release-order guide and personal watch tracker covering ${totalItems} Marvel screen productions from Captain America (1944) through the latest releases, organized into seven primary sections: All, Core Timeline, Animation, Shorts & Specials, LEGO & Crossovers, Documentaries & Extras, and Legacy & Archive.`
+    a: `It is a complete release-order guide and personal watch tracker covering ${totalItems} Marvel screen productions from Captain America (1944) through the latest releases, organized into seven primary sections: All, Core Timeline (default view), Animation, Shorts & Specials, LEGO & Crossovers, Documentaries & Extras, and Legacy & Archive.`
   },
   {
     q: 'How are the seven roadmap sections organized?',
-    a: `All - Complete Catalogue tracks all ${totalItems} productions in chronological release order. Core Timeline (${categoryCounts['Core Timeline'] || 0}) focuses on main live-action movies and scripted series; Animation (${categoryCounts['Animation'] || 0}) unites animated films, TV series, anime, and Marvel Rising; Shorts & Specials (${categoryCounts['Shorts & Specials'] || 0}) covers One-Shots, web shorts, and Special Presentations; LEGO & Crossovers (${categoryCounts['LEGO & Crossovers'] || 0}) groups LEGO and franchise crossovers; Documentaries & Extras (${categoryCounts['Documentaries & Extras'] || 0}) collects behind-the-scenes specials; and Legacy & Archive (${categoryCounts['Legacy & Archive'] || 0}) preserves vintage serials, TV films, pilots, and motion comics.`
+    a: `Core Timeline (${categoryCounts['Core Timeline'] || 0}, selected by default) tracks the main live-action movies and scripted series; All - Complete Catalogue (${totalItems}) displays every included Marvel screen production in chronological release order; Animation (${categoryCounts['Animation'] || 0}) unites animated films, TV series, anime, and Marvel Rising; Shorts & Specials (${categoryCounts['Shorts & Specials'] || 0}) covers One-Shots, web shorts, and Special Presentations; LEGO & Crossovers (${categoryCounts['LEGO & Crossovers'] || 0}) groups LEGO and franchise crossovers; Documentaries & Extras (${categoryCounts['Documentaries & Extras'] || 0}) collects behind-the-scenes specials; and Legacy & Archive (${categoryCounts['Legacy & Archive'] || 0}) preserves vintage serials, TV films, pilots, and motion comics.`
   },
   {
     q: 'Do watch-time calculations, Pace, Continue, and Go to Bottom adapt per section?',
-    a: 'Yes. Selecting any section recalculates the Sticky HUD (LEFT, PACE, SKIPPED, DONE, and progress bar) as well as Continue and Go to Bottom strictly for that section in real time, while All - Complete Catalogue tracks totals across the full dataset.'
+    a: 'Yes. Selecting any section recalculates the Sticky HUD (LEFT, PACE, SKIPPED, DONE, and progress bar) as well as Continue and Go to Bottom strictly for that section in real time. Sections with an upcoming scheduled release (such as All and Core Timeline) calculate daily PACE against that future release date; sections without an upcoming scheduled release calculate PACE against December 31 of the current year.'
   },
   {
     q: 'What is the best order to watch Marvel movies and series?',
@@ -402,9 +406,9 @@ html = html.replace(
 );
 
 // Style & Script cache busters
-html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=10');
-html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=9');
-html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=10');
+html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=11');
+html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=10');
+html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=11');
 
 // Structured data replacement
 const structuredDataJson = JSON.stringify(structuredData, null, 2);
@@ -431,7 +435,7 @@ html = html.replace(
 
 html = html.replace(
   /<span id="hudTotalCount">\d+<\/span>/,
-  `<span id="hudTotalCount">${totalItems}</span>`
+  `<span id="hudTotalCount">${initialTotalCount}</span>`
 );
 
 // Update dynamic counts inside the 7 primary section navigation buttons
@@ -452,8 +456,8 @@ sectionCountReplacements.forEach(([secKey, cnt]) => {
   );
 });
 
-const firstItem = items[0];
-const lastItem = items[items.length - 1];
+const firstItem = activeInitialItems[0];
+const lastItem = activeInitialItems[activeInitialItems.length - 1];
 if (firstItem) {
   html = html.replace(
     /<span class="continue-title" id="continueTitle">[\s\S]*?<\/span>/,
