@@ -15,7 +15,7 @@ Explore the dedicated guides in this wiki:
 
 ### 1. Marathon & Watch Order Strategy
 * **[Watch Order Philosophy](Watch-Order-Philosophy)**: Why pure release order preserves narrative shock, post-credits reveals, and character debuts better than in-universe chronological order.
-* **[Marathon Calculator & Pace Guide](Marathon-Calculator-and-Pace)**: How daily watch pace is calculated against the latest scheduled release and how skipped titles affect remaining time.
+* **[Marathon Calculator & Pace Guide](Marathon-Calculator-and-Pace)**: How daily watch pace is calculated against the latest scheduled release (or December 31 of the current year) and how skipped titles affect remaining time.
 
 ### 2. Multiverse Timelines & Universes
 * **[Fox X-Men Timeline Guide](Fox-X-Men-Timeline)**: How *X-Men (2000)*, *First Class*, *Days of Future Past*, *Logan*, and *Deadpool* weave into the overarching Multiverse.
@@ -32,7 +32,7 @@ Explore the dedicated guides in this wiki:
 Total Catalog Titles:        284
 Total Watch Time:            ~1780 Hours, 29 Minutes
 Date Range:                  February 1944 (Captain America Serial) to Present
-Primary Navigation:          7 Dedicated Sections (All + 6 Curated Categories)
+Primary Navigation:          7 Dedicated Sections (Core Timeline Default + All 284 Catalogue)
 ```
 
 ### Section Breakdown
@@ -40,7 +40,7 @@ Primary Navigation:          7 Dedicated Sections (All + 6 Curated Categories)
 | Section | Number of Titles | What It Contains | Date Span |
 | :--- | :---: | :--- | :--- |
 | **All - Complete Catalogue** | **284** | Every included Marvel screen production in release order | 1944 - Present |
-| **Core Timeline** | **116** | Main live-action movies & scripted series (MCU, Fox, Sony, Defenders, AoS, Spider-Noir) | 1998 - Present |
+| **Core Timeline** *(Default)* | **116** | Main live-action movies & scripted series (MCU, Fox, Sony, Defenders, AoS, Spider-Noir) | 1998 - Present |
 | **Animation** | **80** | Animated movies, TV series, Marvel Anime, Marvel Rising, Big Hero 6, What If...? | 1966 - 2026 |
 | **Shorts & Specials** | **34** | Marvel One-Shots, short films, web series, Special Presentations, bonus stories | 2009 - 2026 |
 | **LEGO & Crossovers** | **8** | LEGO Marvel specials/miniseries & Phineas and Ferb crossover | 2013 - 2025 |

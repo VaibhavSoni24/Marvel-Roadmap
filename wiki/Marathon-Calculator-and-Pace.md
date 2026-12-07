@@ -1,14 +1,14 @@
 # 📊 Marathon Calculator & Pace Guide
 
-The standout interactive feature of the **Marvel Multiverse Roadmap** is its **Section-Scoped Sticky HUD Progress Rail**. Every section (`All`, `Core Timeline`, `Animation`, `Shorts & Specials`, `LEGO & Crossovers`, `Documentaries & Extras`, and `Legacy & Archive`) computes its own real-time metrics (`LEFT`, `PACE`, `SKIPPED`, `DONE`), `Continue >` button, and `Go to Bottom` target.
+The standout interactive feature of the **Marvel Multiverse Roadmap** is its minimalist **Section-Scoped Sticky HUD Progress Rail** (`LEFT`, `PACE`, `SKIPPED`, and `DONE`). Every section (`Core Timeline` by default on load, `All`, `Animation`, `Shorts & Specials`, `LEGO & Crossovers`, `Documentaries & Extras`, and `Legacy & Archive`) computes its own real-time metrics, `Continue >` button, and `Go to Bottom` target.
 
 ---
 
-## 🎯 Target Date: Latest Scheduled Release in Active Section
+## 🎯 Target Date: Latest Scheduled Release or End of Current Year
 
-The pace estimate uses the latest future release date inside the currently selected section. When viewing **All** or **Core Timeline**, it targets the latest scheduled release across that scope; when viewing an archive or completed section with no upcoming releases (such as **Animation** or **LEGO & Crossovers**), the pace indicator displays `--`.
-* **Target Date**: Latest future `release_date` within the active section
-* **When no releases are upcoming in the active section**: The pace field displays `--`.
+The pace estimate uses the latest future release date inside the currently selected section, falling back to the end of the current calendar year when a section has no upcoming titles:
+* **When future releases exist in the active section** (e.g., **All** or **Core Timeline**): **PACE** targets the latest future `release_date` within that section (such as *Avengers: Doomsday* on `2026-12-18`).
+* **When no releases are upcoming in the active section** (e.g., **Animation**, **Shorts & Specials**, **LEGO & Crossovers**, **Documentaries & Extras**, or **Legacy & Archive**): **PACE** targets **December 31 of the current year** (`YYYY-12-31`), giving you a concrete daily goal to finish that catalog before year-end.
 
 ---
 
@@ -22,9 +22,9 @@ $$\text{Remaining Minutes} = \sum_{i \notin \text{Watched} \cup \text{Skipped}} 
 The remaining watch time is displayed in hours and minutes (e.g. `430h 24m`).
 
 ### 2. Daily Watch Pace (`PACE`)
-The daily viewing commitment required to finish by the latest scheduled release:
+The daily viewing commitment required to finish by the active section's target date (latest upcoming release date, or December 31 of the current year if none are scheduled):
 
-$$\text{Days Remaining} = \max\left(1, \left\lceil \frac{\text{Latest Upcoming Release Date} - \text{Current Date}}{86,400,000 \text{ ms}} \right\rceil\right)\quad\text{when a future release exists}$$$$
+$$\text{Days Remaining} = \max\left(1, \left\lceil \frac{\text{Target Date} - \text{Current Date}}{86,400,000 \text{ ms}} \right\rceil\right)$$
 
 $$\text{Pace (hours/day)} = \frac{\text{Remaining Hours}}{\text{Days Remaining}}$$
 

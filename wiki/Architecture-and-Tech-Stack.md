@@ -45,8 +45,8 @@ Instead of heavyweight frontend frameworks (React, Next.js, Vue) that ship megab
 To ensure search engines (Googlebot, Bing) and non-JavaScript clients can immediately parse all 284 title cards:
 * **Build Step**: `npm run prerender` executes `node scripts/prerender.js`.
 * **Output**:
-  * Injects all 284 fully formed `<li class="timeline-item">` elements directly into `index.html`.
-  * Computes initial HUD values (`LEFT`, `PACE`) for instant first-paint display before client-side hydration.
+  * Injects all 284 fully formed `<li class="timeline-item">` elements directly into `index.html` for search crawlability while `Core Timeline` (116 titles) loads as the active default view in client JavaScript.
+  * Computes initial `Core Timeline` HUD values (`LEFT`, `PACE`) for instant first-paint display (targeting the section's latest upcoming release or December 31 of the current year when none exist).
   * Injects 284-item Schema.org `ItemList`, `WebApplication`, and `FAQPage` JSON-LD structured data.
 
 ---
@@ -98,4 +98,4 @@ Every pull request and push to `main` executes GitHub Actions (`.github/workflow
   * Validates sequential dataset integrity (1 to 284) across the 6 content categories.
   * Asserts all 568 portrait and landscape WebP images (plus JPEG fallbacks) exist on disk.
   * Asserts all community documents (`README.md`, `CONTRIBUTING.md`, `CONTRIBUTORS.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CITATION.cff`) exist.
-  * Validates SEO metadata, Schema.org graph, and z-index regression rules.
+  * Enforces strict default section (`Core Timeline`), minimalist Sticky HUD, end-of-year pace calculation, asset cache versions, and zero prohibited dashes across all source, data, and `wiki/*.md` files.

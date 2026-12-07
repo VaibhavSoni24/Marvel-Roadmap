@@ -18,16 +18,17 @@
 
 - **🎯 Complete 284-Title Marvel Roadmap**: Browse the chronological release-order catalog from *Captain America (1944)* through the latest live-action, animated, short-form, LEGO crossover, documentary, and archival releases.
 - **🧭 Seven Primary Navigation Sections**:
-  - **All - Complete Catalogue (284)**: Every included Marvel screen production in release order.
-  - **Core Timeline (116)**: Main live-action movies and scripted TV series (MCU, Fox X-Men, Sony Spider-Verse, Defenders Saga, Agents of S.H.I.E.L.D., Agent Carter, Legion, Spider-Noir, etc.).
+  - **Core Timeline (116)** *(default view on load)*: Main live-action movies and scripted TV series (MCU, Fox X-Men, Sony Spider-Verse, Defenders Saga, Agents of S.H.I.E.L.D., Agent Carter, Legion, Spider-Noir, etc.).
+  - **All - Complete Catalogue (284)**: Every included Marvel screen production in release order from 1944 to the present.
   - **Animation (80)**: Animated movies, TV series, Marvel Anime, Marvel Rising, Big Hero 6, What If...?, X-Men '97, and animated specials.
   - **Shorts & Specials (34)**: Marvel One-Shots, short films, web series, Special Presentations, and bonus stories.
   - **LEGO & Crossovers (8)**: LEGO Marvel productions and cross-franchise specials.
   - **Documentaries & Extras (9)**: Behind-the-scenes productions, docuseries, recaps, and historical features.
   - **Legacy & Archive (37)**: Vintage TV films, serials, pilots, motion comics, and rare adaptations.
 - **📝 Contextual One-Line Descriptions**: Every single movie and series card includes a concise synopsis detailing what the entry is and its role across Marvel screen history.
-- **📊 Section-Scoped Interactive Sticky HUD Rail**:
-  - Dynamically recalculates **LEFT**, **PACE**, **SKIPPED**, **DONE** (`x/N`), progress bar, **Continue >**, and **Go to Bottom** specifically for whichever of the 7 sections is active (and tracks all 284 titles in **All**).
+- **📊 Minimalist Section-Scoped Sticky HUD Rail**:
+  - Dynamically recalculates **LEFT**, **PACE**, **SKIPPED**, **DONE** (`x/N`), progress bar, **Continue >**, and **Go to Bottom** specifically for whichever of the 7 sections is active (defaulting to **Core Timeline** on load, with all 284 titles available in **All**).
+  - **PACE** targets the latest scheduled future release in the active section, or **December 31 of the current year** when the selected section has no upcoming releases.
 - **🔒 Unreleased Title Lock & Re-release Watch-Time Rule**:
   - Upcoming releases whose date has not arrived yet are automatically locked from being marked as watched until release day.
   - Theatrical re-releases and extended cuts (e.g., *Avengers: Endgame Encore*, *Spider-Man: (Brand New) Brand New Day*) track only the duration of newly added scenes and post-credits stingers so total watch time is never double-counted.
