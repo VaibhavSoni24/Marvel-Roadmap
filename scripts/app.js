@@ -11,7 +11,7 @@
   const STORAGE_KEY_SKIPPED = 'marvel_roadmap_skipped_v1';
   const STORAGE_KEY_RATINGS = 'marvel_roadmap_ratings_v1';
   const DOOMSDAY_DATE = new Date('2026-12-18T00:00:00');
-  const ASSET_VERSION = 'v=20261024_2';
+  const ASSET_VERSION = 'v=20261207_1';
 
   // State
   let items = typeof MARVEL_DATA !== 'undefined'
@@ -578,7 +578,7 @@ function getWatchProvidersHtml(item) {
 
           <div class="card-body">
             <div class="card-topline">
-              <span class="card-index">#${item.id} / 121</span>
+              <span class="card-index">#${item.id} / ${items.length}</span>
               <time class="card-date">${item.release_date}</time>
               <span class="card-universe-badge ${badgeClass}">${item.universe}</span>
             </div>
@@ -892,7 +892,7 @@ function getWatchProvidersHtml(item) {
         bottomTitle.textContent = `${lastItem.title} (${lastItem.year})`;
       }
       bottomBtn.addEventListener('click', () => {
-        const lastId = lastItem ? lastItem.id : 121;
+        const lastId = lastItem ? lastItem.id : (items.length || 122);
         scrollToItem(lastId);
       });
     }
@@ -1138,7 +1138,7 @@ function getWatchProvidersHtml(item) {
       const watched = watchedSet.size;
       navigator.share({
         title: 'Marvel Multiverse Roadmap',
-        text: `I've watched ${watched}/121 Marvel titles on my roadmap to Avengers: Doomsday!`,
+        text: `I've watched ${watched}/${items.length} Marvel titles on my roadmap to Avengers: Doomsday!`,
         url: window.location.href
       }).catch(() => {});
     } else {

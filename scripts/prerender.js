@@ -1,8 +1,8 @@
 /**
  * Pre-render Build Script for Marvel Multiverse Roadmap
  * 
- * 1. Pre-renders all 121 title cards into index.html (#timelineList)
- * 2. Generates complete 121-item JSON-LD ItemList with exact #title-card-{id} anchors
+ * 1. Pre-renders all title cards into index.html (#timelineList)
+ * 2. Generates complete ItemList JSON-LD with exact #title-card-{id} anchors
  * 3. Injects visible FAQ section and matching FAQPage schema
  * 4. Ensures consistent titles and meta descriptions across HTML, OG, Twitter, and Schema
  * 5. Pre-populates initial HUD statistics for instant non-JS presentation
@@ -17,6 +17,12 @@ const indexHtmlPath = path.resolve(__dirname, '../index.html');
 const items = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 
 console.log(`🎬 Loaded ${items.length} titles from data.json.`);
+
+const totalItems = items.length;
+const categoryCounts = items.reduce((acc, it) => {
+  acc[it.category] = (acc[it.category] || 0) + 1;
+  return acc;
+}, {});
 
 // 1. Calculate HUD initial values
 let totalRuntimeMins = 0;
@@ -166,7 +172,7 @@ const cardsHtml = items.map((item, index) => {
 
             <div class="card-body">
               <div class="card-topline">
-                <span class="card-index">#${item.id} / 121</span>
+                <span class="card-index">#${item.id} / ${totalItems}</span>
                 <time class="card-date">${item.release_date}</time>
                 <span class="card-universe-badge ${badgeClass}">${item.universe}</span>
               </div>
@@ -220,7 +226,7 @@ const faqs = [
   },
   {
     q: 'How many Marvel movies and TV shows are in the complete Multiverse Roadmap?',
-    a: 'The roadmap tracks exactly 121 canonical and multiverse titles spanning MCU (64), Fox X-Men (18), Marvel Television Defenders (16), Sony Spider-Verse (13), and Legacy classics (10), totaling over 430 hours of viewing time.'
+    a: `The roadmap tracks exactly ${totalItems} canonical and multiverse titles spanning MCU (${categoryCounts.MCU || 0}), Fox X-Men (${categoryCounts.Fox || 0}), Marvel Television Defenders (${categoryCounts.Defenders || 0}), Sony Spider-Verse (${categoryCounts.Sony || 0}), and Legacy classics (${categoryCounts.Legacy || 0}), totaling ${totalHours}h ${totalMins.toString().padStart(2, '0')}m of viewing time.`
   },
   {
     q: 'When does Avengers: Doomsday release in theaters?',
@@ -231,7 +237,7 @@ const faqs = [
     a: 'Yes. The roadmap includes interactive "Mark Watched" and "Skip" toggles, a live daily watch pace calculator, and a 1-10 star personal rating widget. All your progress and ratings are stored securely and privately in your browser\'s local storage.'
   },
   {
-    q: 'Which universes and franchises are included across the 121 titles?',
+    q: `Which universes and franchises are included across the ${totalItems} titles?`,
     a: 'The roadmap unites all major Marvel live-action and animated universes: the Marvel Cinematic Universe (MCU), 20th Century Fox X-Men & Fantastic Four, Sony\'s Spider-Man & Spider-Verse, Marvel Television\'s Defenders Saga (Daredevil, Punisher, etc.), and foundational Legacy classics (Blade, Daredevil 2003, Ghost Rider, and Hulk).'
   }
 ];
@@ -244,7 +250,7 @@ const structuredData = {
       '@id': 'https://marvel-multiverse-roadmap.vercel.app/#website',
       'url': 'https://marvel-multiverse-roadmap.vercel.app/',
       'name': 'Marvel Multiverse Roadmap',
-      'description': 'The definitive chronological release-order marathon guide across 121 Marvel films and television series leading to Avengers: Doomsday (2026).',
+      'description': `The definitive chronological release-order marathon guide across ${totalItems} Marvel films and television series leading to Avengers: Doomsday (2026).`,
       'inLanguage': 'en-US',
       'publisher': {
         '@type': 'Person',
@@ -257,7 +263,7 @@ const structuredData = {
       '@id': 'https://marvel-multiverse-roadmap.vercel.app/#app',
       'name': 'Marvel Multiverse Roadmap',
       'url': 'https://marvel-multiverse-roadmap.vercel.app/',
-      'description': 'Track 121 Marvel movies and series in release order from Blade (1998) to Avengers: Doomsday. Search titles, filter by universe, rate entries and track your watch progress.',
+      'description': `Track ${totalItems} Marvel movies and series in release order from Blade (1998) to Avengers: Doomsday. Search titles, filter by universe, rate entries and track your watch progress.`,
       'applicationCategory': 'EntertainmentApplication',
       'operatingSystem': 'All',
       'inLanguage': 'en',
@@ -284,8 +290,8 @@ const structuredData = {
       '@type': 'ItemList',
       '@id': 'https://marvel-multiverse-roadmap.vercel.app/#roadmap',
       'name': 'Marvel Multiverse Release-Order Watch List (1998-2026)',
-      'description': 'Complete release-order marathon of 121 Marvel titles concluding at Avengers: Doomsday.',
-      'numberOfItems': 121,
+      'description': `Complete release-order marathon of ${totalItems} Marvel titles concluding at Avengers: Doomsday.`,
+      'numberOfItems': totalItems,
       'itemListOrder': 'https://schema.org/ItemListOrderAscending',
       'itemListElement': jsonLdItemListElements
     },
@@ -333,7 +339,7 @@ let html = fs.readFileSync(indexHtmlPath, 'utf8');
 
 // Title & Meta tags consistency
 const consistentTitle = 'Marvel Multiverse Roadmap: Complete Release-Order Watch List to Avengers: Doomsday (1998-2026)';
-const consistentDesc = 'Track 121 Marvel movies and series in release order from Blade (1998) to Avengers: Doomsday. Search titles, filter by universe, rate entries and track your watch progress.';
+const consistentDesc = `Track ${totalItems} Marvel movies and series in release order from Blade (1998) to Avengers: Doomsday. Search titles, filter by universe, rate entries and track your watch progress.`;
 
 html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${consistentTitle}</title>`);
 
@@ -370,8 +376,8 @@ html = html.replace(
 
 // Style & Script cache busters
 html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=8');
-html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=5');
-html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=6');
+html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=6');
+html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=7');
 
 // Structured data replacement
 const structuredDataJson = JSON.stringify(structuredData, null, 2);
@@ -394,6 +400,16 @@ html = html.replace(
 html = html.replace(
   /<span class="hud-stat-value" id="hudHoursSkipped">[\s\S]*?<\/span>/,
   `<span class="hud-stat-value" id="hudHoursSkipped">0h 00m</span>`
+);
+
+html = html.replace(
+  /<span id="hudTotalCount">\d+<\/span>/,
+  `<span id="hudTotalCount">${totalItems}</span>`
+);
+
+html = html.replace(
+  /<button type="button" class="chip-btn active" data-filter="all">All \(\d+\)<\/button>/,
+  `<button type="button" class="chip-btn active" data-filter="all">All (${totalItems})</button>`
 );
 
 // Replace timelineList content
@@ -427,8 +443,8 @@ fs.writeFileSync(indexHtmlPath, html, 'utf8');
 
 console.log('✅ index.html successfully pre-rendered with:');
 console.log('   - Consistent Title & Descriptions (HTML, OG, Twitter)');
-console.log('   - 121 pre-rendered title cards in #timelineList');
-console.log('   - Complete 121-item JSON-LD ItemList with matching #title-card-{id} links');
+console.log(`   - ${totalItems} pre-rendered title cards in #timelineList`);
+console.log(`   - Complete ${totalItems}-item JSON-LD ItemList with matching #title-card-{id} links`);
 console.log('   - Visible FAQ section + matching FAQPage schema');
 console.log('   - Pre-populated HUD stats');
 console.log('   - Fan legal disclaimer in footer');

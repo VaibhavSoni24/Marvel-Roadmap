@@ -31,7 +31,7 @@ try {
   errors.push(`data.json JSON parse error: ${e.message}`);
 }
 
-check(data.length === 121, `Expected exactly 121 items in roadmap, found ${data.length}`);
+check(data.length === 122, `Expected exactly 122 items in roadmap, found ${data.length}`);
 
 const validCategories = new Set(['MCU', 'Fox', 'Sony', 'Defenders', 'Legacy']);
 
@@ -118,7 +118,7 @@ check(indexHtml.includes('name="google-site-verification"'), 'index.html missing
 
 // 4. Validate Pre-rendered HTML Content & Visible FAQ Section
 check(indexHtml.includes('id="title-card-1"'), 'index.html missing pre-rendered card #1');
-check(indexHtml.includes('id="title-card-121"'), 'index.html missing pre-rendered card #121');
+check(indexHtml.includes('id="title-card-122"'), 'index.html missing pre-rendered card #122');
 check(indexHtml.includes('id="faq"'), 'index.html missing visible FAQ section');
 check(indexHtml.includes('class="faq-item"'), 'index.html missing visible FAQ items');
 check(indexHtml.includes('class="footer-disclaimer"'), 'index.html missing footer legal disclaimer');
@@ -131,7 +131,7 @@ check(!indexHtml.includes('netflix'), 'index.html must not contain obsolete netf
 check(!indexHtml.includes('sonyliv'), 'index.html must not contain obsolete sonyliv provider');
 check(!indexHtml.includes('jiocinema'), 'index.html must not contain obsolete jiocinema provider');
 
-// 5. Validate JSON-LD contains all 121 items and matching anchor links
+// 5. Validate JSON-LD contains all 122 items and matching anchor links
 const jsonLdMatch = indexHtml.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/);
 check(Boolean(jsonLdMatch && jsonLdMatch[1]), 'Failed to extract JSON-LD structured data script block');
 if (jsonLdMatch && jsonLdMatch[1]) {
@@ -140,10 +140,10 @@ if (jsonLdMatch && jsonLdMatch[1]) {
     const itemList = parsed['@graph'].find(g => g['@type'] === 'ItemList');
     check(Boolean(itemList), 'JSON-LD missing ItemList');
     if (itemList) {
-      check(itemList.numberOfItems === 121, `ItemList declared ${itemList.numberOfItems} items instead of 121`);
-      check(itemList.itemListElement.length === 121, `ItemList has ${itemList.itemListElement.length} elements instead of 121`);
+      check(itemList.numberOfItems === 122, `ItemList declared ${itemList.numberOfItems} items instead of 122`);
+      check(itemList.itemListElement.length === 122, `ItemList has ${itemList.itemListElement.length} elements instead of 122`);
       check(itemList.itemListElement[0].url.endsWith('#title-card-1'), `Card #1 URL anchor mismatch: ${itemList.itemListElement[0].url}`);
-      check(itemList.itemListElement[120].url.endsWith('#title-card-121'), `Card #121 URL anchor mismatch: ${itemList.itemListElement[120].url}`);
+      check(itemList.itemListElement[121].url.endsWith('#title-card-122'), `Card #122 URL anchor mismatch: ${itemList.itemListElement[121].url}`);
     }
 
     const webApp = parsed['@graph'].find(g => g['@type'] === 'WebApplication');
@@ -376,6 +376,6 @@ if (errors.length > 0) {
   console.error(`❌ Validation failed with ${errors.length} error(s).`);
   process.exit(1);
 } else {
-  console.log('🎉 All automated validation checks passed successfully! (121/121 titles, SEO, and assets verified)\n');
+  console.log('🎉 All automated validation checks passed successfully! (122/122 titles, SEO, and assets verified)\n');
   process.exit(0);
 }

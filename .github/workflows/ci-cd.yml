@@ -87,9 +87,9 @@ jobs:
             exit 1
           }
 
-          # Check Card #121 (Doomsday)
-          echo "$PROD_HTML" | grep -F 'id="title-card-121"' > /dev/null || {
-            echo "::error::Card #121 (Avengers: Doomsday) missing from production HTML!"
+          # Check Card #122 (Doomsday)
+          echo "$PROD_HTML" | grep -F 'id="title-card-122"' > /dev/null || {
+            echo "::error::Card #122 (Avengers: Doomsday) missing from production HTML!"
             exit 1
           }
 
