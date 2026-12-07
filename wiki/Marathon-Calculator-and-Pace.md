@@ -8,7 +8,7 @@ The standout interactive feature of the **Marvel Multiverse Roadmap** is its **S
 
 All marathon pace calculations are dynamically anchored to the historic global premiere date of **Avengers: Doomsday**:
 * **Anchor Date**: `2026-12-18T00:00:00`
-* **Target Milestone**: Title #121
+* **Target Milestone**: Title #122
 
 ---
 
@@ -38,9 +38,9 @@ Not every fan wants or has time to rewatch all 16 seasons of the Defenders saga 
 * Unskipping a title instantly restores its runtime into `LEFT` and recalibrates your `PACE`.
 
 ### 4. Progress Percentage (`DONE`)
-Calculated based on watched title count against the 121 total titles:
+Calculated based on watched title count against the 122 total titles:
 
-$$\text{Completion Percentage} = \text{round}\left( \frac{|\text{Watched}|}{121} \times 100 \right)$$
+$$\text{Completion Percentage} = \text{round}\left( \frac{|\text{Watched}|}{122} \times 100 \right)$$
 
 ---
 

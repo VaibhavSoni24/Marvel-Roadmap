@@ -6,7 +6,7 @@ Welcome! This document provides operating instructions, architectural guidelines
 
 ## 🧭 Project Overview
 
-The **Marvel Multiverse Roadmap** is an interactive, zero-dependency release-order marathon guide across 121 canonical and multiverse Marvel titles (spanning 1998 to 2026) culminating in *Avengers: Doomsday (December 18, 2026)*.
+The **Marvel Multiverse Roadmap** is an interactive, zero-dependency release-order marathon guide across 122 canonical and multiverse Marvel titles (spanning 1998 to 2026) culminating in *Avengers: Doomsday (December 18, 2026)*.
 
 - **Production URL**: [https://marvel-multiverse-roadmap.vercel.app/](https://marvel-multiverse-roadmap.vercel.app/)
 - **Repository**: [https://github.com/VaibhavSoni24/Marvel-Roadmap](https://github.com/VaibhavSoni24/Marvel-Roadmap)
@@ -23,7 +23,7 @@ This project deliberately avoids heavyweight frameworks (React, Next.js, Vue, Ta
 | **Frontend Layout** | Semantic HTML5 | Pre-rendered SSR for instant crawlability and zero-JS accessibility |
 | **Styling** | Vanilla CSS3 | Custom dark glassmorphic design, CSS variables, responsive timeline rail |
 | **Interactivity** | Vanilla ES6+ | State management, LocalStorage synchronization, live HUD pace calculator |
-| **Dataset** | JSON / JS | 121 curated titles in `data/data.json` and mirrored in `data/data.js` |
+| **Dataset** | JSON / JS | 122 curated titles in `data/data.json` and mirrored in `data/data.js` |
 | **SSR Pre-Renderer** | Node.js | `scripts/prerender.js` generates static cards, SEO tags, and JSON-LD |
 | **Telemetry** | Vercel Serverless | Lightweight presence heartbeat endpoint (`api/presence.js`) |
 | **CI/CD** | GitHub Actions | Automated linting, test suite, Vercel deployment, and production smoke tests |
@@ -42,7 +42,7 @@ Marvel Roadmap/
 ├── assets/                    # Static branding, vector icons, provider badges & payment assets
 │   └── providers/             # High-resolution vector badges for streaming platforms
 ├── data/
-│   ├── data.js                # JavaScript dataset of all 121 Marvel titles
+│   ├── data.js                # JavaScript dataset of all 122 Marvel titles
 │   └── data.json              # JSON export of the complete roadmap dataset
 ├── pages/
 │   ├── privacy-policy.html    # Zero-tracking privacy and data policy documentation
@@ -144,6 +144,6 @@ npm start
 
 Before pushing or completing any turn:
 - [ ] Run `npm run lint` - 0 errors allowed.
-- [ ] Run `npm test` - validates 121 titles, 242 WebP media files, clean URLs, JSON-LD schema, and zero em-dash policy.
+- [ ] Run `npm test` - validates 122 titles, 244 WebP media files, clean URLs, JSON-LD schema, and zero em-dash policy.
 - [ ] Verify `git diff --exit-code` - ensure no unintended drift or uncommitted pre-render outputs.
 - [ ] Push to `main` and verify that the GitHub Actions CI/CD workflow passes all quality checks, Vercel deployment, and live production smoke tests.

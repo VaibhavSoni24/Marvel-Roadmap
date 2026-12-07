@@ -2,7 +2,7 @@
 
 [![CI/CD Pipeline](https://github.com/VaibhavSoni24/Marvel-Roadmap/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/VaibhavSoni24/Marvel-Roadmap/actions/workflows/ci-cd.yml)
 [![Vercel Deployment](https://img.shields.io/badge/Deployment-Live-22c55e?style=flat&logo=vercel)](https://marvel-multiverse-roadmap.vercel.app/)
-[![Roadmap](https://img.shields.io/badge/Roadmap-121%20Titles-e50914?style=flat&logo=marvel)](https://marvel-multiverse-roadmap.vercel.app/)
+[![Roadmap](https://img.shields.io/badge/Roadmap-122%20Titles-e50914?style=flat&logo=marvel)](https://marvel-multiverse-roadmap.vercel.app/)
 [![Contributors](https://img.shields.io/github/contributors/VaibhavSoni24/Marvel-Roadmap?style=flat&logo=github&color=orange)](CONTRIBUTORS.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
@@ -16,13 +16,13 @@
 
 ## ✨ Features
 
-- **🎯 Exact 121-Item Multiverse Path**: Complete chronological release marathon from *Blade (1998)* through *Avengers: Doomsday (December 18, 2026)*.
+- **🎯 Exact 122-Item Multiverse Path**: Complete chronological release marathon from *Blade (1998)* through *Spider-Man: (Brand New) Brand New Day (2026)* and *Avengers: Doomsday (December 18, 2026)*.
 - **📝 Contextual One-Line Descriptions**: Every single movie and series card includes a concise one-line synopsis detailing what the entry is and its role in the Marvel Multiverse.
 - **📊 Interactive Sticky HUD Rail**:
   - **LEFT**: Live watch hours & minutes remaining across unwatched & unskipped titles.
   - **PACE**: Calculated hours/day needed to finish before *Avengers: Doomsday* premiere.
   - **SKIPPED**: Live watch time of skipped titles, omitted from remaining watch time and pace calculations.
-  - **DONE**: Live completion counter (`x/121`) with real-time percentage and progress bar.
+  - **DONE**: Live completion counter (`x/122`) with real-time percentage and progress bar.
 - **🎨 Dynamic Ambient Landscape Backdrop**:
   - Full-screen high-definition backdrop automatically transitions as you scroll or hover over movie cards.
   - Dark cinematic vignette preserves high contrast and legibility.
@@ -49,7 +49,7 @@
   - Embedded responsive modal player with direct YouTube links for all titles.
 - **⚡ Real-Time Search & Universe Filtering**:
   - Instant search across title, release year, character, universe tags, and descriptions.
-  - Quick chips with exact dataset counts: **All (121)**, **MCU (64)**, **Fox (18)**, **Defenders (16)**, **Sony (13)**, and **Legacy (10)**.
+  - Quick chips with exact dataset counts: **All (122)**, **MCU (65)**, **Fox (18)**, **Defenders (16)**, **Sony (13)**, and **Legacy (10)**.
   - Status filters: **All**, **Remaining**, **Watched**, and **Skipped**.
 - **🚀 One-Click "Continue" & "Go to Bottom" Navigation**:
   - Instant navigation to either your next unwatched milestone or directly to the final multiverse milestone (*Avengers: Doomsday*).
@@ -69,7 +69,7 @@ Marvel Roadmap/
 ├── assets/              # Static branding, vector icons, provider badges & payment assets
 │   └── providers/       # High-resolution vector badges for streaming platforms
 ├── data/
-│   ├── data.js          # JavaScript dataset of all 121 Marvel titles
+│   ├── data.js          # JavaScript dataset of all 122 Marvel titles
 │   └── data.json        # JSON export of the complete roadmap dataset
 ├── pages/
 │   ├── privacy-policy.html # Dedicated zero-tracking privacy and data policy
@@ -152,8 +152,8 @@ The project features a full **Continuous Integration & Continuous Deployment** p
 
 - **Lint & Syntax Checks**: Validates all JavaScript files using `node --check`.
 - **Integrity Test Suite**: Runs `npm test` (`test/validate-data.js`) to verify:
-  - Exact 121 sequentially indexed titles.
-  - Presence of all 242 local WebP images.
+  - Exact 122 sequentially indexed titles.
+  - Presence of all 244 local WebP images.
   - Validity of release dates, runtimes, and trailer URLs.
   - SEO readiness (`sitemap.xml`, `robots.txt`, `og-image.jpg`, meta tags).
 - **Automated Deployment**: Automatically deploys the production build to Vercel upon merging or pushing to `main`.
@@ -183,9 +183,9 @@ For detailed contribution breakdowns, PR links, and milestones, please see [CONT
 
 ---
 
-## 📽️ Multiverse Scope (121 Titles)
+## 📽️ Multiverse Scope (122 Titles)
 
-- **Marvel Cinematic Universe (64 titles)**: Phases 1 through 6, culminating in *Avengers: Doomsday (December 18, 2026)*.
+- **Marvel Cinematic Universe (65 titles)**: Phases 1 through 6, including *Avengers: Endgame Encore* (new scenes bridge), *VisionQuest*, *Spider-Man: (Brand New) Brand New Day*, culminating in *Avengers: Doomsday (December 18, 2026)*.
 - **Fox X-Men & Fantastic Four (18 titles)**: *X-Men 1-3, First Class, Days of Future Past, Apocalypse, Logan, Deadpool 1 & 2, Dark Phoenix, The New Mutants, Fantastic Four*.
 - **Marvel Television Defenders Saga (16 titles)**: *Daredevil, Jessica Jones, Luke Cage, Iron Fist, The Defenders, The Punisher*.
 - **Sony's Spider-Man Universes (13 titles)**: *Sam Raimi Trilogy, The Amazing Spider-Man 1 & 2, Into/Across the Spider-Verse, Venom 1-3, Morbius, Madame Web, Kraven the Hunter*.

@@ -1,6 +1,6 @@
 # 🎬 Post-Credits Stingers & Multiverse Connections
 
-Post-credits stingers are the connective tissue of the Marvel Multiverse. Here are the most pivotal post-credits scenes in the 121-title marathon and the future multiverse events they unleash.
+Post-credits stingers are the connective tissue of the Marvel Multiverse. Here are the most pivotal post-credits scenes in the 122-title marathon and the future multiverse events they unleash.
 
 ---
 
@@ -41,3 +41,11 @@ Post-credits stingers are the connective tissue of the Marvel Multiverse. Here a
 ### 8. *The Marvels (2023)* - Binary & The X-Men (Earth-838 / Fox Universe)
 * **The Scene**: Monica Rambeau wakes up in a high-tech medical laboratory after closing a tear in spacetime. She is greeted by Maria Rambeau (as the superhero Binary) and **Dr. Hank McCoy / Beast** (Kelsey Grammer reprising his iconic Fox X-Men role in CGI/live-action).
 * **Payoff**: Proves MCU characters are actively crossing over into the X-Men reality leading to *Avengers: Doomsday*.
+
+### 9. *Avengers: Endgame Encore (2026)* - Loki, TVA & Doctor Doom
+* **The Scene**: In ~6 minutes of newly added bridging footage, TVA Loki visits Steve Rogers and Peggy Carter, Bruce Banner is collected by Doctor Doom in a mid-credits stinger, and the TVA watches Earth-10005 collide with an incursion while the ending hammer clink reveals Doom forging his mask.
+* **Payoff**: Directly bridges *Endgame* into the multiversal collapse of *Avengers: Doomsday*.
+
+### 10. *Spider-Man: (Brand New) Brand New Day (2026)* - Sanctum Ambush & Mutant Chip
+* **The Scene**: Extended cut post-credits scenes show Damage Control's Metzger fleeing New York with an inhibitor chip, followed by Doctor Strange and Wong confronting a multiversal threat targeting heroes ahead of *Doomsday*.
+* **Payoff**: Connects Spider-Man's street-level world directly into *Avengers: Doomsday* and the X-Men saga.

@@ -1,7 +1,7 @@
 # CLAUDE.md - Instructions for Claude Code
 
 ## Project Context
-The Marvel Multiverse Roadmap is a zero-dependency Vanilla HTML5/CSS3/ES6+ web application tracking 121 Marvel titles in release order to Avengers: Doomsday (2026).
+The Marvel Multiverse Roadmap is a zero-dependency Vanilla HTML5/CSS3/ES6+ web application tracking 122 Marvel titles in release order to Avengers: Doomsday (2026).
 
 - Live Production: https://marvel-multiverse-roadmap.vercel.app/
 - Maintainer: Vaibhav Soni (@VaibhavSoni24)

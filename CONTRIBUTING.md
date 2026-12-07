@@ -50,7 +50,7 @@ Before submitting changes, ensure your local changes pass all automated integrit
 # Validate JavaScript syntax
 npm run lint
 
-# Validate all 121 items, media paths, and SEO metadata
+# Validate all 122 items, media paths, and SEO metadata
 npm test
 ```
 
@@ -64,7 +64,7 @@ If you use AI coding assistants (such as Claude Code, Cursor, Antigravity, GitHu
 - Ensure all automated checks (`npm run lint` and `npm test`) pass cleanly before submitting your pull request.
 
 The validation suite checks:
-- JSON structure and sequential ID order (1 to 121).
+- JSON structure and sequential ID order (1 to 122).
 - Existence of portrait posters (`poster/portrait/*.webp`) and landscape backdrops (`poster/landscape/*.webp`).
 - Format of release dates (`YYYY-MM-DD`), runtime minutes, and trailer URLs.
 - SEO assets (`sitemap.xml`, `robots.txt`, `og-image.jpg`).
