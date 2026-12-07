@@ -192,12 +192,17 @@ check(indexHtml.includes('What is the Marvel Multiverse Roadmap?'), 'index.html 
 check(indexHtml.includes('class="last-updated-badge"'), 'index.html missing header last-updated badge');
 check(indexHtml.includes('class="last-updated-badge footer-last-updated"'), 'index.html missing footer last-updated badge');
 
+const c112 = data.find(x => x.id === 112);
 const c119 = data.find(x => x.id === 119);
 const c121 = data.find(x => x.id === 121);
+check(Boolean(c112 && c112.total_watch_time === '2h 04m (Predicted)'), 'Card #112 must label its watch time as predicted');
+check(indexHtml.includes('2h 04m (Predicted)'), 'Card #112 predicted watch time must be present in the generated homepage');
 check(Boolean(c119 && c119.runtime_mins === 6 && c119.watch_time === '0h 06m'), 'Card #119 Encore must record only 6m added footage watch time');
-check(Boolean(c119 && /extra footage/i.test(c119.description) && !/watch only/i.test(c119.description)), 'Card #119 must neutrally describe its added footage without a watch-only instruction');
+check(Boolean(c119 && /re-release/i.test(c119.description) && c119.description.length <= 125 && !/watch only/i.test(c119.description)), 'Card #119 must have a concise, neutral re-release description');
+check(indexHtml.includes(c119.description), 'Card #119 description must be present in generated HTML and SEO data');
 check(Boolean(c121 && c121.runtime_mins === 10 && c121.watch_time === '0h 10m'), 'Card #121 Brand New Day extended cut must record only 10m added footage watch time');
-check(Boolean(c121 && /extra footage/i.test(c121.description) && !/watch only/i.test(c121.description)), 'Card #121 must neutrally describe its added footage without a watch-only instruction');
+check(Boolean(c121 && /re-release/i.test(c121.description) && c121.description.length <= 125 && !/watch only/i.test(c121.description)), 'Card #121 must have a concise, neutral re-release description');
+check(indexHtml.includes(c121.description), 'Card #121 description must be present in generated HTML and SEO data');
 check(Boolean(c121 && c121.poster_portrait !== c121.poster_landscape), 'Card #121 portrait poster and landscape backdrop must use distinct assets');
 
 const appJsPath = path.resolve(__dirname, '../scripts/app.js');

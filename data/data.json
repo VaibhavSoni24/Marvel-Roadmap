@@ -2830,7 +2830,7 @@
     "universe": "Marvel Animation/MCU history",
     "category": "MCU",
     "runtime_mins": 124,
-    "total_watch_time": "2h 04m",
+    "total_watch_time": "2h 04m (Predicted)",
     "avg_watch_time": "31m / ep",
     "episodes": 4,
     "rating": "6.2/10",
@@ -3019,7 +3019,7 @@
     "poster_landscape": "poster/landscape/119.webp",
     "poster_portrait_fallback": "poster/portrait/119.jpg",
     "poster_landscape_fallback": "poster/landscape/119.jpg",
-    "description": "2026 theatrical re-release of Avengers: Endgame featuring ~6 minutes of extra footage, including an extended ending, 2 mid-credits scenes, and a reworked post-credits tag.",
+    "description": "Endgame re-release adds 6 minutes of footage, including an extended ending and new mid- and post-credits scenes.",
     "watch_providers": [
       "hotstar",
       "prime"
@@ -3071,7 +3071,7 @@
     "poster_landscape": "poster/landscape/121.webp",
     "poster_portrait_fallback": "poster/portrait/121.jpg",
     "poster_landscape_fallback": "poster/landscape/121.jpg",
-    "description": "2026 extended theatrical re-release of Spider-Man: Brand New Day featuring ~10 minutes of extra footage, including Claire Temple's debut, new Peter/MJ scenes, a mid-credits tag, and a post-credits scene.",
+    "description": "Extended re-release adds 10 minutes, including Claire Temple's debut and new mid- and post-credits scenes.",
     "watch_providers": [
       "hotstar",
       "prime"
