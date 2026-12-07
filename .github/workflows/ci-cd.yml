@@ -93,6 +93,32 @@ jobs:
             exit 1
           }
 
+          # Check Core Timeline default section & minimalist HUD (no hudScopeLabel capsule)
+          echo "$PROD_HTML" | grep -F 'class="chip-btn section-chip-btn active" data-section="Core Timeline"' > /dev/null || {
+            echo "::error::Core Timeline must be the default active section!"
+            exit 1
+          }
+          if echo "$PROD_HTML" | grep -F 'id="hudScopeLabel"' > /dev/null; then
+            echo "::error::Removed HUD scope capsule (#hudScopeLabel) still present in production HTML!"
+            exit 1
+          fi
+          echo "$PROD_HTML" | grep -F 'id="hudTotalCount">116<' > /dev/null || {
+            echo "::error::Production HUD total count does not match Core Timeline (116)!"
+            exit 1
+          }
+          echo "$PROD_HTML" | grep -F 'href="style/style.css?v=11"' > /dev/null || {
+            echo "::error::Production homepage missing style.css?v=11!"
+            exit 1
+          }
+          echo "$PROD_HTML" | grep -F 'src="data/data.js?v=10"' > /dev/null || {
+            echo "::error::Production homepage missing data.js?v=10!"
+            exit 1
+          }
+          echo "$PROD_HTML" | grep -F 'src="scripts/app.js?v=11"' > /dev/null || {
+            echo "::error::Production homepage missing app.js?v=11!"
+            exit 1
+          }
+
           # Check Visible FAQ Section
           echo "$PROD_HTML" | grep -F 'id="faq"' > /dev/null || {
             echo "::error::Visible FAQ section missing from production HTML!"
@@ -177,6 +203,10 @@ jobs:
             echo "::error::Production /support missing script tag for /scripts/support.js!"
             exit 1
           }
+          echo "$SUPPORT_HTML" | grep -F 'href="/style/style.css?v=11"' > /dev/null || {
+            echo "::error::Production /support missing style.css?v=11!"
+            exit 1
+          }
 
           SUPPORTERS_HTML=$(curl -sSL --fail https://marvel-multiverse-roadmap.vercel.app/supporters)
           echo "$SUPPORTERS_HTML" | grep -F "Saumya Soni" > /dev/null || {
@@ -189,6 +219,10 @@ jobs:
           }
           echo "$SUPPORTERS_HTML" | grep -F 'src="/scripts/supporters.js"' > /dev/null || {
             echo "::error::Production /supporters missing script tag for /scripts/supporters.js!"
+            exit 1
+          }
+          echo "$SUPPORTERS_HTML" | grep -F 'href="/style/style.css?v=11"' > /dev/null || {
+            echo "::error::Production /supporters missing style.css?v=11!"
             exit 1
           }
 
@@ -209,8 +243,31 @@ jobs:
             echo "::error::Production /privacy-policy missing Amazon Associate disclosure!"
             exit 1
           }
+          echo "$PRIVACY_HTML" | grep -F "marvel_roadmap_migrated_v2_284" > /dev/null || {
+            echo "::error::Production /privacy-policy missing v2 migration key disclosure!"
+            exit 1
+          }
+          echo "$PRIVACY_HTML" | grep -F 'href="/style/style.css?v=11"' > /dev/null || {
+            echo "::error::Production /privacy-policy missing style.css?v=11!"
+            exit 1
+          }
 
-          echo "🧪 5. Testing External Page Scripts..."
+          echo "🧪 5. Testing External Page Scripts & Presence Endpoint..."
+          APP_JS=$(curl -sSL --fail https://marvel-multiverse-roadmap.vercel.app/scripts/app.js)
+          echo "$APP_JS" | grep -F "let activeSection = 'Core Timeline';" > /dev/null || {
+            echo "::error::Production /scripts/app.js missing Core Timeline default section!"
+            exit 1
+          }
+          echo "$APP_JS" | grep -F -- "-12-31" > /dev/null || {
+            echo "::error::Production /scripts/app.js missing end-of-year fallback pace target!"
+            exit 1
+          }
+
+          PRESENCE_RESP=$(curl -sSL --fail https://marvel-multiverse-roadmap.vercel.app/api/presence)
+          echo "$PRESENCE_RESP" | grep -F '"online"' > /dev/null || {
+            echo "::error::Production /api/presence failed to return expected online payload!"
+            exit 1
+          }
           SUPPORT_JS=$(curl -sSL --fail https://marvel-multiverse-roadmap.vercel.app/scripts/support.js)
           echo "$SUPPORT_JS" | grep -F "copyText" > /dev/null || {
             echo "::error::Production /scripts/support.js content mismatch!"

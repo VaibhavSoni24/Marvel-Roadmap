@@ -126,11 +126,17 @@ check(fs.existsSync(indexHtmlPath), 'index.html must exist');
 const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
 
 check(indexHtml.includes('<title>Marvel Multiverse Roadmap: Complete Watch Tracker (1944-Present)</title>'), 'index.html missing targeted consistent SEO <title>');
-check(indexHtml.includes('src="data/data.js?v=9"'), 'index.html must use the current dataset cache version');
+check(indexHtml.includes('href="style/style.css?v=11"'), 'index.html must use style/style.css?v=11');
+check(indexHtml.includes('src="data/data.js?v=10"'), 'index.html must use data/data.js?v=10');
+check(indexHtml.includes('src="scripts/app.js?v=11"'), 'index.html must use scripts/app.js?v=11');
 const ciWorkflowPath = path.resolve(__dirname, '../.github/workflows/ci-cd.yml');
 const ciWorkflow = fs.readFileSync(ciWorkflowPath, 'utf8');
 check(ciWorkflow.includes('Marvel Multiverse Roadmap: Complete Watch Tracker (1944-Present)'), 'CI production smoke test title must match the generated homepage title');
 check(ciWorkflow.includes('id="title-card-284"'), 'CI production smoke test final card assertion must check id="title-card-284"');
+check(ciWorkflow.includes('data-section="Core Timeline"'), 'CI production smoke test must verify Core Timeline default active section');
+check(ciWorkflow.includes('hudScopeLabel'), 'CI production smoke test must enforce removal of hudScopeLabel');
+check(ciWorkflow.includes('/api/presence'), 'CI production smoke test must verify /api/presence endpoint');
+check(ciWorkflow.includes('marvel_roadmap_migrated_v2_284'), 'CI production smoke test must verify v2 migration storage key in privacy-policy');
 check(indexHtml.includes('name="description"'), 'index.html missing meta description');
 check(indexHtml.includes('property="og:title" content="Marvel Multiverse Roadmap: Complete Watch Tracker (1944-Present)"'), 'index.html missing consistent OpenGraph title');
 check(indexHtml.includes('name="twitter:title" content="Marvel Multiverse Roadmap: Complete Watch Tracker (1944-Present)"'), 'index.html missing consistent Twitter title');
@@ -147,6 +153,15 @@ check(!indexHtml.includes('id="universeFilters"'), 'index.html should remove leg
 ['all', 'Core Timeline', 'Animation', 'Shorts & Specials', 'LEGO & Crossovers', 'Documentaries & Extras', 'Legacy & Archive'].forEach(sec => {
   check(indexHtml.includes(`data-section="${sec}"`), `index.html missing section tab for ${sec}`);
 });
+check(indexHtml.includes('class="chip-btn section-chip-btn active" data-section="Core Timeline"'), 'Core Timeline must be the default active section chip in index.html');
+check(!indexHtml.includes('class="chip-btn section-chip-btn active" data-section="all"'), 'All section chip must not be marked active by default in index.html');
+check(!indexHtml.includes('id="hudScopeLabel"') && !indexHtml.includes('class="hud-scope-pill"'), 'index.html must not contain removed hudScopeLabel capsule pill');
+const coreTimelineCount = data.filter(item => item.category === 'Core Timeline').length;
+check(indexHtml.includes(`<span id="hudTotalCount">${coreTimelineCount}</span>`), `index.html #hudTotalCount must match Core Timeline count (${coreTimelineCount})`);
+const firstCoreItem = data.find(item => item.category === 'Core Timeline');
+check(Boolean(firstCoreItem) && indexHtml.includes(`<span class="continue-title" id="continueTitle">${firstCoreItem.title} (${firstCoreItem.year})</span>`), 'index.html #continueTitle must default to first Core Timeline entry');
+const hudPaceMatch = indexHtml.match(/<span class="hud-stat-value" id="hudPace">([^<]+)<\/span>/);
+check(Boolean(hudPaceMatch && /^\d+\.\dh\/d$/.test(hudPaceMatch[1])), 'index.html #hudPace must be pre-rendered as numeric X.Xh/d value');
 check(indexHtml.includes('id="faq"'), 'index.html missing visible FAQ section');
 check(indexHtml.includes('class="faq-item"'), 'index.html missing visible FAQ items');
 check(indexHtml.includes('class="footer-disclaimer"'), 'index.html missing footer legal disclaimer');
@@ -196,6 +211,7 @@ if (fs.existsSync(cssPath)) {
   check(Boolean(hudMatch && parseInt(hudMatch[1], 10) >= 90), '.sticky-hud-rail must have z-index >= 90 to prevent card overlap');
   check(css.includes('.user-rating-btn.is-locked'), 'style.css missing .user-rating-btn.is-locked rule');
   check(css.includes('.rating-lock-icon'), 'style.css missing .rating-lock-icon rule');
+  check(!css.includes('.hud-scope-pill'), 'style.css must remove obsolete .hud-scope-pill rules');
 }
 
 check(indexHtml.includes('class="user-rating-btn is-locked"'), 'index.html missing locked rating button state');
@@ -238,6 +254,10 @@ if (fs.existsSync(appJsPath)) {
   check(appJs.includes('updateBottomButton'), 'app.js must support section-scoped Go to Bottom navigation');
   check(appJs.includes('delete ratingsMap[id]'), 'app.js missing rating cleanup on unmark/skip');
   check(appJs.includes("card.classList.remove('has-open-popover')"), 'app.js missing popover cleanup in updateSingleRatingWidget');
+  check(appJs.includes("let activeSection = 'Core Timeline';"), 'app.js must default activeSection to Core Timeline');
+  check(!appJs.includes('hudScopeLabel'), 'app.js must remove obsolete hudScopeLabel references');
+  check(appJs.includes('getSectionPaceTargetDate') && appJs.includes('-12-31'), 'app.js must fall back to December 31 end-of-year pace calculation when no upcoming release exists');
+  check(!appJs.includes("? '--' :"), 'app.js must never render "--" fallback for section pace');
 }
 
 // 7. Validate Floating Action Navigation Buttons
@@ -260,6 +280,9 @@ if (fs.existsSync(appJsPath)) {
 const homepageUpdateDates = [...indexHtml.matchAll(/class="last-updated-date">([^<]+)</g)].map(match => match[1]);
 check(homepageUpdateDates.length === 2, 'index.html must show Last Updated in both header and footer');
 check(new Set(homepageUpdateDates).size === 1, 'index.html header and footer Last Updated dates must match');
+check(/^\d{2}\|\d{2}\|\d{4}$/.test(homepageUpdateDates[0]), 'Last Updated date badge must use DD|MM|YYYY format');
+const [updDay, updMonth, updYear] = homepageUpdateDates[0].split('|');
+const expectedSitemapIso = `${updYear}-${updMonth}-${updDay}`;
 
 // 8. Validate Header Quick Navigation & Go To Bottom Button
 check(indexHtml.includes('id="bottomBtn"'), 'index.html missing #bottomBtn');
@@ -315,6 +338,7 @@ if (fs.existsSync(supportPath)) {
   const supportUpdateDates = [...supportHtml.matchAll(/class="last-updated-date">([^<]+)</g)].map(match => match[1]);
   check(supportUpdateDates.length === 2, 'support.html must show Last Updated in both header and footer');
   check(supportUpdateDates.every(date => date === homepageUpdateDates[0]), 'support.html Last Updated dates must match the homepage');
+  check(supportHtml.includes('href="/style/style.css?v=11"'), 'support.html must use /style/style.css?v=11');
   check(supportHtml.includes('"@type": "BreadcrumbList"') || supportHtml.includes('"@type":"BreadcrumbList"'), 'support.html missing BreadcrumbList JSON-LD');
 }
 
@@ -337,6 +361,7 @@ if (fs.existsSync(supportersPath)) {
   const supportersUpdateDates = [...supportersHtml.matchAll(/class="last-updated-date">([^<]+)</g)].map(match => match[1]);
   check(supportersUpdateDates.length === 2, 'supporters.html must show Last Updated in both header and footer');
   check(supportersUpdateDates.every(date => date === homepageUpdateDates[0]), 'supporters.html Last Updated dates must match the homepage');
+  check(supportersHtml.includes('href="/style/style.css?v=11"'), 'supporters.html must use /style/style.css?v=11');
   check(supportersHtml.includes('"@type": "BreadcrumbList"') || supportersHtml.includes('"@type":"BreadcrumbList"'), 'supporters.html missing BreadcrumbList JSON-LD');
 }
 
@@ -352,6 +377,8 @@ if (fs.existsSync(privacyPolicyPath)) {
   const privacyUpdateDates = [...privacyHtml.matchAll(/class="last-updated-date">([^<]+)</g)].map(match => match[1]);
   check(privacyUpdateDates.length === 2, 'privacy-policy.html must show Last Updated in both header and footer');
   check(privacyUpdateDates.every(date => date === homepageUpdateDates[0]), 'privacy-policy.html Last Updated dates must match the homepage');
+  check(privacyHtml.includes('href="/style/style.css?v=11"'), 'privacy-policy.html must use /style/style.css?v=11');
+  check(privacyHtml.includes('marvel_roadmap_migrated_v2_284'), 'privacy-policy.html must document marvel_roadmap_migrated_v2_284 storage key');
   check(privacyHtml.includes('"@type": "BreadcrumbList"') || privacyHtml.includes('"@type":"BreadcrumbList"'), 'privacy-policy.html missing BreadcrumbList JSON-LD');
 }
 
@@ -390,22 +417,36 @@ if (fs.existsSync(contributorsPath)) {
 }
 
 // 11. Zero Em-Dash & En-Dash Policy Verification
+const wikiFiles = fs.existsSync(path.resolve(__dirname, '../wiki'))
+  ? fs.readdirSync(path.resolve(__dirname, '../wiki'))
+      .filter(f => f.endsWith('.md'))
+      .map(f => `wiki/${f}`)
+  : [];
+
 const filesToCheckNoDashes = [
   'index.html',
   'pages/support.html',
   'pages/supporters.html',
   'pages/privacy-policy.html',
+  'style/style.css',
   'data/data.json',
   'data/data.js',
   'scripts/app.js',
   'scripts/support.js',
   'scripts/supporters.js',
   'scripts/prerender.js',
+  'api/presence.js',
   '.github/workflows/ci-cd.yml',
   'AGENTS.md',
   'CLAUDE.md',
   '.cursorrules',
-  'README.md'
+  'README.md',
+  'CONTRIBUTING.md',
+  'CONTRIBUTORS.md',
+  'CODE_OF_CONDUCT.md',
+  'SECURITY.md',
+  'CITATION.cff',
+  ...wikiFiles
 ];
 
 filesToCheckNoDashes.forEach(relPath => {
@@ -427,6 +468,8 @@ check(sitemapContent.includes('<loc>https://marvel-multiverse-roadmap.vercel.app
 check(sitemapContent.includes('<loc>https://marvel-multiverse-roadmap.vercel.app/supporters</loc>'), 'sitemap.xml missing /supporters URL');
 check(sitemapContent.includes('<loc>https://marvel-multiverse-roadmap.vercel.app/privacy-policy</loc>'), 'sitemap.xml missing /privacy-policy URL');
 check(!sitemapContent.includes('.html</loc>'), 'sitemap.xml should not contain legacy .html URLs');
+const sitemapLastmods = [...sitemapContent.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
+check(sitemapLastmods.length === 4 && sitemapLastmods.every(d => d === expectedSitemapIso), `sitemap.xml <lastmod> dates must all equal ${expectedSitemapIso}`);
 
 // Verify Image Alt Attributes Across All HTML Pages
 [
