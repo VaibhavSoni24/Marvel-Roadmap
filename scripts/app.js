@@ -10,7 +10,11 @@
   const STORAGE_KEY_WATCHED = 'marvel_roadmap_watched_v1';
   const STORAGE_KEY_SKIPPED = 'marvel_roadmap_skipped_v1';
   const STORAGE_KEY_RATINGS = 'marvel_roadmap_ratings_v1';
-  const ASSET_VERSION = 'v=20261207_3';
+  const STORAGE_KEY_MIGRATED_V2 = 'marvel_roadmap_migrated_v2_284';
+  const ASSET_VERSION = 'v=20261207_4';
+
+  // Maps legacy v1 IDs (1-122) to chronological v2 IDs (1-284) so returning users keep 100% of progress
+  const LEGACY_ID_MAP = {1:37,2:40,3:43,4:44,5:45,6:46,7:47,8:49,9:50,10:51,11:52,12:54,13:56,14:61,15:62,16:63,17:66,18:67,19:70,20:74,21:80,22:86,23:88,24:91,25:94,26:98,27:99,28:105,29:108,30:115,31:122,32:123,33:125,34:127,35:133,36:134,37:135,38:136,39:139,40:141,41:142,42:143,43:144,44:146,45:148,46:153,47:155,48:157,49:159,50:161,51:166,52:167,53:172,54:174,55:175,56:176,57:180,58:181,59:183,60:186,61:187,62:189,63:191,64:194,65:196,66:198,67:199,68:200,69:210,70:215,71:217,72:219,73:220,74:223,75:224,76:225,77:226,78:228,79:229,80:230,81:231,82:232,83:233,84:235,85:236,86:237,87:238,88:239,89:240,90:242,91:245,92:246,93:247,94:248,95:249,96:250,97:252,98:253,99:254,100:255,101:257,102:258,103:259,104:260,105:261,106:262,107:264,108:265,109:266,110:267,111:268,112:269,113:271,114:273,115:274,116:275,117:277,118:279,119:281,120:282,121:283,122:284};
 
   const LOCK_ICON_SVG = `<svg class="watched-lock-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
 
@@ -26,9 +30,10 @@
     return Boolean(item && item.release_date && item.release_date > getLocalTodayIso());
   }
 
-  function getLatestUpcomingReleaseDate() {
+  function getLatestUpcomingReleaseDate(scopeItems) {
+    const source = Array.isArray(scopeItems) ? scopeItems : items;
     const today = getLocalTodayIso();
-    return items.reduce((latestDate, item) => {
+    return source.reduce((latestDate, item) => {
       if (item.release_date > today && (!latestDate || item.release_date > latestDate)) {
         return item.release_date;
       }
@@ -47,12 +52,17 @@
   let watchedSet = new Set();
   let skippedSet = new Set();
   let ratingsMap = {}; // { [id]: number }
-  let activeFilter = 'all';
+  let activeSection = 'all';
   let activeStatus = 'all';
   let searchQuery = '';
   let activeHeroLayer = 'A';
   let currentActiveId = 1;
   let presenceInterval = null;
+
+  function getSectionItems() {
+    if (activeSection === 'all') return items;
+    return items.filter(item => item.category === activeSection);
+  }
 
   // DOM Elements
   const timelineList = document.getElementById('timelineList');
@@ -69,6 +79,7 @@
   const resetFiltersBtn = document.getElementById('resetFiltersBtn');
 
   // HUD Elements
+  const hudScopeLabel = document.getElementById('hudScopeLabel');
   const hudHoursLeft = document.getElementById('hudHoursLeft');
   const hudPace = document.getElementById('hudPace');
   const hudHoursSkipped = document.getElementById('hudHoursSkipped');
@@ -95,6 +106,7 @@
   const floatingContinueIcon = document.getElementById('floatingContinueIcon');
   const floatingContinueLabel = document.getElementById('floatingContinueLabel');
   let currentContinueId = null;
+  let currentContinueLabelIndex = null;
 
   // -------------------------------------------------------------------------
   // Initialization
@@ -105,6 +117,7 @@
     hydrateInitialTimeline();
     updateStats();
     updateContinueButton();
+    updateBottomButton();
     startOnlinePresence();
 
     // Set initial background to #1 or first item
@@ -132,6 +145,23 @@
       if (ratings) {
         ratingsMap = JSON.parse(ratings);
       }
+
+      // One-time migration of legacy v1 IDs (1-122) to v2 chronological IDs (1-284)
+      if (!localStorage.getItem(STORAGE_KEY_MIGRATED_V2)) {
+        if (watchedSet.size > 0 || skippedSet.size > 0 || Object.keys(ratingsMap).length > 0) {
+          watchedSet = new Set([...watchedSet].map(id => LEGACY_ID_MAP[id] || id));
+          skippedSet = new Set([...skippedSet].map(id => LEGACY_ID_MAP[id] || id));
+          const migratedRatings = {};
+          for (const [k, v] of Object.entries(ratingsMap)) {
+            const numK = parseInt(k, 10);
+            migratedRatings[LEGACY_ID_MAP[numK] || numK] = v;
+          }
+          ratingsMap = migratedRatings;
+          saveStorage();
+        }
+        localStorage.setItem(STORAGE_KEY_MIGRATED_V2, '1');
+      }
+
       // Sanitize: unreleased titles cannot be marked as watched
       let watchedCleaned = false;
       for (const id of [...watchedSet]) {
@@ -172,24 +202,23 @@
   }
 
   // -------------------------------------------------------------------------
-  // Statistics & Pace Calculation
+  // Statistics & Pace Calculation (Scoped Dynamically to Active Section)
   // -------------------------------------------------------------------------
   function updateStats() {
-    const totalItems = items.length;
+    const sectionItems = getSectionItems();
+    const totalItems = sectionItems.length;
     let watchedCount = 0;
-    let watchedMinutes = 0;
     let skippedCount = 0;
     let skippedMinutes = 0;
     let remainingMinutes = 0;
 
-    items.forEach(item => {
+    sectionItems.forEach(item => {
       const isWatched = watchedSet.has(item.id);
       const isSkipped = skippedSet.has(item.id);
       const runtime = (item.runtime_mins || 120);
 
       if (isWatched) {
         watchedCount++;
-        watchedMinutes += runtime;
       } else if (isSkipped) {
         skippedCount++;
         skippedMinutes += runtime;
@@ -198,20 +227,24 @@
       }
     });
 
-    // Watch Time Left (unwatched & unskipped only)
+    if (hudScopeLabel) {
+      hudScopeLabel.textContent = activeSection === 'all' ? 'All - Complete Catalogue' : activeSection;
+    }
+
+    // Watch Time Left (unwatched & unskipped only within active section)
     const hours = Math.floor(remainingMinutes / 60);
     const mins = remainingMinutes % 60;
     if (hudHoursLeft) {
       hudHoursLeft.textContent = `${hours}h ${mins.toString().padStart(2, '0')}m`;
     }
 
-    // Pace targets the latest scheduled release in the roadmap, when one is upcoming.
-    const targetReleaseDate = getLatestUpcomingReleaseDate();
+    // Pace targets the latest scheduled upcoming release within the active section
+    const targetReleaseDate = getLatestUpcomingReleaseDate(sectionItems);
     const diffDays = targetReleaseDate
       ? Math.max(1, Math.ceil((new Date(`${targetReleaseDate}T00:00:00`) - new Date()) / (1000 * 60 * 60 * 24)))
       : null;
 
-    // Pace (hours/day needed) - based strictly on remaining unskipped watch time.
+    // Pace (hours/day needed) - based strictly on remaining unskipped watch time
     const hoursLeft = remainingMinutes / 60;
     const paceHPerDay = diffDays === null ? null : (hoursLeft / diffDays).toFixed(1);
     if (hudPace) {
@@ -234,39 +267,70 @@
   }
 
   // -------------------------------------------------------------------------
-  // Next Unwatched "Continue" Finder
+  // Next Unwatched "Continue" & Section "Go to Bottom" Navigation
   // -------------------------------------------------------------------------
   function updateContinueButton() {
-    const nextItem = items.find(it => !watchedSet.has(it.id) && !skippedSet.has(it.id));
+    const sectionItems = getSectionItems();
+    const nextIndex = sectionItems.findIndex(it => !watchedSet.has(it.id) && !skippedSet.has(it.id));
+    const nextItem = nextIndex >= 0 ? sectionItems[nextIndex] : null;
     if (nextItem) {
       currentContinueId = nextItem.id;
-      continueTitle.textContent = `${nextItem.title} (${nextItem.year})`;
-      continueBtn.style.display = 'inline-flex';
-      continueBtn.onclick = () => scrollToItem(nextItem.id);
+      currentContinueLabelIndex = nextIndex + 1;
+      if (continueTitle) continueTitle.textContent = `${nextItem.title} (${nextItem.year})`;
+      if (continueBtn) {
+        continueBtn.style.display = 'inline-flex';
+        continueBtn.onclick = () => scrollToItem(nextItem.id);
+      }
     } else {
       currentContinueId = null;
-      continueTitle.textContent = 'All Completed! Up to Date';
-      continueBtn.onclick = () => showToast('🎉 You have completed the entire Multiverse Roadmap!');
+      currentContinueLabelIndex = null;
+      if (continueTitle) {
+        continueTitle.textContent = activeSection === 'all' ? 'All Completed! Up to Date' : `${activeSection} Completed!`;
+      }
+      if (continueBtn) {
+        continueBtn.onclick = () => showToast(
+          activeSection === 'all'
+            ? '🎉 You have completed the entire Multiverse Roadmap!'
+            : `🎉 You have completed all titles in ${activeSection}!`
+        );
+      }
     }
     updateFloatingNavButtons();
+  }
+
+  function updateBottomButton() {
+    if (!bottomBtn) return;
+    const sectionItems = getSectionItems();
+    const lastItem = sectionItems.length > 0 ? sectionItems[sectionItems.length - 1] : null;
+    if (lastItem) {
+      if (bottomTitle) {
+        bottomTitle.textContent = `${lastItem.title} (${lastItem.year})`;
+      }
+      bottomBtn.onclick = () => scrollToItem(lastItem.id);
+    }
   }
 
   function scrollToItem(id) {
     let el = document.getElementById(`title-card-${id}`);
     if (!el) {
-      // If card was hidden by filters or search query, reset to show all
-      activeFilter = 'all';
+      const targetItem = items.find(it => it.id === id);
+      if (targetItem && activeSection !== 'all' && targetItem.category !== activeSection) {
+        activeSection = 'all';
+      }
       activeStatus = 'all';
       searchQuery = '';
       if (searchInput) searchInput.value = '';
       if (clearSearchBtn) clearSearchBtn.style.display = 'none';
       document.querySelectorAll('.chip-btn').forEach(b => {
-        if (b.dataset.filter === 'all' || b.dataset.status === 'all') {
+        if (b.dataset.section === activeSection || b.dataset.status === 'all') {
           b.classList.add('active');
         } else {
           b.classList.remove('active');
         }
       });
+      updateStats();
+      updateContinueButton();
+      updateBottomButton();
       renderTimeline();
       el = document.getElementById(`title-card-${id}`);
     }
@@ -332,11 +396,11 @@
           floatingContinueIcon.innerHTML = isAbove ? ARROW_UP_SVG : ARROW_DOWN_SVG;
         }
         if (floatingContinueLabel) {
-          floatingContinueLabel.textContent = `Continue #${currentContinueId}`;
+          floatingContinueLabel.textContent = `Continue #${currentContinueLabelIndex || currentContinueId}`;
         }
         floatingContinueBtn.title = isAbove
-          ? `Scroll up to current continue card #${currentContinueId}`
-          : `Scroll down to current continue card #${currentContinueId}`;
+          ? `Scroll up to current continue card #${currentContinueLabelIndex || currentContinueId}`
+          : `Scroll down to current continue card #${currentContinueLabelIndex || currentContinueId}`;
       }
     }
   }
@@ -519,11 +583,12 @@ function getWatchProvidersHtml(item) {
   function renderTimeline() {
     timelineList.innerHTML = '';
 
-    const filteredItems = items.filter(item => {
-      // Universe filter
-      if (activeFilter !== 'all' && item.category !== activeFilter) {
-        return false;
-      }
+    const sectionItems = getSectionItems();
+    const sectionTotal = sectionItems.length;
+    const sectionPosMap = new Map();
+    sectionItems.forEach((it, idx) => sectionPosMap.set(it.id, idx + 1));
+
+    const filteredItems = sectionItems.filter(item => {
       // Status filter
       const isWatched = watchedSet.has(item.id);
       const isSkipped = skippedSet.has(item.id);
@@ -541,7 +606,7 @@ function getWatchProvidersHtml(item) {
         const q = searchQuery.toLowerCase();
         const matchTitle = item.title.toLowerCase().includes(q);
         const matchYear = item.year.toString().includes(q);
-        const matchUniv = item.universe.toLowerCase().includes(q);
+        const matchUniv = item.universe ? item.universe.toLowerCase().includes(q) : false;
         const matchCat = item.category.toLowerCase().includes(q);
         const matchDesc = item.description ? item.description.toLowerCase().includes(q) : false;
         if (!matchTitle && !matchYear && !matchUniv && !matchCat && !matchDesc) {
@@ -564,18 +629,20 @@ function getWatchProvidersHtml(item) {
       const isSkipped = skippedSet.has(item.id);
       const userRating = ratingsMap[item.id] || null;
       const sideClass = (index % 2 === 0) ? 'side-left' : 'side-right';
+      const displayPos = sectionPosMap.get(item.id) || item.id;
 
       const li = document.createElement('li');
       li.className = `timeline-item ${sideClass} ${isUnreleased ? 'is-unreleased' : ''} ${isWatched ? 'is-watched' : ''} ${isSkipped ? 'is-skipped' : ''}`;
       li.id = `title-card-${item.id}`;
       li.dataset.id = item.id;
 
-      // Category badge class
-      let badgeClass = 'badge-legacy';
-      if (item.category === 'MCU') badgeClass = 'badge-mcu';
-      else if (item.category === 'Fox') badgeClass = 'badge-fox';
-      else if (item.category === 'Sony') badgeClass = 'badge-sony';
-      else if (item.category === 'Defenders') badgeClass = 'badge-defenders';
+      // Section badge class
+      let badgeClass = 'badge-core';
+      if (item.category === 'Animation') badgeClass = 'badge-animation';
+      else if (item.category === 'Shorts & Specials') badgeClass = 'badge-shorts';
+      else if (item.category === 'LEGO & Crossovers') badgeClass = 'badge-lego';
+      else if (item.category === 'Documentaries & Extras') badgeClass = 'badge-docs';
+      else if (item.category === 'Legacy & Archive') badgeClass = 'badge-legacy-archive';
 
       // Watch time layout: Series (3 metrics) vs Movie (1 metric)
       let watchTimeHtml = '';
@@ -613,7 +680,7 @@ function getWatchProvidersHtml(item) {
 
       li.innerHTML = `
         <div class="timeline-node" aria-hidden="true">
-          <span>${item.id}</span>
+          <span>${displayPos}</span>
         </div>
         <article class="timeline-card">
           <div class="card-media">
@@ -631,9 +698,9 @@ function getWatchProvidersHtml(item) {
 
           <div class="card-body">
             <div class="card-topline">
-              <span class="card-index">#${item.id} / ${items.length}</span>
+              <span class="card-index">#${displayPos} / ${sectionTotal}</span>
               <time class="card-date">${item.release_date}</time>
-              <span class="card-universe-badge ${badgeClass}">${item.universe}</span>
+              <span class="card-universe-badge ${badgeClass}">${item.category}</span>
             </div>
 
             <h2 class="card-title">${item.title}</h2>
@@ -859,16 +926,26 @@ function getWatchProvidersHtml(item) {
       }
     });
 
-    // Universe Filters
-    document.getElementById('universeFilters').addEventListener('click', (e) => {
-      const btn = e.target.closest('.chip-btn');
-      if (btn) {
-        document.querySelectorAll('#universeFilters .chip-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeFilter = btn.dataset.filter;
-        renderTimeline();
-      }
-    });
+    // Primary 7 Section Navigation Filters
+    const sectionFiltersEl = document.getElementById('sectionFilters');
+    if (sectionFiltersEl) {
+      sectionFiltersEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip-btn');
+        if (btn && btn.dataset.section) {
+          document.querySelectorAll('#sectionFilters .chip-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeSection = btn.dataset.section;
+          updateStats();
+          updateContinueButton();
+          updateBottomButton();
+          renderTimeline();
+          const secItems = getSectionItems();
+          if (secItems.length > 0) {
+            setBackground(secItems[0].id);
+          }
+        }
+      });
+    }
 
     // Status Filters
     document.getElementById('statusFilters').addEventListener('click', (e) => {
@@ -913,15 +990,18 @@ function getWatchProvidersHtml(item) {
       searchInput.value = '';
       searchQuery = '';
       clearSearchBtn.style.display = 'none';
-      activeFilter = 'all';
+      activeSection = 'all';
       activeStatus = 'all';
       document.querySelectorAll('.chip-btn').forEach(b => {
-        if (b.dataset.filter === 'all' || b.dataset.status === 'all') {
+        if (b.dataset.section === 'all' || b.dataset.status === 'all') {
           b.classList.add('active');
         } else {
           b.classList.remove('active');
         }
       });
+      updateStats();
+      updateContinueButton();
+      updateBottomButton();
       renderTimeline();
     });
 
@@ -938,17 +1018,8 @@ function getWatchProvidersHtml(item) {
     // Reset All Progress
     resetProgressBtn.addEventListener('click', handleResetProgress);
 
-    // Go to Bottom (Last Card) Navigation
-    if (bottomBtn) {
-      const lastItem = items.length > 0 ? items[items.length - 1] : null;
-      if (lastItem && bottomTitle) {
-        bottomTitle.textContent = `${lastItem.title} (${lastItem.year})`;
-      }
-      bottomBtn.addEventListener('click', () => {
-        const lastId = lastItem ? lastItem.id : (items.length || 122);
-        scrollToItem(lastId);
-      });
-    }
+    // Go to Bottom (Last Card in Active Section) Navigation
+    updateBottomButton();
 
     // Close open popovers on scroll
     window.addEventListener('scroll', () => {
@@ -1193,10 +1264,12 @@ function getWatchProvidersHtml(item) {
 
   function handleShare() {
     if (navigator.share) {
-      const watched = watchedSet.size;
+      const sectionItems = getSectionItems();
+      const watchedInScope = sectionItems.filter(it => watchedSet.has(it.id)).length;
+      const scopeLabel = activeSection === 'all' ? 'complete Marvel Multiverse Roadmap' : `${activeSection} section on Marvel Multiverse Roadmap`;
       navigator.share({
         title: 'Marvel Multiverse Roadmap',
-        text: `I've watched ${watched}/${items.length} Marvel titles on the complete Marvel Multiverse Roadmap!`,
+        text: `I've watched ${watchedInScope}/${sectionItems.length} titles in the ${scopeLabel}!`,
         url: window.location.href
       }).catch(() => {});
     } else {
@@ -1216,6 +1289,7 @@ function getWatchProvidersHtml(item) {
       saveStorage();
       updateStats();
       updateContinueButton();
+      updateBottomButton();
       renderTimeline();
       showToast('Progress has been reset.');
     }

@@ -76,20 +76,20 @@ jobs:
           PROD_HTML=$(curl -sSL --fail https://marvel-multiverse-roadmap.vercel.app/)
 
           # Check Title
-          echo "$PROD_HTML" | grep -F "Marvel Multiverse Roadmap: Complete Watch Tracker (1998-Present)" > /dev/null || {
+          echo "$PROD_HTML" | grep -F "Marvel Multiverse Roadmap: Complete Watch Tracker (1944-Present)" > /dev/null || {
             echo "::error::Homepage roadmap title missing or incorrect!"
             exit 1
           }
 
-          # Check Card #1 (Blade)
+          # Check Card #1
           echo "$PROD_HTML" | grep -F 'id="title-card-1"' > /dev/null || {
-            echo "::error::Card #1 (Blade) missing from production HTML!"
+            echo "::error::Card #1 missing from production HTML!"
             exit 1
           }
 
           # Check the final roadmap card
-          echo "$PROD_HTML" | grep -F 'id="title-card-122"' > /dev/null || {
-            echo "::error::Final roadmap card (#122) missing from production HTML!"
+          echo "$PROD_HTML" | grep -F 'id="title-card-284"' > /dev/null || {
+            echo "::error::Final roadmap card (#284) missing from production HTML!"
             exit 1
           }
 

@@ -463,10 +463,9 @@ body {
 
 .filter-groups-wrapper {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
 }
 
 .chips-group {
@@ -474,6 +473,27 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+}
+
+.chips-group-sections {
+  width: 100%;
+}
+
+.section-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.section-chip-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+
+.chip-btn.active .section-chip-count {
+  opacity: 0.85;
 }
 
 .filter-label {
@@ -537,6 +557,22 @@ body {
   position: relative;
   overflow: hidden;
   max-width: 90%;
+}
+
+.hud-scope-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #e2e8f0;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .hud-stats-row {
@@ -876,28 +912,44 @@ body {
   letter-spacing: 0.4px;
 }
 
+.card-universe-badge.badge-core,
 .card-universe-badge.badge-mcu {
   background: rgba(229, 9, 20, 0.2);
   border-color: rgba(229, 9, 20, 0.4);
   color: #fca5a5;
 }
 
+.card-universe-badge.badge-animation,
 .card-universe-badge.badge-fox {
-  background: rgba(59, 130, 246, 0.2);
-  border-color: rgba(59, 130, 246, 0.4);
-  color: #93c5fd;
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #bae6fd;
 }
 
+.card-universe-badge.badge-shorts,
+.card-universe-badge.badge-defenders {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: rgba(245, 158, 11, 0.42);
+  color: #fde68a;
+}
+
+.card-universe-badge.badge-lego {
+  background: rgba(34, 197, 94, 0.18);
+  border-color: rgba(34, 197, 94, 0.4);
+  color: #bbf7d0;
+}
+
+.card-universe-badge.badge-docs,
 .card-universe-badge.badge-sony {
   background: rgba(168, 85, 247, 0.2);
   border-color: rgba(168, 85, 247, 0.4);
   color: #d8b4fe;
 }
 
-.card-universe-badge.badge-defenders {
-  background: rgba(234, 179, 8, 0.2);
-  border-color: rgba(234, 179, 8, 0.4);
-  color: #fde047;
+.card-universe-badge.badge-legacy-archive {
+  background: rgba(148, 163, 184, 0.18);
+  border-color: rgba(148, 163, 184, 0.35);
+  color: #cbd5e1;
 }
 
 /* Card Title */
@@ -1856,6 +1908,25 @@ body {
    Responsive Layout (Mobile & Tablet)
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
+  .online-presence {
+    position: static;
+    width: fit-content;
+    margin: 12px 20px 0 auto;
+    z-index: 20;
+  }
+
+  .site-container {
+    padding-top: 12px;
+  }
+
+  .sticky-hud-inner {
+    flex-direction: column;
+    gap: 8px;
+    border-radius: var(--radius-lg);
+    padding: 10px 18px;
+    max-width: 96%;
+  }
+
   .timeline-central-rail {
     left: 28px;
   }
@@ -1937,12 +2008,27 @@ body {
   }
 
   .online-presence {
-    top: 10px;
-    right: 12px;
+    position: static;
+    width: fit-content;
+    margin: 10px 12px 0 auto;
+    z-index: 20;
   }
 
   .site-container {
-    padding: 48px 12px 90px;
+    padding: 12px 12px 90px;
+  }
+
+  .sticky-hud-inner {
+    flex-direction: column;
+    border-radius: var(--radius-lg);
+    padding: 8px 14px;
+    gap: 6px;
+    max-width: 100%;
+  }
+
+  .hud-scope-pill {
+    font-size: 0.65rem;
+    padding: 3px 9px;
   }
 
   .timeline-card {
@@ -1962,11 +2048,6 @@ body {
 
   .card-poster-img {
     object-position: center 20%;
-  }
-
-  .sticky-hud-inner {
-    padding: 6px 14px;
-    gap: 8px;
   }
 
   .hud-stats-row {
@@ -2176,7 +2257,7 @@ body {
 
 @media (max-width: 360px) {
   .site-container {
-    padding: 46px 8px 80px;
+    padding: 10px 8px 80px;
   }
 
   .hero-title-main {
