@@ -42,12 +42,12 @@ Instead of heavyweight frontend frameworks (React, Next.js, Vue) that ship megab
 
 ## 2. Static Pre-Rendering Pipeline (`scripts/prerender.js`)
 
-To ensure search engines (Googlebot, Bing) and non-JavaScript clients can immediately parse all 122 title cards:
+To ensure search engines (Googlebot, Bing) and non-JavaScript clients can immediately parse all 284 title cards:
 * **Build Step**: `npm run prerender` executes `node scripts/prerender.js`.
 * **Output**:
-  * Injects all 122 fully formed `<li class="timeline-item">` elements directly into `index.html`.
+  * Injects all 284 fully formed `<li class="timeline-item">` elements directly into `index.html`.
   * Computes initial HUD values (`LEFT`, `PACE`) for instant first-paint display before client-side hydration.
-  * Injects 122-item Schema.org `ItemList`, `WebApplication`, and `FAQPage` JSON-LD structured data.
+  * Injects 284-item Schema.org `ItemList`, `WebApplication`, and `FAQPage` JSON-LD structured data.
 
 ---
 
@@ -95,7 +95,7 @@ The online presence indicator at the top right displays active visitors without 
 Every pull request and push to `main` executes GitHub Actions (`.github/workflows/ci-cd.yml`):
 * `npm run lint`: Verifies syntax across all JS files via `node --check`.
 * `npm test`: Executes `test/validate-data.js`:
-  * Validates sequential dataset integrity (1 to 122).
-  * Asserts all 244 portrait and landscape WebP images exist on disk.
+  * Validates sequential dataset integrity (1 to 284) across the 6 content categories.
+  * Asserts all 568 portrait and landscape WebP images (plus JPEG fallbacks) exist on disk.
   * Asserts all community documents (`README.md`, `CONTRIBUTING.md`, `CONTRIBUTORS.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CITATION.cff`) exist.
   * Validates SEO metadata, Schema.org graph, and z-index regression rules.

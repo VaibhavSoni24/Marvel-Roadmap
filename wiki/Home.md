@@ -2,7 +2,7 @@
 
 Welcome to the official documentation and reference wiki for the **Marvel Multiverse Roadmap**!
 
-The Marvel Multiverse Roadmap is a complete, continuously maintained release-order guide and watch tracker for **122 canonical and multiverse titles** across 28 years (1998-Present), with filters, runtimes, trailers, and personal progress tracking.
+The Marvel Multiverse Roadmap is a complete, continuously maintained release-order guide and watch tracker for **284 Marvel screen productions** spanning 1944 to the present day across **7 primary sections**, with section-scoped runtimes, pace tracking, trailers, and personal progress tracking.
 
 🌐 **Live Web Application**: [https://marvel-multiverse-roadmap.vercel.app/](https://marvel-multiverse-roadmap.vercel.app/)  
 📂 **Source Code Repository**: [https://github.com/VaibhavSoni24/Marvel-Roadmap](https://github.com/VaibhavSoni24/Marvel-Roadmap)
@@ -19,7 +19,7 @@ Explore the dedicated guides in this wiki:
 
 ### 2. Multiverse Timelines & Universes
 * **[Fox X-Men Timeline Guide](Fox-X-Men-Timeline)**: How *X-Men (2000)*, *First Class*, *Days of Future Past*, *Logan*, and *Deadpool* weave into the overarching Multiverse.
-* **[Post-Credits Stingers Index](Post-Credits-Stingers-Index)**: Detailed compendium of post-credits stingers across the 122 titles and the multiverse storylines they set in motion.
+* **[Post-Credits Stingers Index](Post-Credits-Stingers-Index)**: Detailed compendium of notable post-credits stingers and multiverse payoffs across the roadmap.
 
 ### 3. Developer & Technical Specifications
 * **[Architecture & Tech Stack](Architecture-and-Tech-Stack)**: The technical design behind zero-dependency Vanilla JS, responsive glassmorphism, the static pre-rendering SEO pipeline, and Vercel Serverless presence telemetry.
@@ -29,20 +29,23 @@ Explore the dedicated guides in this wiki:
 ## 📊 Roadmap Overview at a Glance
 
 ```text
-Total Multiverse Titles:     122
-Total Watch Time:            ~426 Hours, 09 Minutes
-Date Range:                  August 1998 (Blade) to Present
+Total Catalog Titles:        284
+Total Watch Time:            ~1780 Hours, 29 Minutes
+Date Range:                  February 1944 (Captain America Serial) to Present
+Primary Navigation:          7 Dedicated Sections (All + 6 Curated Categories)
 ```
 
-### Universe Breakdown
+### Section Breakdown
 
-| Universe / Franchise | Number of Titles | Earliest Title | Latest Listed Title |
+| Section | Number of Titles | What It Contains | Date Span |
 | :--- | :---: | :--- | :--- |
-| **Marvel Cinematic Universe (MCU)** | **65** | *Iron Man (2008)* | *Avengers: Doomsday (upcoming)* |
-| **Fox X-Men & Fantastic Four** | **18** | *X-Men (2000)* | *Deadpool & Wolverine (2024)* |
-| **Marvel Television Defenders Saga** | **16** | *Daredevil S1 (2015)* | *Jessica Jones S3 (2019)* |
-| **Sony's Spider-Man Universes** | **13** | *Spider-Man (2002)* | *Kraven the Hunter (2024)* |
-| **Legacy Marvel Classics** | **10** | *Blade (1998)* | *Ghost Rider: Spirit of Vengeance (2011)* |
+| **All - Complete Catalogue** | **284** | Every included Marvel screen production in release order | 1944 - Present |
+| **Core Timeline** | **116** | Main live-action movies & scripted series (MCU, Fox, Sony, Defenders, AoS, Spider-Noir) | 1998 - Present |
+| **Animation** | **80** | Animated movies, TV series, Marvel Anime, Marvel Rising, Big Hero 6, What If...? | 1966 - 2026 |
+| **Shorts & Specials** | **34** | Marvel One-Shots, short films, web series, Special Presentations, bonus stories | 2009 - 2026 |
+| **LEGO & Crossovers** | **8** | LEGO Marvel specials/miniseries & Phineas and Ferb crossover | 2013 - 2025 |
+| **Documentaries & Extras** | **9** | Behind-the-scenes specials, Assembled, Legends, Marvel's 616, MPower | 2014 - 2023 |
+| **Legacy & Archive** | **37** | Vintage 1944 serial, 1970s-90s TV films, pilots, rare adaptations & 15 motion comics | 1944 - 2015 |
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "name": "marvel-multiverse-roadmap",
   "version": "1.0.0",
-  "description": "A complete Marvel release-order roadmap and watch tracker across MCU, Fox, Sony, Defenders, and Legacy universes, from 1998 through the latest releases.",
+  "description": "A complete Marvel release-order roadmap and watch tracker across 284 screen productions (1944-Present) organized into 7 primary sections.",
   "main": "index.html",
   "scripts": {
     "prerender": "node scripts/prerender.js",
@@ -17,6 +17,7 @@
     "mcu",
     "marvel-movies",
     "marvel-series",
+    "marvel-animation",
     "watch-order",
     "roadmap",
     "multiverse"

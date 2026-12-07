@@ -1,7 +1,7 @@
 # CLAUDE.md - Instructions for Claude Code
 
 ## Project Context
-The Marvel Multiverse Roadmap is a zero-dependency Vanilla HTML5/CSS3/ES6+ web application tracking 122 Marvel titles in release order from 1998 to the present day.
+The Marvel Multiverse Roadmap is a zero-dependency Vanilla HTML5/CSS3/ES6+ web application tracking **284** Marvel screen productions in release order from **1944 to the present day** across **7 primary sections** (`All`, `Core Timeline`, `Animation`, `Shorts & Specials`, `LEGO & Crossovers`, `Documentaries & Extras`, and `Legacy & Archive`).
 
 - Live Production: https://marvel-multiverse-roadmap.vercel.app/
 - Maintainer: Vaibhav Soni (@VaibhavSoni24)

@@ -1,6 +1,6 @@
 # 🎬 Post-Credits Stingers & Multiverse Connections
 
-Post-credits stingers are the connective tissue of the Marvel Multiverse. Here are the most pivotal post-credits scenes in the 122-title marathon and the future multiverse events they unleash.
+Post-credits stingers are the connective tissue of the Marvel Multiverse. Here are the most pivotal post-credits scenes in the 284-title roadmap and the future multiverse events they unleash.
 
 ---
 

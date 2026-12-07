@@ -50,7 +50,7 @@ Before submitting changes, ensure your local changes pass all automated integrit
 # Validate JavaScript syntax
 npm run lint
 
-# Validate all 122 items, media paths, and SEO metadata
+# Validate all 284 items, media paths, 7 sections, and SEO metadata
 npm test
 ```
 
@@ -64,7 +64,8 @@ If you use AI coding assistants (such as Claude Code, Cursor, Antigravity, GitHu
 - Ensure all automated checks (`npm run lint` and `npm test`) pass cleanly before submitting your pull request.
 
 The validation suite checks:
-- JSON structure and sequential ID order (1 to 122).
+- JSON structure and sequential ID order (1 to 284).
+- Section assignment across the 6 content categories (`Core Timeline`, `Animation`, `Shorts & Specials`, `LEGO & Crossovers`, `Documentaries & Extras`, `Legacy & Archive`).
 - Existence of portrait posters (`poster/portrait/*.webp`) and landscape backdrops (`poster/landscape/*.webp`).
 - Format of release dates (`YYYY-MM-DD`), runtime minutes, and trailer URLs.
 - SEO assets (`sitemap.xml`, `robots.txt`, `og-image.jpg`).
@@ -92,13 +93,13 @@ When updating entries in `data/data.json`:
 
 ```json
 {
-  "id": 17,
+  "id": 66,
   "title": "Iron Man",
   "release_date": "2008-05-02",
   "year": 2008,
   "type": "movie",
   "universe": "MCU",
-  "category": "MCU",
+  "category": "Core Timeline",
   "runtime_mins": 126,
   "watch_time": "2h 06m",
   "rating": "7.9/10",

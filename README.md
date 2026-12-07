@@ -1,12 +1,12 @@
-# 🎬 Marvel Multiverse Roadmap (1998 - Present)
+# 🎬 Marvel Multiverse Roadmap (1944 - Present)
 
 [![CI/CD Pipeline](https://github.com/VaibhavSoni24/Marvel-Roadmap/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/VaibhavSoni24/Marvel-Roadmap/actions/workflows/ci-cd.yml)
 [![Vercel Deployment](https://img.shields.io/badge/Deployment-Live-22c55e?style=flat&logo=vercel)](https://marvel-multiverse-roadmap.vercel.app/)
-[![Roadmap](https://img.shields.io/badge/Roadmap-122%20Titles-e50914?style=flat&logo=marvel)](https://marvel-multiverse-roadmap.vercel.app/)
+[![Roadmap](https://img.shields.io/badge/Roadmap-284%20Titles-e50914?style=flat&logo=marvel)](https://marvel-multiverse-roadmap.vercel.app/)
 [![Contributors](https://img.shields.io/github/contributors/VaibhavSoni24/Marvel-Roadmap?style=flat&logo=github&color=orange)](CONTRIBUTORS.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-> **The complete, continuously updated release-order Marvel watch tracker across MCU, Fox X-Men, Sony Spider-Man, Marvel Television Defenders, and Legacy universes from 1998 to today.**
+> **The complete, continuously updated release-order Marvel screen tracker covering 284 titles (1944-Present) across Core Timeline, Animation, Shorts & Specials, LEGO & Crossovers, Documentaries & Extras, and Legacy & Archive.**
 >
 > 🌐 **Live Application**: [https://marvel-multiverse-roadmap.vercel.app/](https://marvel-multiverse-roadmap.vercel.app/)
 >
@@ -16,13 +16,18 @@
 
 ## ✨ Features
 
-- **🎯 Complete 122-Title Marvel Roadmap**: Browse the release-order collection from *Blade (1998)* through the latest listed Marvel releases, including upcoming titles.
-- **📝 Contextual One-Line Descriptions**: Every single movie and series card includes a concise one-line synopsis detailing what the entry is and its role in the Marvel Multiverse.
-- **📊 Interactive Sticky HUD Rail**:
-  - **LEFT**: Live watch hours & minutes remaining across unwatched & unskipped titles.
-  - **PACE**: Calculated hours/day pace tracker to finish before the latest scheduled upcoming release.
-  - **SKIPPED**: Live watch time of skipped titles, omitted from remaining watch time and pace calculations.
-  - **DONE**: Live completion counter (`x/122`) with real-time percentage and progress bar.
+- **🎯 Complete 284-Title Marvel Roadmap**: Browse the chronological release-order catalog from *Captain America (1944)* through the latest live-action, animated, short-form, LEGO crossover, documentary, and archival releases.
+- **🧭 Seven Primary Navigation Sections**:
+  - **All - Complete Catalogue (284)**: Every included Marvel screen production in release order.
+  - **Core Timeline (116)**: Main live-action movies and scripted TV series (MCU, Fox X-Men, Sony Spider-Verse, Defenders Saga, Agents of S.H.I.E.L.D., Agent Carter, Legion, Spider-Noir, etc.).
+  - **Animation (80)**: Animated movies, TV series, Marvel Anime, Marvel Rising, Big Hero 6, What If...?, X-Men '97, and animated specials.
+  - **Shorts & Specials (34)**: Marvel One-Shots, short films, web series, Special Presentations, and bonus stories.
+  - **LEGO & Crossovers (8)**: LEGO Marvel productions and cross-franchise specials.
+  - **Documentaries & Extras (9)**: Behind-the-scenes productions, docuseries, recaps, and historical features.
+  - **Legacy & Archive (37)**: Vintage TV films, serials, pilots, motion comics, and rare adaptations.
+- **📝 Contextual One-Line Descriptions**: Every single movie and series card includes a concise synopsis detailing what the entry is and its role across Marvel screen history.
+- **📊 Section-Scoped Interactive Sticky HUD Rail**:
+  - Dynamically recalculates **LEFT**, **PACE**, **SKIPPED**, **DONE** (`x/N`), progress bar, **Continue >**, and **Go to Bottom** specifically for whichever of the 7 sections is active (and tracks all 284 titles in **All**).
 - **🔒 Unreleased Title Lock & Re-release Watch-Time Rule**:
   - Upcoming releases whose date has not arrived yet are automatically locked from being marked as watched until release day.
   - Theatrical re-releases and extended cuts (e.g., *Avengers: Endgame Encore*, *Spider-Man: (Brand New) Brand New Day*) track only the duration of newly added scenes and post-credits stingers so total watch time is never double-counted.
@@ -51,12 +56,12 @@
   - *Note on Analytics*: This counter provides a lightweight real-time pulse of active users. For persistent, comprehensive visitor telemetry and traffic source breakdown, integrate a dedicated analytics service such as Vercel Web Analytics or Google Analytics.
 - **🎬 Official YouTube Trailers**:
   - Embedded responsive modal player with direct YouTube links for all titles.
-- **⚡ Real-Time Search & Universe Filtering**:
-  - Instant search across title, release year, character, universe tags, and descriptions.
-  - Quick chips with exact dataset counts: **All (122)**, **MCU (65)**, **Fox (18)**, **Defenders (16)**, **Sony (13)**, and **Legacy (10)**.
+- **⚡ Real-Time Search & 7 Primary Sections**:
+  - Instant search across title, release year, character, section, continuity tags, and descriptions.
+  - Section navigation with live counts: **All (284)**, **Core Timeline (116)**, **Animation (80)**, **Shorts & Specials (34)**, **LEGO & Crossovers (8)**, **Documentaries & Extras (9)**, and **Legacy & Archive (37)**.
   - Status filters: **All**, **Remaining**, **Watched**, and **Skipped**.
-- **🚀 One-Click "Continue" & "Go to Bottom" Navigation**:
-  - Instant navigation to either your next unwatched milestone or directly to the latest title on the roadmap.
+- **🚀 Section-Aware "Continue" & "Go to Bottom" Navigation**:
+  - Instant navigation to either your next unwatched milestone or the final title inside the active section.
 - **📱 Responsive Multi-Device Architecture**:
   - Engineered for clean presentation across all screen sizes: ultra-compact phones (320px-360px), modern iOS & Android devices (375px-430px), tablets (768px-1024px), up to 4K desktop screens.
   - Features zero horizontal overflow, touch-friendly 33px uniform action buttons, iOS safe-area insets, and aspect-ratio constrained tablet cards.
@@ -73,7 +78,7 @@ Marvel Roadmap/
 ├── assets/              # Static branding, vector icons, provider badges & payment assets
 │   └── providers/       # High-resolution vector badges for streaming platforms
 ├── data/
-│   ├── data.js          # JavaScript dataset of all 122 Marvel titles
+│   ├── data.js          # JavaScript dataset of all 284 Marvel titles
 │   └── data.json        # JSON export of the complete roadmap dataset
 ├── pages/
 │   ├── privacy-policy.html # Dedicated zero-tracking privacy and data policy
@@ -156,8 +161,8 @@ The project features a full **Continuous Integration & Continuous Deployment** p
 
 - **Lint & Syntax Checks**: Validates all JavaScript files using `node --check`.
 - **Integrity Test Suite**: Runs `npm test` (`test/validate-data.js`) to verify:
-  - Exact 122 sequentially indexed titles.
-  - Presence of all 244 local WebP images.
+  - Exact 284 sequentially indexed titles across 7 primary sections.
+  - Presence of all 568 local WebP images (284 portrait + 284 landscape, plus JPEG fallbacks).
   - Validity of release dates, runtimes, and trailer URLs.
   - SEO readiness (`sitemap.xml`, `robots.txt`, `og-image.jpg`, meta tags).
 - **Automated Deployment**: Automatically deploys the production build to Vercel upon merging or pushing to `main`.
@@ -187,22 +192,23 @@ For detailed contribution breakdowns, PR links, and milestones, please see [CONT
 
 ---
 
-## 📽️ Multiverse Scope (122 Titles)
+## 📽️ Complete Section Breakdown (284 Titles, ~1780h 29m)
 
-- **Marvel Cinematic Universe (65 titles)**: Phases 1 through 6 from *Iron Man (2008)* to the latest theatrical and streaming releases (including *Avengers: Endgame Encore* and *Spider-Man: (Brand New) Brand New Day*).
-- **Fox X-Men & Fantastic Four (18 titles)**: *X-Men 1-3, First Class, Days of Future Past, Apocalypse, Logan, Deadpool 1 & 2, Dark Phoenix, The New Mutants, Fantastic Four*.
-- **Marvel Television Defenders Saga (16 titles)**: *Daredevil, Jessica Jones, Luke Cage, Iron Fist, The Defenders, The Punisher*.
-- **Sony's Spider-Man Universes (13 titles)**: *Sam Raimi Trilogy, The Amazing Spider-Man 1 & 2, Into/Across the Spider-Verse, Venom 1-3, Morbius, Madame Web, Kraven the Hunter*.
-- **Legacy Marvel Classics (10 titles)**: *Blade Trilogy, Daredevil (2003), Elektra, Hulk (2003), The Punisher (2004), Punisher: War Zone, Ghost Rider 1 & 2*.
+- **Core Timeline (116 titles)**: Live-action cinema & scripted series spanning MCU Phases 1-6, Fox X-Men & Fantastic Four, Sony's Spider-Man & Spider-Verse, Netflix/Defenders Saga, *Agents of S.H.I.E.L.D.*, *Agent Carter*, *Inhumans*, *Legion*, *The Gifted*, *Runaways*, *Cloak & Dagger*, *Helstrom*, *Spider-Noir (2026)*, Legacy films, and theatrical re-releases.
+- **Animation (80 titles)**: Classic 1966-1982 series, 1990s-2000s classics (*X-Men: TAS*, *Spider-Man: TAS*, *Spectacular Spider-Man*, *X-Men: Evolution*), 2010s-2020s series (*Earth's Mightiest Heroes*, *Marvel Anime*, *What If...?*, *X-Men '97*, *Hit-Monkey*, *Moon Girl*), Marvel Animated Features (1980-2016), *Marvel Rising* (9 entries), and *Big Hero 6* animated entries.
+- **Shorts & Specials (34 titles)**: All 8 Marvel One-Shots & *Team Thor* mockumentaries, *No Good Deed*, *Peter's To-Do List*, *Spider-Ham*, *Deadpool and Korg React*, *The Spider Within*, *Werewolf by Night*, *Guardians Holiday Special*, *Punisher: One Last Kill*, *I Am Groot*, and animated web shorts (*It's Jeff*, *Today in Marvel History*, *Baymax* shorts, *What the--?!*, *H.E.R.B.I.E.*).
+- **LEGO & Crossovers (8 titles)**: *Phineas and Ferb: Mission Marvel* and all 7 LEGO Marvel animated specials/miniseries.
+- **Documentaries & Extras (9 titles)**: *Assembling a Universe*, *Marvel 75 Years*, *Expanding the Universe*, *Marvel's Hero Project*, *Marvel's 616*, *Assembled*, *Legends*, *Voices Rising*, and *MPower*.
+- **Legacy & Archive (37 titles)**: *Captain America (1944)* 15-chapter serial, 1970s-1990s TV films, Toei *Spider-Man*, archive TV-film edits, 1986 *Howard the Duck*, 1991 *Power Pack*, *Generation X*, *Nick Fury (1998)*, *Mutant X*, *Man-Thing*, *Blade: The Series*, and all 15 Marvel Knights motion comics.
 
 ---
 
 ## 🛠️ Tech Stack
 
 - **Core**: Vanilla HTML5 (Pre-rendered for search crawlers & zero-JS support), Vanilla JavaScript (ES6+), Vanilla CSS
-- **Design**: Modern glassmorphism, responsive alternating timeline rail, CSS Custom Properties
-- **Assets**: Local compressed WebP/JPEG assets with Pillow optimization
-- **APIs & Data**: Curated metadata from TMDB, IMDb, and Doomsday Roadmap
+- **Design**: Modern glassmorphism, responsive alternating timeline rail, 7-section filter architecture, CSS Custom Properties
+- **Assets**: Local compressed WebP/JPEG assets (284 portrait + 284 landscape pairs) with Pillow optimization
+- **APIs & Data**: Curated metadata verified across TMDB, IMDb, TVMaze, Wikipedia, and Marvel archives
 
 ---
 

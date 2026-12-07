@@ -6,7 +6,7 @@ Welcome! This document provides operating instructions, architectural guidelines
 
 ## 🧭 Project Overview
 
-The **Marvel Multiverse Roadmap** is an interactive, zero-dependency release-order Marvel watch tracker across 122 canonical and multiverse Marvel titles (spanning 1998 to the present day).
+The **Marvel Multiverse Roadmap** is an interactive, zero-dependency release-order Marvel screen tracker across **284** Marvel productions (spanning **1944 to the present day**) organized into **7 primary sections**.
 
 - **Production URL**: [https://marvel-multiverse-roadmap.vercel.app/](https://marvel-multiverse-roadmap.vercel.app/)
 - **Repository**: [https://github.com/VaibhavSoni24/Marvel-Roadmap](https://github.com/VaibhavSoni24/Marvel-Roadmap)
@@ -22,8 +22,8 @@ This project deliberately avoids heavyweight frameworks (React, Next.js, Vue, Ta
 | :--- | :--- | :--- |
 | **Frontend Layout** | Semantic HTML5 | Pre-rendered SSR for instant crawlability and zero-JS accessibility |
 | **Styling** | Vanilla CSS3 | Custom dark glassmorphic design, CSS variables, responsive timeline rail |
-| **Interactivity** | Vanilla ES6+ | State management, LocalStorage synchronization, live HUD pace calculator |
-| **Dataset** | JSON / JS | 122 curated titles in `data/data.json` and mirrored in `data/data.js` |
+| **Interactivity** | Vanilla ES6+ | State management, LocalStorage synchronization (with legacy v1 ID migration), section-scoped HUD pace calculator |
+| **Dataset** | JSON / JS | 284 curated titles across 7 sections in `data/data.json` and mirrored in `data/data.js` |
 | **SSR Pre-Renderer** | Node.js | `scripts/prerender.js` generates static cards, SEO tags, and JSON-LD |
 | **Telemetry** | Vercel Serverless | Lightweight presence heartbeat endpoint (`api/presence.js`) |
 | **CI/CD** | GitHub Actions | Automated linting, test suite, Vercel deployment, and production smoke tests |
@@ -42,7 +42,7 @@ Marvel Roadmap/
 ├── assets/                    # Static branding, vector icons, provider badges & payment assets
 │   └── providers/             # High-resolution vector badges for streaming platforms
 ├── data/
-│   ├── data.js                # JavaScript dataset of all 122 Marvel titles
+│   ├── data.js                # JavaScript dataset of all 284 Marvel titles
 │   └── data.json              # JSON export of the complete roadmap dataset
 ├── pages/
 │   ├── privacy-policy.html    # Zero-tracking privacy and data policy documentation
@@ -110,10 +110,12 @@ npm start
 - Always use standard ASCII hyphens (`-`) or commas (`, `).
 - CI/CD will strictly fail if any prohibited dash is detected.
 
-### 2. Dataset Synchronization (`data.json` & `data.js`) & Re-release Movie Card Rule
+### 2. Dataset Synchronization (`data.json` & `data.js`), 7 Primary Sections & Re-release Rule
 - Whenever adding, editing, or correcting an entry in `data/data.json`, you **MUST** ensure `data/data.js` matches it identically.
+- Every entry's `category` must belong to one of the 6 content sections: `Core Timeline`, `Animation`, `Shorts & Specials`, `LEGO & Crossovers`, `Documentaries & Extras`, or `Legacy & Archive` (all 6 combine in the 7th view, `All - Complete Catalogue`).
 - After modifying either dataset file, always execute `npm test` so that `scripts/prerender.js` rebuilds `index.html`.
 - Every title includes a `watch_providers` array (e.g. `['hotstar', 'prime']`) and Amazon Associates tag `vaibhavson083-21` for streaming affiliate monetization.
+- **Section-Scoped Tracking**: Switching between the 7 sections dynamically scopes the Sticky HUD (`LEFT`, `PACE`, `SKIPPED`, `DONE`), `Continue`, and `Go to Bottom` calculations exclusively to the active section.
 - **Re-release / Extended Cut Movie Card Rule**: Whenever adding or updating a theatrical re-release or extended cut of a movie already present in the roadmap (such as *Avengers: Endgame Encore* or *Spider-Man: (Brand New) Brand New Day*), `runtime_mins` and `watch_time` **MUST** count only the duration of the newly added scenes (extended sequences, mid-credits, and post-credits stingers) rather than re-counting the original film's full runtime. The `description` must neutrally state that the card is a re-release / extended cut and summarize the extra minutes and added scenes (never use imperative commands like "Watch only").
 - **Unreleased Lock Policy**: Titles whose `release_date` is after the current local date are automatically locked from being marked as watched in both SSR pre-rendering and runtime JS (`isTitleUnreleased`). Update `LAST_UPDATED_ISO` and `LAST_UPDATED_DISPLAY` in `scripts/prerender.js` whenever updating the dataset.
 
@@ -146,6 +148,6 @@ npm start
 
 Before pushing or completing any turn:
 - [ ] Run `npm run lint` - 0 errors allowed.
-- [ ] Run `npm test` - validates 122 titles, 244 WebP media files, clean URLs, JSON-LD schema, and zero em-dash policy.
+- [ ] Run `npm test` - validates 284 titles, 568 WebP media files, 7 primary sections, clean URLs, JSON-LD schema, and zero em-dash policy.
 - [ ] Verify `git diff --exit-code` - ensure no unintended drift or uncommitted pre-render outputs.
 - [ ] Push to `main` and verify that the GitHub Actions CI/CD workflow passes all quality checks, Vercel deployment, and live production smoke tests.
