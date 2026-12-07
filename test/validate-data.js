@@ -31,6 +31,17 @@ try {
   errors.push(`data.json JSON parse error: ${e.message}`);
 }
 
+let dataJsEntries = [];
+try {
+  const dataJsSource = fs.readFileSync(dataJsPath, 'utf8');
+  const dataJsMatch = dataJsSource.match(/const MARVEL_DATA\s*=\s*(\[[\s\S]*?\]);/);
+  check(Boolean(dataJsMatch), 'data/data.js must export MARVEL_DATA as a JSON-compatible array');
+  if (dataJsMatch) dataJsEntries = JSON.parse(dataJsMatch[1]);
+} catch (e) {
+  errors.push(`data/data.js parse error: ${e.message}`);
+}
+check(JSON.stringify(dataJsEntries) === JSON.stringify(data), 'data/data.js must remain identical to data/data.json');
+
 check(data.length === 122, `Expected exactly 122 items in roadmap, found ${data.length}`);
 
 const validCategories = new Set(['MCU', 'Fox', 'Sony', 'Defenders', 'Legacy']);
@@ -107,10 +118,10 @@ const indexHtmlPath = path.resolve(__dirname, '../index.html');
 check(fs.existsSync(indexHtmlPath), 'index.html must exist');
 const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
 
-check(indexHtml.includes('<title>Marvel Multiverse Roadmap: Complete Release-Order Watch List to Avengers: Doomsday (1998-2026)</title>'), 'index.html missing targeted consistent SEO <title>');
+check(indexHtml.includes('<title>Marvel Multiverse Roadmap: Complete Watch Tracker (1998-Present)</title>'), 'index.html missing targeted consistent SEO <title>');
 check(indexHtml.includes('name="description"'), 'index.html missing meta description');
-check(indexHtml.includes('property="og:title" content="Marvel Multiverse Roadmap: Complete Release-Order Watch List to Avengers: Doomsday (1998-2026)"'), 'index.html missing consistent OpenGraph title');
-check(indexHtml.includes('name="twitter:title" content="Marvel Multiverse Roadmap: Complete Release-Order Watch List to Avengers: Doomsday (1998-2026)"'), 'index.html missing consistent Twitter title');
+check(indexHtml.includes('property="og:title" content="Marvel Multiverse Roadmap: Complete Watch Tracker (1998-Present)"'), 'index.html missing consistent OpenGraph title');
+check(indexHtml.includes('name="twitter:title" content="Marvel Multiverse Roadmap: Complete Watch Tracker (1998-Present)"'), 'index.html missing consistent Twitter title');
 check(indexHtml.includes('rel="canonical"'), 'index.html missing canonical URL link');
 check(indexHtml.includes('property="og:image"'), 'index.html missing OpenGraph image tag');
 check(indexHtml.includes('application/ld+json'), 'index.html missing JSON-LD structured data');
@@ -172,12 +183,27 @@ if (fs.existsSync(cssPath)) {
 
 check(indexHtml.includes('class="user-rating-btn is-locked"'), 'index.html missing locked rating button state');
 check(indexHtml.includes('class="rating-lock-icon"'), 'index.html missing rating lock icon');
+check(indexHtml.includes('class="btn-card btn-watched is-unreleased"'), 'index.html missing unreleased watched lock state');
+check(indexHtml.includes('btn-watched is-unreleased" data-id="122" disabled aria-disabled="true"'), 'index.html must natively disable the unreleased title watched button');
+check(indexHtml.includes('What is the Marvel Multiverse Roadmap?'), 'index.html FAQ must introduce the complete roadmap and watch tracker');
+check(indexHtml.includes('class="last-updated-badge"'), 'index.html missing header last-updated badge');
+check(indexHtml.includes('class="last-updated-badge footer-last-updated"'), 'index.html missing footer last-updated badge');
+
+const c119 = data.find(x => x.id === 119);
+const c121 = data.find(x => x.id === 121);
+check(Boolean(c119 && c119.runtime_mins === 6 && c119.watch_time === '0h 06m'), 'Card #119 Encore must record only 6m added footage watch time');
+check(Boolean(c119 && /extra footage/i.test(c119.description) && !/watch only/i.test(c119.description)), 'Card #119 must neutrally describe its added footage without a watch-only instruction');
+check(Boolean(c121 && c121.runtime_mins === 10 && c121.watch_time === '0h 10m'), 'Card #121 Brand New Day extended cut must record only 10m added footage watch time');
+check(Boolean(c121 && /extra footage/i.test(c121.description) && !/watch only/i.test(c121.description)), 'Card #121 must neutrally describe its added footage without a watch-only instruction');
+check(Boolean(c121 && c121.poster_portrait !== c121.poster_landscape), 'Card #121 portrait poster and landscape backdrop must use distinct assets');
 
 const appJsPath = path.resolve(__dirname, '../scripts/app.js');
 check(fs.existsSync(appJsPath), 'app.js must exist');
 if (fs.existsSync(appJsPath)) {
   const appJs = fs.readFileSync(appJsPath, 'utf8');
   check(appJs.includes('!watchedSet.has(id) || skippedSet.has(id)'), 'app.js missing rating lock check');
+  check(appJs.includes('isTitleUnreleased'), 'app.js missing unreleased movie lock check');
+  check(appJs.includes('btnWatched.disabled = true'), 'app.js must disable the watched button for unreleased titles');
   check(appJs.includes('delete ratingsMap[id]'), 'app.js missing rating cleanup on unmark/skip');
   check(appJs.includes("card.classList.remove('has-open-popover')"), 'app.js missing popover cleanup in updateSingleRatingWidget');
 }
@@ -198,6 +224,10 @@ if (fs.existsSync(appJsPath)) {
   check(appJs.includes('floatingContinueBtn'), 'app.js missing floatingContinueBtn reference');
   check(appJs.includes('isAtTop'), 'app.js missing isAtTop check to suppress continue button on top');
 }
+
+const homepageUpdateDates = [...indexHtml.matchAll(/class="last-updated-date">([^<]+)</g)].map(match => match[1]);
+check(homepageUpdateDates.length === 2, 'index.html must show Last Updated in both header and footer');
+check(new Set(homepageUpdateDates).size === 1, 'index.html header and footer Last Updated dates must match');
 
 // 8. Validate Header Quick Navigation & Go To Bottom Button
 check(indexHtml.includes('id="bottomBtn"'), 'index.html missing #bottomBtn');
@@ -250,6 +280,9 @@ if (fs.existsSync(supportPath)) {
   check(supportHtml.includes('href="/"'), 'support.html missing clean link to / (base roadmap)');
   check(supportHtml.includes('src="/scripts/support.js"'), 'support.html missing script tag for /scripts/support.js');
   check(supportHtml.includes('application/ld+json'), 'support.html missing JSON-LD structured data');
+  const supportUpdateDates = [...supportHtml.matchAll(/class="last-updated-date">([^<]+)</g)].map(match => match[1]);
+  check(supportUpdateDates.length === 2, 'support.html must show Last Updated in both header and footer');
+  check(supportUpdateDates.every(date => date === homepageUpdateDates[0]), 'support.html Last Updated dates must match the homepage');
   check(supportHtml.includes('"@type": "BreadcrumbList"') || supportHtml.includes('"@type":"BreadcrumbList"'), 'support.html missing BreadcrumbList JSON-LD');
 }
 
@@ -269,6 +302,9 @@ if (fs.existsSync(supportersPath)) {
   check(supportersHtml.includes('supporters-table'), 'supporters.html missing supporters table');
   check(supportersHtml.includes('contributors-list'), 'supporters.html missing contributors list');
   check(supportersHtml.includes('application/ld+json'), 'supporters.html missing JSON-LD structured data');
+  const supportersUpdateDates = [...supportersHtml.matchAll(/class="last-updated-date">([^<]+)</g)].map(match => match[1]);
+  check(supportersUpdateDates.length === 2, 'supporters.html must show Last Updated in both header and footer');
+  check(supportersUpdateDates.every(date => date === homepageUpdateDates[0]), 'supporters.html Last Updated dates must match the homepage');
   check(supportersHtml.includes('"@type": "BreadcrumbList"') || supportersHtml.includes('"@type":"BreadcrumbList"'), 'supporters.html missing BreadcrumbList JSON-LD');
 }
 
@@ -281,6 +317,9 @@ if (fs.existsSync(privacyPolicyPath)) {
   check(privacyHtml.includes('href="/supporters"'), 'privacy-policy.html missing clean link to /supporters');
   check(privacyHtml.includes('href="/"'), 'privacy-policy.html missing clean link to /');
   check(privacyHtml.includes('application/ld+json'), 'privacy-policy.html missing JSON-LD structured data');
+  const privacyUpdateDates = [...privacyHtml.matchAll(/class="last-updated-date">([^<]+)</g)].map(match => match[1]);
+  check(privacyUpdateDates.length === 2, 'privacy-policy.html must show Last Updated in both header and footer');
+  check(privacyUpdateDates.every(date => date === homepageUpdateDates[0]), 'privacy-policy.html Last Updated dates must match the homepage');
   check(privacyHtml.includes('"@type": "BreadcrumbList"') || privacyHtml.includes('"@type":"BreadcrumbList"'), 'privacy-policy.html missing BreadcrumbList JSON-LD');
 }
 

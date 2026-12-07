@@ -4,11 +4,11 @@ The standout interactive feature of the **Marvel Multiverse Roadmap** is its **S
 
 ---
 
-## 🎯 Target Date: December 18, 2026
+## 🎯 Target Date: Latest Scheduled Release
 
-All marathon pace calculations are dynamically anchored to the historic global premiere date of **Avengers: Doomsday**:
-* **Anchor Date**: `2026-12-18T00:00:00`
-* **Target Milestone**: Title #122
+The pace estimate uses the latest release date in the roadmap that is still in the future. This keeps the tracker useful as upcoming titles and dates change, without tying it to one particular movie.
+* **Target Date**: Latest future `release_date` in the roadmap dataset
+* **When no releases are upcoming**: The pace field displays `--`.
 
 ---
 
@@ -22,13 +22,13 @@ $$\text{Remaining Minutes} = \sum_{i \notin \text{Watched} \cup \text{Skipped}} 
 The remaining watch time is displayed in hours and minutes (e.g. `430h 24m`).
 
 ### 2. Daily Watch Pace (`PACE`)
-The daily viewing commitment required to reach the finish line by premiere day:
+The daily viewing commitment required to finish by the latest scheduled release:
 
-$$\text{Days Remaining} = \max\left(1, \left\lceil \frac{\text{Doomsday Date} - \text{Current Date}}{86,400,000 \text{ ms}} \right\rceil\right)$$
+$$\text{Days Remaining} = \max\left(1, \left\lceil \frac{\text{Latest Upcoming Release Date} - \text{Current Date}}{86,400,000 \text{ ms}} \right\rceil\right)\quad\text{when a future release exists}$$$$
 
 $$\text{Pace (hours/day)} = \frac{\text{Remaining Hours}}{\text{Days Remaining}}$$
 
-* As time elapses toward December 2026, the required daily pace naturally increases if titles remain unwatched.
+* As the target release approaches, the required daily pace naturally increases if titles remain unwatched.
 * Marking titles as **Watched** or **Skipped** immediately recalculates and lowers your daily required pace.
 
 ### 3. Skipped Watch Time (`SKIPPED`)
@@ -37,7 +37,12 @@ Not every fan wants or has time to rewatch all 16 seasons of the Defenders saga 
 * The **SKIPPED** counter tracks exactly how much viewing time you have bypassed (e.g. `233h 32m`).
 * Unskipping a title instantly restores its runtime into `LEFT` and recalibrates your `PACE`.
 
-### 4. Progress Percentage (`DONE`)
+### 4. Re-release & Extended Cut Watch-Time Rule
+For theatrical re-releases or extended cuts of movies already in the roadmap (such as *Avengers: Endgame Encore* and *Spider-Man: (Brand New) Brand New Day*):
+* `runtime_mins` and `watch_time` record **only** the newly added footage (`0h 06m` for Encore, `0h 10m` for `(Brand New) Brand New Day`), preventing marathoners from double-counting the original film.
+* Upcoming titles whose `release_date` is still in the future are automatically locked from being marked as **Watched** until release day, keeping completion counts honest.
+
+### 5. Progress Percentage (`DONE`)
 Calculated based on watched title count against the 122 total titles:
 
 $$\text{Completion Percentage} = \text{round}\left( \frac{|\text{Watched}|}{122} \times 100 \right)$$

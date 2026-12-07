@@ -3007,7 +3007,7 @@ const MARVEL_DATA = [
     "release_date": "2026-09-25",
     "year": 2026,
     "type": "movie",
-    "universe": "Doomsday bridge",
+    "universe": "MCU / Re-release",
     "category": "MCU",
     "runtime_mins": 6,
     "watch_time": "0h 06m",
@@ -3019,7 +3019,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/119.webp",
     "poster_portrait_fallback": "poster/portrait/119.jpg",
     "poster_landscape_fallback": "poster/landscape/119.jpg",
-    "description": "Watch ONLY the ~6m of newly added scenes: the extended Steve/Peggy ending with Loki, 2 TVA/Doctor Doom mid-credits scenes, and reworked post-credits tag.",
+    "description": "2026 theatrical re-release of Avengers: Endgame featuring ~6 minutes of extra footage, including an extended ending, 2 mid-credits scenes, and a reworked post-credits tag.",
     "watch_providers": [
       "hotstar",
       "prime"
@@ -3058,10 +3058,10 @@ const MARVEL_DATA = [
     "release_date": "2026-12-04",
     "year": 2026,
     "type": "movie",
-    "universe": "MCU / Doomsday bridge",
+    "universe": "MCU / Re-release",
     "category": "MCU",
-    "runtime_mins": 152,
-    "watch_time": "2h 32m",
+    "runtime_mins": 10,
+    "watch_time": "0h 10m",
     "rating": "7.8/10",
     "trailer": "https://www.youtube.com/watch?v=343q7EB_x7M",
     "tmdb_id": 969681,
@@ -3071,7 +3071,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/121.webp",
     "poster_portrait_fallback": "poster/portrait/121.jpg",
     "poster_landscape_fallback": "poster/landscape/121.jpg",
-    "description": "Extended theatrical cut adding 10m of new scenes (Claire Temple's MCU debut, expanded action), a new mid-credits tag, and a Doctor Strange/Wong Doomsday post-credits scene.",
+    "description": "2026 extended theatrical re-release of Spider-Man: Brand New Day featuring ~10 minutes of extra footage, including Claire Temple's debut, new Peter/MJ scenes, a mid-credits tag, and a post-credits scene.",
     "watch_providers": [
       "hotstar",
       "prime"

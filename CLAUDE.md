@@ -1,7 +1,7 @@
 # CLAUDE.md - Instructions for Claude Code
 
 ## Project Context
-The Marvel Multiverse Roadmap is a zero-dependency Vanilla HTML5/CSS3/ES6+ web application tracking 122 Marvel titles in release order to Avengers: Doomsday (2026).
+The Marvel Multiverse Roadmap is a zero-dependency Vanilla HTML5/CSS3/ES6+ web application tracking 122 Marvel titles in release order from 1998 to the present day.
 
 - Live Production: https://marvel-multiverse-roadmap.vercel.app/
 - Maintainer: Vaibhav Soni (@VaibhavSoni24)
@@ -20,10 +20,12 @@ npm start         # Local development server at http://localhost:3000
    - Zero unicode em-dashes (U+2014) or en-dashes (U+2013) anywhere in the repo.
    - Always use standard ASCII hyphens (`-`) or commas (`, `).
 
-2. **Dataset Synchronization**:
+2. **Dataset Synchronization & Re-release Movie Card Rule**:
    - `data/data.json` and `data/data.js` must remain 100% synchronized.
    - Always run `npm test` after editing dataset files to rebuild `index.html`.
    - Every title includes `watch_providers` array and Amazon Associates tag `vaibhavson083-21`.
+   - **Re-release / Extended Cut Rule**: For re-releases or extended cuts of an already listed movie (e.g., *Avengers: Endgame Encore*, *Spider-Man: (Brand New) Brand New Day*), record ONLY the duration of the newly added scenes/credits in `runtime_mins` and `watch_time`, and describe it neutrally as a re-release noting the extra minutes and scenes (never "Watch only").
+   - **Unreleased Lock & Last Updated**: Unreleased titles (`release_date > today`) cannot be marked as watched. Update `LAST_UPDATED_ISO` and `LAST_UPDATED_DISPLAY` (`DD|MM|YYYY`) in `scripts/prerender.js` on dataset updates.
 
 3. **Clean URLs & Routing**:
    - Never use `.html` extensions in internal links. Use `/`, `/support`, `/supporters`, and `/privacy-policy`.

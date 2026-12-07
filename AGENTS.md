@@ -6,7 +6,7 @@ Welcome! This document provides operating instructions, architectural guidelines
 
 ## 🧭 Project Overview
 
-The **Marvel Multiverse Roadmap** is an interactive, zero-dependency release-order marathon guide across 122 canonical and multiverse Marvel titles (spanning 1998 to 2026) culminating in *Avengers: Doomsday (December 18, 2026)*.
+The **Marvel Multiverse Roadmap** is an interactive, zero-dependency release-order Marvel watch tracker across 122 canonical and multiverse Marvel titles (spanning 1998 to the present day).
 
 - **Production URL**: [https://marvel-multiverse-roadmap.vercel.app/](https://marvel-multiverse-roadmap.vercel.app/)
 - **Repository**: [https://github.com/VaibhavSoni24/Marvel-Roadmap](https://github.com/VaibhavSoni24/Marvel-Roadmap)
@@ -110,10 +110,12 @@ npm start
 - Always use standard ASCII hyphens (`-`) or commas (`, `).
 - CI/CD will strictly fail if any prohibited dash is detected.
 
-### 2. Dataset Synchronization (`data.json` & `data.js`)
+### 2. Dataset Synchronization (`data.json` & `data.js`) & Re-release Movie Card Rule
 - Whenever adding, editing, or correcting an entry in `data/data.json`, you **MUST** ensure `data/data.js` matches it identically.
 - After modifying either dataset file, always execute `npm test` so that `scripts/prerender.js` rebuilds `index.html`.
 - Every title includes a `watch_providers` array (e.g. `['hotstar', 'prime']`) and Amazon Associates tag `vaibhavson083-21` for streaming affiliate monetization.
+- **Re-release / Extended Cut Movie Card Rule**: Whenever adding or updating a theatrical re-release or extended cut of a movie already present in the roadmap (such as *Avengers: Endgame Encore* or *Spider-Man: (Brand New) Brand New Day*), `runtime_mins` and `watch_time` **MUST** count only the duration of the newly added scenes (extended sequences, mid-credits, and post-credits stingers) rather than re-counting the original film's full runtime. The `description` must neutrally state that the card is a re-release / extended cut and summarize the extra minutes and added scenes (never use imperative commands like "Watch only").
+- **Unreleased Lock Policy**: Titles whose `release_date` is after the current local date are automatically locked from being marked as watched in both SSR pre-rendering and runtime JS (`isTitleUnreleased`). Update `LAST_UPDATED_ISO` and `LAST_UPDATED_DISPLAY` in `scripts/prerender.js` whenever updating the dataset.
 
 ### 3. Clean URLs & Routing
 - Never link to `.html` in internal hrefs or sitemaps. Use clean URLs:

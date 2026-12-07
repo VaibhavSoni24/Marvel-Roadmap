@@ -112,7 +112,12 @@ When updating entries in `data/data.json`:
 }
 ```
 
-*Note: Whenever `data/data.json` is modified, make sure `data/data.js` matches its content identically.*
+*Note: Whenever `data/data.json` is modified, make sure `data/data.js` matches its content identically, and update `LAST_UPDATED_ISO` / `LAST_UPDATED_DISPLAY` in `scripts/prerender.js`.*
+
+### Re-release / Extended Cut Movie Card Rule
+If adding or updating a theatrical re-release or extended cut of a film already in the roadmap (such as *Avengers: Endgame Encore* or *Spider-Man: (Brand New) Brand New Day*):
+- Set `runtime_mins` and `watch_time` strictly to the duration of the **newly added footage** (extended scenes, mid-credits, and post-credits stingers) rather than re-counting the original film.
+- State clearly in `description` that it is a theatrical re-release / extended cut and summarize the extra minutes and added scenes neutrally (do not use imperative commands like "Watch only").
 
 ---
 

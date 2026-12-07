@@ -1,6 +1,6 @@
 /**
  * Marvel Multiverse Roadmap - Main Application Logic
- * Full release-order marathon ending at Avengers: Doomsday (2026-12-18).
+ * Complete chronological release-order tracker across all Marvel universes (1998-Present).
  */
 
 (function () {
@@ -10,8 +10,31 @@
   const STORAGE_KEY_WATCHED = 'marvel_roadmap_watched_v1';
   const STORAGE_KEY_SKIPPED = 'marvel_roadmap_skipped_v1';
   const STORAGE_KEY_RATINGS = 'marvel_roadmap_ratings_v1';
-  const DOOMSDAY_DATE = new Date('2026-12-18T00:00:00');
-  const ASSET_VERSION = 'v=20261207_1';
+  const ASSET_VERSION = 'v=20261207_3';
+
+  const LOCK_ICON_SVG = `<svg class="watched-lock-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
+
+  function getLocalTodayIso() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function isTitleUnreleased(item) {
+    return Boolean(item && item.release_date && item.release_date > getLocalTodayIso());
+  }
+
+  function getLatestUpcomingReleaseDate() {
+    const today = getLocalTodayIso();
+    return items.reduce((latestDate, item) => {
+      if (item.release_date > today && (!latestDate || item.release_date > latestDate)) {
+        return item.release_date;
+      }
+      return latestDate;
+    }, null);
+  }
 
   // State
   let items = typeof MARVEL_DATA !== 'undefined'
@@ -109,6 +132,18 @@
       if (ratings) {
         ratingsMap = JSON.parse(ratings);
       }
+      // Sanitize: unreleased titles cannot be marked as watched
+      let watchedCleaned = false;
+      for (const id of [...watchedSet]) {
+        const item = items.find(it => it.id === id);
+        if (isTitleUnreleased(item)) {
+          watchedSet.delete(id);
+          watchedCleaned = true;
+        }
+      }
+      if (watchedCleaned) {
+        localStorage.setItem(STORAGE_KEY_WATCHED, JSON.stringify([...watchedSet]));
+      }
       // Sanitize: only watched and unskipped titles may have personal ratings
       let ratingsCleaned = false;
       for (const idStr of Object.keys(ratingsMap)) {
@@ -170,16 +205,17 @@
       hudHoursLeft.textContent = `${hours}h ${mins.toString().padStart(2, '0')}m`;
     }
 
-    // Days until Avengers: Doomsday (2026-12-18)
-    const now = new Date();
-    const diffTime = DOOMSDAY_DATE - now;
-    const diffDays = Math.max(1, Math.ceil(diffTime / (1000 * 60 * 60 * 24)));
+    // Pace targets the latest scheduled release in the roadmap, when one is upcoming.
+    const targetReleaseDate = getLatestUpcomingReleaseDate();
+    const diffDays = targetReleaseDate
+      ? Math.max(1, Math.ceil((new Date(`${targetReleaseDate}T00:00:00`) - new Date()) / (1000 * 60 * 60 * 24)))
+      : null;
 
-    // Pace (hours/day needed) - based strictly on remaining unskipped watch time
+    // Pace (hours/day needed) - based strictly on remaining unskipped watch time.
     const hoursLeft = remainingMinutes / 60;
-    const paceHPerDay = (hoursLeft / diffDays).toFixed(1);
+    const paceHPerDay = diffDays === null ? null : (hoursLeft / diffDays).toFixed(1);
     if (hudPace) {
-      hudPace.textContent = `${paceHPerDay}h/d`;
+      hudPace.textContent = paceHPerDay === null ? '--' : `${paceHPerDay}h/d`;
     }
 
     // Skipped Watch Time
@@ -209,7 +245,7 @@
       continueBtn.onclick = () => scrollToItem(nextItem.id);
     } else {
       currentContinueId = null;
-      continueTitle.textContent = 'All Completed! Ready for Doomsday';
+      continueTitle.textContent = 'All Completed! Up to Date';
       continueBtn.onclick = () => showToast('🎉 You have completed the entire Multiverse Roadmap!');
     }
     updateFloatingNavButtons();
@@ -386,21 +422,37 @@
     existingCards.forEach(card => {
       const id = parseInt(card.dataset.id, 10);
       if (!id) return;
-      const isWatched = watchedSet.has(id) && !skippedSet.has(id);
+      const item = items.find(it => it.id === id);
+      const isUnreleased = isTitleUnreleased(item);
+      const isWatched = !isUnreleased && watchedSet.has(id) && !skippedSet.has(id);
       const isSkipped = skippedSet.has(id);
       const userRating = ratingsMap[id] || null;
 
+      card.classList.toggle('is-unreleased', isUnreleased);
       card.classList.toggle('is-watched', isWatched);
       card.classList.toggle('is-skipped', isSkipped);
 
       const btnWatched = card.querySelector('.btn-watched');
       if (btnWatched) {
-        if (isWatched) {
-          btnWatched.classList.add('is-active');
-          btnWatched.textContent = '✓ Watched';
-        } else {
+        if (isUnreleased) {
           btnWatched.classList.remove('is-active');
-          btnWatched.textContent = 'Mark watched';
+          btnWatched.classList.add('is-unreleased');
+          btnWatched.disabled = true;
+          btnWatched.setAttribute('aria-disabled', 'true');
+          btnWatched.title = `Releases on ${item.release_date} - cannot mark as watched yet`;
+          btnWatched.innerHTML = `${LOCK_ICON_SVG} Unreleased`;
+        } else {
+          btnWatched.classList.remove('is-unreleased');
+          btnWatched.disabled = false;
+          btnWatched.removeAttribute('aria-disabled');
+          btnWatched.title = 'Toggle watched status';
+          if (isWatched) {
+            btnWatched.classList.add('is-active');
+            btnWatched.textContent = '✓ Watched';
+          } else {
+            btnWatched.classList.remove('is-active');
+            btnWatched.textContent = 'Mark watched';
+          }
         }
       }
 
@@ -507,13 +559,14 @@ function getWatchProvidersHtml(item) {
     }
 
     filteredItems.forEach((item, index) => {
-      const isWatched = watchedSet.has(item.id);
+      const isUnreleased = isTitleUnreleased(item);
+      const isWatched = !isUnreleased && watchedSet.has(item.id);
       const isSkipped = skippedSet.has(item.id);
       const userRating = ratingsMap[item.id] || null;
       const sideClass = (index % 2 === 0) ? 'side-left' : 'side-right';
 
       const li = document.createElement('li');
-      li.className = `timeline-item ${sideClass} ${isWatched ? 'is-watched' : ''} ${isSkipped ? 'is-skipped' : ''}`;
+      li.className = `timeline-item ${sideClass} ${isUnreleased ? 'is-unreleased' : ''} ${isWatched ? 'is-watched' : ''} ${isSkipped ? 'is-skipped' : ''}`;
       li.id = `title-card-${item.id}`;
       li.dataset.id = item.id;
 
@@ -600,8 +653,8 @@ function getWatchProvidersHtml(item) {
             ${getWatchProvidersHtml(item)}
 
             <div class="card-actions">
-              <button type="button" class="btn-card btn-watched ${isWatched ? 'is-active' : ''}" data-id="${item.id}" title="Toggle watched status">
-                ${isWatched ? '✓ Watched' : 'Mark watched'}
+              <button type="button" class="btn-card btn-watched ${isWatched ? 'is-active' : ''} ${isUnreleased ? 'is-unreleased' : ''}" data-id="${item.id}" ${isUnreleased ? `disabled aria-disabled="true" title="Releases on ${item.release_date} - cannot mark as watched yet"` : 'title="Toggle watched status"'}>
+                ${isUnreleased ? `${LOCK_ICON_SVG} Unreleased` : (isWatched ? '✓ Watched' : 'Mark watched')}
               </button>
               <button type="button" class="btn-card btn-skip ${isSkipped ? 'is-active' : ''}" data-id="${item.id}" title="Skip this title in watch time calculations">
                 ${isSkipped ? 'Skipped' : 'Skip'}
@@ -1037,6 +1090,11 @@ function getWatchProvidersHtml(item) {
   // -------------------------------------------------------------------------
   function toggleWatched(id) {
     closeAllRatingPopovers();
+    const item = items.find(it => it.id === id);
+    if (isTitleUnreleased(item)) {
+      showToast(`🔒 "${item.title}" releases on ${item.release_date} and cannot be marked watched yet.`);
+      return;
+    }
     if (watchedSet.has(id)) {
       watchedSet.delete(id);
       let toastMsg = `Unmarked #${id} as watched`;
@@ -1138,7 +1196,7 @@ function getWatchProvidersHtml(item) {
       const watched = watchedSet.size;
       navigator.share({
         title: 'Marvel Multiverse Roadmap',
-        text: `I've watched ${watched}/${items.length} Marvel titles on my roadmap to Avengers: Doomsday!`,
+        text: `I've watched ${watched}/${items.length} Marvel titles on the complete Marvel Multiverse Roadmap!`,
         url: window.location.href
       }).catch(() => {});
     } else {

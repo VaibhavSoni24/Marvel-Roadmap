@@ -47,5 +47,5 @@ Post-credits stingers are the connective tissue of the Marvel Multiverse. Here a
 * **Payoff**: Directly bridges *Endgame* into the multiversal collapse of *Avengers: Doomsday*.
 
 ### 10. *Spider-Man: (Brand New) Brand New Day (2026)* - Sanctum Ambush & Mutant Chip
-* **The Scene**: Extended cut post-credits scenes show Damage Control's Metzger fleeing New York with an inhibitor chip, followed by Doctor Strange and Wong confronting a multiversal threat targeting heroes ahead of *Doomsday*.
-* **Payoff**: Connects Spider-Man's street-level world directly into *Avengers: Doomsday* and the X-Men saga.
+* **The Scene**: Extended cut scenes in this 10-minute expansion show Claire Temple's MCU debut, new Peter/MJ moments, Damage Control's Metzger fleeing New York with an inhibitor chip in the mid-credits, and Doctor Strange and Wong confronting a multiversal threat in the post-credits.
+* **Payoff**: Connects Spider-Man's street-level world directly into wider MCU and X-Men storylines.

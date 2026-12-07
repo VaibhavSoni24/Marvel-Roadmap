@@ -285,6 +285,31 @@ body {
   font-weight: 400;
 }
 
+.last-updated-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  background: rgba(20, 24, 34, 0.72);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.3px;
+}
+
+.last-updated-badge strong {
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+
+.footer-last-updated {
+  margin: 10px auto 6px;
+}
+
 /* Continue Pill Button */
 .header-continue-wrapper {
   margin-bottom: 24px;
@@ -1302,6 +1327,25 @@ body {
   background: #16a34a;
 }
 
+.btn-watched.is-unreleased {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: rgba(18, 21, 30, 0.65);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: var(--text-dim);
+}
+
+.btn-watched.is-unreleased:hover {
+  background: rgba(18, 21, 30, 0.65);
+  border-color: rgba(255, 255, 255, 0.08);
+  transform: none;
+}
+
+.btn-watched .watched-lock-icon {
+  flex-shrink: 0;
+  color: var(--text-dim);
+}
+
 .btn-skip.is-active {
   background: #374151;
   color: #9ca3af;
@@ -1892,8 +1936,13 @@ body {
     gap: 10px;
   }
 
+  .online-presence {
+    top: 10px;
+    right: 12px;
+  }
+
   .site-container {
-    padding: 16px 12px 90px;
+    padding: 48px 12px 90px;
   }
 
   .timeline-card {
@@ -2127,7 +2176,7 @@ body {
 
 @media (max-width: 360px) {
   .site-container {
-    padding: 12px 8px 80px;
+    padding: 46px 8px 80px;
   }
 
   .hero-title-main {

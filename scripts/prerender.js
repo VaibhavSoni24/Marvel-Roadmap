@@ -33,10 +33,22 @@ const totalHours = Math.floor(totalRuntimeMins / 60);
 const totalMins = totalRuntimeMins % 60;
 const hudHoursFormatted = `${totalHours}h ${totalMins.toString().padStart(2, '0')}m`;
 
-const doomsdayDate = new Date('2026-12-18T00:00:00');
-const now = new Date();
-const diffDays = Math.max(1, Math.ceil((doomsdayDate - now) / (1000 * 60 * 60 * 24)));
-const paceFormatted = `${((totalRuntimeMins / 60) / diffDays).toFixed(1)}h/d`;
+const LAST_UPDATED_ISO = '2026-12-07';
+const LAST_UPDATED_DISPLAY = '07|12|2026';
+
+const latestUpcomingReleaseDate = items.reduce((latestDate, item) => {
+  if (item.release_date > LAST_UPDATED_ISO && (!latestDate || item.release_date > latestDate)) {
+    return item.release_date;
+  }
+  return latestDate;
+}, null);
+const refDate = new Date(`${LAST_UPDATED_ISO}T00:00:00`);
+const diffDays = latestUpcomingReleaseDate
+  ? Math.max(1, Math.ceil((new Date(`${latestUpcomingReleaseDate}T00:00:00`) - refDate) / (1000 * 60 * 60 * 24)))
+  : null;
+const paceFormatted = diffDays === null ? '--' : `${((totalRuntimeMins / 60) / diffDays).toFixed(1)}h/d`;
+
+const LOCK_ICON_SVG = `<svg class="watched-lock-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
 
 console.log(`📊 Initial HUD: ${hudHoursFormatted} left, ${paceFormatted} pace, ${items.length} total titles`);
 
@@ -111,9 +123,10 @@ function getWatchProvidersHtml(item) {
               </div>`;
 }
 
-// 3. Generate HTML for all 121 title cards
+// 3. Generate HTML for all title cards
 const cardsHtml = items.map((item, index) => {
   const sideClass = (index % 2 === 0) ? 'side-left' : 'side-right';
+  const isUnreleased = Boolean(item.release_date && item.release_date > LAST_UPDATED_ISO);
 
   let badgeClass = 'badge-legacy';
   if (item.category === 'MCU') badgeClass = 'badge-mcu';
@@ -152,7 +165,7 @@ const cardsHtml = items.map((item, index) => {
 
   const ratingWidget = getRatingWidgetHtml(item.id, item.title.replace(/"/g, '&quot;'));
 
-  return `        <li class="timeline-item ${sideClass}" id="title-card-${item.id}" data-id="${item.id}">
+  return `        <li class="timeline-item ${sideClass}${isUnreleased ? ' is-unreleased' : ''}" id="title-card-${item.id}" data-id="${item.id}">
           <div class="timeline-node" aria-hidden="true">
             <span>${item.id}</span>
           </div>
@@ -193,8 +206,8 @@ ${ratingWidget}
 ${getWatchProvidersHtml(item)}
 
               <div class="card-actions">
-                <button type="button" class="btn-card btn-watched" data-id="${item.id}" title="Toggle watched status">
-                  Mark watched
+                <button type="button" class="btn-card btn-watched${isUnreleased ? ' is-unreleased' : ''}" data-id="${item.id}" ${isUnreleased ? `disabled aria-disabled="true" title="Releases on ${item.release_date} - cannot mark as watched yet"` : 'title="Toggle watched status"'}>
+                  ${isUnreleased ? `${LOCK_ICON_SVG} Unreleased` : 'Mark watched'}
                 </button>
                 <button type="button" class="btn-card btn-skip" data-id="${item.id}" title="Skip this title in watch time calculations">
                   Skip
@@ -221,24 +234,32 @@ const jsonLdItemListElements = items.map(item => ({
 
 const faqs = [
   {
-    q: 'What is the best order to watch Marvel movies and series before Avengers: Doomsday?',
-    a: 'The release-order roadmap is the definitive way to experience the Marvel Multiverse. Starting from Blade (1998), Fox X-Men (2000), and Spider-Man (2002), into MCU Phases 1 through 6, culminating in Avengers: Doomsday on December 18, 2026. Watching in release order preserves post-credits stingers, character introductions, and multiverse crossover revelations in the sequence audiences experienced them.'
+    q: 'What is the Marvel Multiverse Roadmap?',
+    a: `It is a complete release-order guide and personal watch tracker for ${totalItems} Marvel movies and series across the MCU, Fox, Sony, Defenders, and Legacy universes. Browse the roadmap, find where to watch each title, and keep your progress, ratings, and total watch time in one place.`
   },
   {
-    q: 'How many Marvel movies and TV shows are in the complete Multiverse Roadmap?',
-    a: `The roadmap tracks exactly ${totalItems} canonical and multiverse titles spanning MCU (${categoryCounts.MCU || 0}), Fox X-Men (${categoryCounts.Fox || 0}), Marvel Television Defenders (${categoryCounts.Defenders || 0}), Sony Spider-Verse (${categoryCounts.Sony || 0}), and Legacy classics (${categoryCounts.Legacy || 0}), totaling ${totalHours}h ${totalMins.toString().padStart(2, '0')}m of viewing time.`
+    q: 'What is the best order to watch Marvel movies and series?',
+    a: 'Release order is a clear way to experience the complete Marvel Multiverse. Starting from Blade (1998), Fox X-Men (2000), and Spider-Man (2002) through modern MCU Phases and multiverse crossovers, it preserves post-credits stingers, character debuts, and crossover reveals in the sequence audiences first experienced them.'
   },
   {
-    q: 'When does Avengers: Doomsday release in theaters?',
-    a: 'Avengers: Doomsday is scheduled to premiere in theaters worldwide on December 18, 2026, directed by Anthony and Joe Russo and starring Robert Downey Jr. as Doctor Victor von Doom.'
+    q: 'How many Marvel movies and TV shows are tracked in this roadmap?',
+    a: `The roadmap tracks ${totalItems} titles spanning MCU (${categoryCounts.MCU || 0}), Fox X-Men (${categoryCounts.Fox || 0}), Marvel Television Defenders (${categoryCounts.Defenders || 0}), Sony Spider-Verse (${categoryCounts.Sony || 0}), and Legacy classics, totaling ${totalHours}h ${totalMins.toString().padStart(2, '0')}m of watch time. The list is maintained as release information changes.`
   },
   {
-    q: 'Can I track my watch progress and rate Marvel titles on this site?',
-    a: 'Yes. The roadmap includes interactive "Mark Watched" and "Skip" toggles, a live daily watch pace calculator, and a 1-10 star personal rating widget. All your progress and ratings are stored securely and privately in your browser\'s local storage.'
+    q: 'How do theatrical re-releases and extended cuts count toward watch time?',
+    a: 'For theatrical re-releases or extended cuts of movies already on the roadmap (such as Avengers: Endgame Encore or Spider-Man: (Brand New) Brand New Day), the watch time reflects only the newly added footage, mid-credits, and post-credits scenes rather than re-counting the original film.'
+  },
+  {
+    q: 'Why are unreleased titles locked from being marked as watched?',
+    a: 'Movies and series whose release date is still in the future are locked from being marked as watched. They unlock automatically on release day, keeping your progress and watch-time totals accurate.'
+  },
+  {
+    q: 'Can I track my watch progress, calculate daily pace, and rate Marvel titles privately?',
+    a: 'Yes. The roadmap includes interactive "Mark Watched" and "Skip" toggles, a live daily watch pace calculator HUD, and a 1-10 star personal rating widget unlocked after watching a title. All progress and ratings stay privately in your browser\'s local storage.'
   },
   {
     q: `Which universes and franchises are included across the ${totalItems} titles?`,
-    a: 'The roadmap unites all major Marvel live-action and animated universes: the Marvel Cinematic Universe (MCU), 20th Century Fox X-Men & Fantastic Four, Sony\'s Spider-Man & Spider-Verse, Marvel Television\'s Defenders Saga (Daredevil, Punisher, etc.), and foundational Legacy classics (Blade, Daredevil 2003, Ghost Rider, and Hulk).'
+    a: 'The roadmap unites all major Marvel live-action and animated universes: the Marvel Cinematic Universe (MCU), 20th Century Fox X-Men & Fantastic Four, Sony\'s Spider-Man & Spider-Verse, Marvel Television\'s Defenders Saga (Daredevil, Jessica Jones, Luke Cage, Iron Fist, Punisher), and foundational Legacy classics (Blade, Daredevil 2003, Ghost Rider, and Hulk).'
   }
 ];
 
@@ -250,7 +271,7 @@ const structuredData = {
       '@id': 'https://marvel-multiverse-roadmap.vercel.app/#website',
       'url': 'https://marvel-multiverse-roadmap.vercel.app/',
       'name': 'Marvel Multiverse Roadmap',
-      'description': `The definitive chronological release-order marathon guide across ${totalItems} Marvel films and television series leading to Avengers: Doomsday (2026).`,
+      'description': `A complete release-order Marvel roadmap and watch tracker across ${totalItems} films and television series, from 1998 through the latest releases.`,
       'inLanguage': 'en-US',
       'publisher': {
         '@type': 'Person',
@@ -263,7 +284,7 @@ const structuredData = {
       '@id': 'https://marvel-multiverse-roadmap.vercel.app/#app',
       'name': 'Marvel Multiverse Roadmap',
       'url': 'https://marvel-multiverse-roadmap.vercel.app/',
-      'description': `Track ${totalItems} Marvel movies and series in release order from Blade (1998) to Avengers: Doomsday. Search titles, filter by universe, rate entries and track your watch progress.`,
+      'description': `Keep track of ${totalItems} Marvel movies and series in release order, from Blade (1998) through the latest releases. Search, filter by universe, rate entries, and save your watch progress.`,
       'applicationCategory': 'EntertainmentApplication',
       'operatingSystem': 'All',
       'inLanguage': 'en',
@@ -289,8 +310,8 @@ const structuredData = {
     {
       '@type': 'ItemList',
       '@id': 'https://marvel-multiverse-roadmap.vercel.app/#roadmap',
-      'name': 'Marvel Multiverse Release-Order Watch List (1998-2026)',
-      'description': `Complete release-order marathon of ${totalItems} Marvel titles concluding at Avengers: Doomsday.`,
+      'name': 'Complete Marvel Multiverse Roadmap and Watch Tracker (1998-Present)',
+      'description': `A complete release-order guide to ${totalItems} Marvel titles across every universe, with tools to track personal watch progress.`,
       'numberOfItems': totalItems,
       'itemListOrder': 'https://schema.org/ItemListOrderAscending',
       'itemListElement': jsonLdItemListElements
@@ -338,8 +359,8 @@ ${faqs.map((faq, i) => `          <details class="faq-item"${i === 0 ? ' open' :
 let html = fs.readFileSync(indexHtmlPath, 'utf8');
 
 // Title & Meta tags consistency
-const consistentTitle = 'Marvel Multiverse Roadmap: Complete Release-Order Watch List to Avengers: Doomsday (1998-2026)';
-const consistentDesc = `Track ${totalItems} Marvel movies and series in release order from Blade (1998) to Avengers: Doomsday. Search titles, filter by universe, rate entries and track your watch progress.`;
+const consistentTitle = 'Marvel Multiverse Roadmap: Complete Watch Tracker (1998-Present)';
+const consistentDesc = `A complete release-order Marvel roadmap and watch tracker for ${totalItems} movies and series, from Blade (1998) through the latest releases. Browse universes, track progress, and rate titles.`;
 
 html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${consistentTitle}</title>`);
 
@@ -368,16 +389,21 @@ html = html.replace(
   `<meta name="twitter:description"\n    content="${consistentDesc}" />`
 );
 
-// Brand subtitle consistency
+// Brand subtitle & Last Updated consistency
 html = html.replace(
   /<p class="brand-sub">[\s\S]*?<\/p>/,
-  `<p class="brand-sub">Complete Release-Order Watch List to Avengers: Doomsday (1998-2026)</p>`
+  `<p class="brand-sub">Your Complete Marvel Movies &amp; Series Watch Tracker, from 1998 to the Latest Releases</p>`
+);
+
+html = html.replace(
+  /<strong class="last-updated-date">[^<]*<\/strong>/g,
+  `<strong class="last-updated-date">${LAST_UPDATED_DISPLAY}</strong>`
 );
 
 // Style & Script cache busters
-html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=8');
-html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=6');
-html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=7');
+html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=9');
+html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=7');
+html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=9');
 
 // Structured data replacement
 const structuredDataJson = JSON.stringify(structuredData, null, 2);
@@ -440,6 +466,16 @@ if (!html.includes('class="footer-disclaimer"')) {
 }
 
 fs.writeFileSync(indexHtmlPath, html, 'utf8');
+
+// Keep the dataset update stamp consistent across the supporting pages.
+['pages/support.html', 'pages/supporters.html', 'pages/privacy-policy.html'].forEach(relativePath => {
+  const pagePath = path.resolve(__dirname, '..', relativePath);
+  const pageHtml = fs.readFileSync(pagePath, 'utf8').replace(
+    /<strong class="last-updated-date">[^<]*<\/strong>/g,
+    `<strong class="last-updated-date">${LAST_UPDATED_DISPLAY}</strong>`
+  );
+  fs.writeFileSync(pagePath, pageHtml, 'utf8');
+});
 
 console.log('✅ index.html successfully pre-rendered with:');
 console.log('   - Consistent Title & Descriptions (HTML, OG, Twitter)');
