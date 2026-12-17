@@ -233,6 +233,8 @@ if (doomsdayItem) {
   const doomsdayCardStart = indexHtml.indexOf(`id="title-card-${doomsdayItem.id}"`);
   const doomsdayCardEnd = indexHtml.indexOf('</li>', doomsdayCardStart);
   const doomsdayCardHtml = indexHtml.slice(doomsdayCardStart, doomsdayCardEnd);
+  check(doomsdayCardHtml.includes('<span class="card-runtime-pill">2h 31m</span>'), 'Doomsday card must show its confirmed 2h 31m runtime');
+  check(doomsdayCardHtml.includes('<span class="watch-stat-value">2h 31m</span>'), 'Doomsday watch-time details must show 2h 31m');
   check(doomsdayCardHtml.includes('<span class="score-badge">★ 6.8/10</span>'), 'Doomsday must show the requested 6.8/10 average rating');
   check(doomsdayCardHtml.includes('<span class="score-sub">Score</span>'), 'Doomsday rating must use the standard Score label only');
   check(doomsdayCardHtml.includes('<div class="official-score" title="Score">'), 'Doomsday score tooltip must not imply a specific rating source');
@@ -252,7 +254,7 @@ const brandNewCut = data.find(x => x.title === 'Spider-Man: (Brand New) Brand Ne
 const spiderNoir = data.find(x => x.title === 'Spider-Noir');
 check(Boolean(eyesOfWakanda && eyesOfWakanda.total_watch_time === '2h 04m'), 'Eyes of Wakanda watch time must not carry the predicted label');
 check(!indexHtml.includes('2h 04m (Predicted)'), 'Eyes of Wakanda predicted label must not appear in the generated homepage');
-check(Boolean(doomsdayItem && doomsdayItem.watch_time === '2h 30m' && doomsdayItem.rating === '6.8/10'), 'Avengers: Doomsday must use its released runtime and requested average rating');
+check(Boolean(doomsdayItem && doomsdayItem.runtime_mins === 151 && doomsdayItem.watch_time === '2h 31m' && doomsdayItem.rating === '6.8/10'), 'Avengers: Doomsday must use its confirmed 151-minute runtime and requested average rating');
 check(Boolean(secretWarsItem && secretWarsItem.runtime_mins === 180 && secretWarsItem.watch_time === '3h 00m (Predicted)' && secretWarsItem.rating === 'Anticipated'), 'Avengers: Secret Wars must have predicted watch time and no fabricated rating');
 check(Boolean(secretWarsItem && !secretWarsItem.trailer && secretWarsItem.official_url === 'https://www.marvel.com/movies/avengers-secret-wars'), 'Avengers: Secret Wars must link to the official page until an official trailer exists');
 check(indexHtml.includes('3h 00m (Predicted)'), 'Avengers: Secret Wars predicted watch time must be present in the generated homepage');
