@@ -2,7 +2,7 @@
 
 Welcome to the official documentation and reference wiki for the **Marvel Multiverse Roadmap**!
 
-The Marvel Multiverse Roadmap is a complete, continuously maintained release-order guide and watch tracker for **284 Marvel screen productions** spanning 1944 to the present day across **7 primary sections**, with section-scoped runtimes, pace tracking, trailers, and personal progress tracking.
+The Marvel Multiverse Roadmap is a complete, continuously maintained release-order guide and watch tracker for **285 curated Marvel screen productions** spanning 1944 through 2027 across **7 primary sections**, with section-scoped runtimes, pace tracking, trailers, and personal progress tracking.
 
 🌐 **Live Web Application**: [https://marvel-multiverse-roadmap.vercel.app/](https://marvel-multiverse-roadmap.vercel.app/)  
 📂 **Source Code Repository**: [https://github.com/VaibhavSoni24/Marvel-Roadmap](https://github.com/VaibhavSoni24/Marvel-Roadmap)
@@ -29,18 +29,18 @@ Explore the dedicated guides in this wiki:
 ## 📊 Roadmap Overview at a Glance
 
 ```text
-Total Catalog Titles:        284
-Total Watch Time:            ~1780 Hours, 29 Minutes
-Date Range:                  February 1944 (Captain America Serial) to Present
-Primary Navigation:          7 Dedicated Sections (Core Timeline Default + All 284 Catalogue)
+Total Catalog Titles:        285
+Total Watch Time:            ~1783 Hours, 29 Minutes (includes predicted runtime)
+Date Range:                  February 1944 (Captain America Serial) to December 2027 (announced release)
+Primary Navigation:          7 Dedicated Sections (Core Timeline Default + All 285 Catalogue)
 ```
 
 ### Section Breakdown
 
 | Section | Number of Titles | What It Contains | Date Span |
 | :--- | :---: | :--- | :--- |
-| **All - Complete Catalogue** | **284** | Every included Marvel screen production in release order | 1944 - Present |
-| **Core Timeline** *(Default)* | **116** | Main live-action movies & scripted series (MCU, Fox, Sony, Defenders, AoS, Spider-Noir) | 1998 - Present |
+| **All - Complete Catalogue** | **285** | Every curated Marvel screen production in release order | 1944 - 2027 |
+| **Core Timeline** *(Default)* | **117** | Main live-action movies & scripted series (MCU, Fox, Sony, Defenders, AoS, Spider-Noir) | 1998 - 2027 |
 | **Animation** | **80** | Animated movies, TV series, Marvel Anime, Marvel Rising, Big Hero 6, What If...? | 1966 - 2026 |
 | **Shorts & Specials** | **34** | Marvel One-Shots, short films, web series, Special Presentations, bonus stories | 2009 - 2026 |
 | **LEGO & Crossovers** | **8** | LEGO Marvel specials/miniseries & Phineas and Ferb crossover | 2013 - 2025 |

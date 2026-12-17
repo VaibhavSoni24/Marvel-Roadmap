@@ -1,7 +1,7 @@
 {
   "name": "marvel-multiverse-roadmap",
   "version": "1.0.0",
-  "description": "A complete Marvel release-order roadmap and watch tracker across 284 screen productions (1944-Present) organized into 7 primary sections.",
+  "description": "A release-order Marvel and Avengers watch roadmap across 285 curated screen titles (1944-2027) organized into 7 primary sections.",
   "main": "index.html",
   "scripts": {
     "prerender": "node scripts/prerender.js",
@@ -17,6 +17,9 @@
     "mcu",
     "marvel-movies",
     "marvel-series",
+    "marvel-roadmap",
+    "avengers-roadmap",
+    "avengers-watch-order",
     "marvel-animation",
     "watch-order",
     "roadmap",

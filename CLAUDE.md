@@ -1,7 +1,7 @@
 # CLAUDE.md - Instructions for Claude Code
 
 ## Project Context
-The Marvel Multiverse Roadmap is a zero-dependency Vanilla HTML5/CSS3/ES6+ web application tracking **284** Marvel screen productions in release order from **1944 to the present day** across **7 primary sections** (`All`, `Core Timeline`, `Animation`, `Shorts & Specials`, `LEGO & Crossovers`, `Documentaries & Extras`, and `Legacy & Archive`).
+The Marvel Multiverse Roadmap is a zero-dependency Vanilla HTML5/CSS3/ES6+ web application tracking **285** curated Marvel screen productions in release order from **1944 to 2027** across **7 primary sections** (`All`, `Core Timeline`, `Animation`, `Shorts & Specials`, `LEGO & Crossovers`, `Documentaries & Extras`, and `Legacy & Archive`).
 
 - Live Production: https://marvel-multiverse-roadmap.vercel.app/
 - Maintainer: Vaibhav Soni (@VaibhavSoni24)
@@ -25,8 +25,8 @@ npm start         # Local development server at http://localhost:3000
    - Always run `npm test` after editing dataset files to rebuild `index.html`.
    - Every title includes `watch_providers` array and Amazon Associates tag `vaibhavson083-21`.
    - **Re-release / Extended Cut Rule**: For re-releases or extended cuts of an already listed movie (e.g., *Avengers: Endgame Encore*, *Spider-Man: (Brand New) Brand New Day*), record ONLY the duration of the newly added scenes/credits in `runtime_mins` and `watch_time`, and describe it neutrally as a re-release noting the extra minutes and scenes (never "Watch only").
-   - **Unreleased Lock & Last Updated**: Unreleased titles (`release_date > today`) cannot be marked as watched. Update `LAST_UPDATED_ISO` and `LAST_UPDATED_DISPLAY` (`DD|MM|YYYY`) in `scripts/prerender.js` on dataset updates.
-   - **Default Section & HUD Pace**: `Core Timeline` is the active default section on load (`index.html` pre-renders all 284 cards for SEO while HUD defaults to `Core Timeline` and `app.js` renders it cleanly). Keep the minimalist Sticky HUD (`LEFT`, `PACE`, `SKIPPED`, `DONE` without a section capsule). `PACE` targets the latest upcoming release in the active section, or December 31 of the current year when no upcoming releases exist.
+   - **Unreleased Lock & Last Updated**: Titles whose `watchable_from_date` (or `release_date` when no earlier date is recorded) is after today cannot be marked as watched. Keep the displayed release date accurate, record an earlier `watchable_from_date` only for a verified earlier territory opening, and update `LAST_UPDATED_ISO` / `LAST_UPDATED_DISPLAY` (`DD|MM|YYYY`) in `scripts/prerender.js` on dataset updates.
+   - **Default Section & HUD Pace**: `Core Timeline` is the active default section on load (`index.html` pre-renders all 285 cards for SEO while HUD defaults to `Core Timeline` and `app.js` renders it cleanly). Keep the minimalist Sticky HUD (`LEFT`, `PACE`, `SKIPPED`, `DONE` without a section capsule). `PACE` targets the latest upcoming release in the active section, or December 31 of the current year when no upcoming releases exist.
 
 3. **Clean URLs & Routing**:
    - Never use `.html` extensions in internal links. Use `/`, `/support`, `/supporters`, and `/privacy-policy`.

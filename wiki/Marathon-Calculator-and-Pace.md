@@ -7,7 +7,7 @@ The standout interactive feature of the **Marvel Multiverse Roadmap** is its min
 ## 🎯 Target Date: Latest Scheduled Release or End of Current Year
 
 The pace estimate uses the latest future release date inside the currently selected section, falling back to the end of the current calendar year when a section has no upcoming titles:
-* **When future releases exist in the active section** (e.g., **All** or **Core Timeline**): **PACE** targets the latest future `release_date` within that section (such as *Avengers: Doomsday* on `2026-12-18`).
+* **When future releases exist in the active section** (e.g., **All** or **Core Timeline**): **PACE** targets the latest future `release_date` within that section (such as *Avengers: Secret Wars* on `2027-12-17`).
 * **When no releases are upcoming in the active section** (e.g., **Animation**, **Shorts & Specials**, **LEGO & Crossovers**, **Documentaries & Extras**, or **Legacy & Archive**): **PACE** targets **December 31 of the current year** (`YYYY-12-31`), giving you a concrete daily goal to finish that catalog before year-end.
 
 ---
@@ -40,10 +40,10 @@ Not every fan wants or has time to rewatch all 16 seasons of the Defenders saga 
 ### 4. Re-release & Extended Cut Watch-Time Rule
 For theatrical re-releases or extended cuts of movies already in the roadmap (such as *Avengers: Endgame Encore* and *Spider-Man: (Brand New) Brand New Day*):
 * `runtime_mins` and `watch_time` record **only** the newly added footage (`0h 06m` for Encore, `0h 10m` for `(Brand New) Brand New Day`), preventing marathoners from double-counting the original film.
-* Upcoming titles whose `release_date` is still in the future are automatically locked from being marked as **Watched** until release day, keeping completion counts honest.
+* Upcoming titles whose `watchable_from_date` (or `release_date` when unset) is in the future are locked from **Watched** status. For a verified earlier territory opening, the watchable date can precede the displayed release date; *Avengers: Doomsday* opened in China on December 16, 2026, before its listed December 18 date.
 
 ### 5. Progress Percentage (`DONE`)
-Calculated dynamically against the total count $N_{\text{section}}$ of the active section (e.g. `284` in **All**, `116` in **Core Timeline**, `80` in **Animation**, `34` in **Shorts & Specials**, `8` in **LEGO & Crossovers**, `9` in **Documentaries & Extras**, `37` in **Legacy & Archive**):
+Calculated dynamically against the total count $N_{\text{section}}$ of the active section (e.g. `285` in **All**, `117` in **Core Timeline**, `80` in **Animation**, `34` in **Shorts & Specials**, `8` in **LEGO & Crossovers**, `9` in **Documentaries & Extras**, `37` in **Legacy & Archive**):
 
 $$\text{Completion Percentage} = \text{round}\left( \frac{|\text{Watched}_{\text{section}}|}{N_{\text{section}}} \times 100 \right)$$
 
@@ -55,7 +55,7 @@ Every toggle and rating is stored privately in your browser's local storage unde
 * `marvel_roadmap_watched_v1`: Set of watched title IDs.
 * `marvel_roadmap_skipped_v1`: Set of skipped title IDs.
 * `marvel_roadmap_ratings_v1`: Map of personal star ratings (`{ [id]: rating }`).
-* `marvel_roadmap_migrated_v2_284`: Automatic one-time migration marker preserving legacy v1 IDs (`1-122`) into chronological v2 IDs (`1-284`).
+* `marvel_roadmap_migrated_v2_284`: The original one-time migration marker preserving legacy v1 IDs (`1-122`) in the expanded chronological catalogue. The key remains unchanged for returning users.
 
 ### One-Click Reset
 If you want to start fresh or wipe test progress, click **Reset All Progress** in the website footer.

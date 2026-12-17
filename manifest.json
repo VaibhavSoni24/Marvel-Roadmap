@@ -1,7 +1,7 @@
 {
-  "name": "Marvel Multiverse Roadmap (1944-Present)",
+  "name": "Marvel Multiverse Roadmap (1944-2027)",
   "short_name": "Marvel Roadmap",
-  "description": "The complete release-order Marvel screen tracker across 284 titles in 7 sections: Core Timeline, Animation, Shorts & Specials, LEGO & Crossovers, Documentaries & Extras, and Legacy & Archive.",
+  "description": "Release-order Marvel and Avengers watch roadmap across 285 curated films, series, animation, specials, and archive titles in 7 sections.",
   "start_url": "/",
   "lang": "en",
   "display": "standalone",

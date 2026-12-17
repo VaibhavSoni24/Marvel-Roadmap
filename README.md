@@ -1,12 +1,12 @@
-# 🎬 Marvel Multiverse Roadmap (1944 - Present)
+# 🎬 Marvel Multiverse Roadmap (1944 - 2027)
 
 [![CI/CD Pipeline](https://github.com/VaibhavSoni24/Marvel-Roadmap/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/VaibhavSoni24/Marvel-Roadmap/actions/workflows/ci-cd.yml)
 [![Vercel Deployment](https://img.shields.io/badge/Deployment-Live-22c55e?style=flat&logo=vercel)](https://marvel-multiverse-roadmap.vercel.app/)
-[![Roadmap](https://img.shields.io/badge/Roadmap-284%20Titles-e50914?style=flat&logo=marvel)](https://marvel-multiverse-roadmap.vercel.app/)
+[![Roadmap](https://img.shields.io/badge/Roadmap-285%20Titles-e50914?style=flat&logo=marvel)](https://marvel-multiverse-roadmap.vercel.app/)
 [![Contributors](https://img.shields.io/github/contributors/VaibhavSoni24/Marvel-Roadmap?style=flat&logo=github&color=orange)](CONTRIBUTORS.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-> **The complete, continuously updated release-order Marvel screen tracker covering 284 titles (1944-Present) across Core Timeline, Animation, Shorts & Specials, LEGO & Crossovers, Documentaries & Extras, and Legacy & Archive.**
+> **A continuously updated release-order Marvel and Avengers watch roadmap covering 285 curated screen titles (1944-2027) across Core Timeline, Animation, Shorts & Specials, LEGO & Crossovers, Documentaries & Extras, and Legacy & Archive.**
 >
 > 🌐 **Live Application**: [https://marvel-multiverse-roadmap.vercel.app/](https://marvel-multiverse-roadmap.vercel.app/)
 >
@@ -16,10 +16,10 @@
 
 ## ✨ Features
 
-- **🎯 Complete 284-Title Marvel Roadmap**: Browse the chronological release-order catalog from *Captain America (1944)* through the latest live-action, animated, short-form, LEGO crossover, documentary, and archival releases.
+- **🎯 285-Title Marvel and Avengers Roadmap**: Browse the chronological release-order catalogue from *Captain America (1944)* through the announced *Avengers: Secret Wars* release in 2027, including live-action, animated, short-form, LEGO crossover, documentary, and archival titles.
 - **🧭 Seven Primary Navigation Sections**:
-  - **Core Timeline (116)** *(default view on load)*: Main live-action movies and scripted TV series (MCU, Fox X-Men, Sony Spider-Verse, Defenders Saga, Agents of S.H.I.E.L.D., Agent Carter, Legion, Spider-Noir, etc.).
-  - **All - Complete Catalogue (284)**: Every included Marvel screen production in release order from 1944 to the present.
+  - **Core Timeline (117)** *(default view on load)*: Main live-action movies and scripted TV series (MCU, Fox X-Men, Sony Spider-Verse, Defenders Saga, Agents of S.H.I.E.L.D., Agent Carter, Legion, Spider-Noir, etc.).
+  - **All - Complete Catalogue (285)**: Every included Marvel screen production in release order from 1944 through the announced 2027 release.
   - **Animation (80)**: Animated movies, TV series, Marvel Anime, Marvel Rising, Big Hero 6, What If...?, X-Men '97, and animated specials.
   - **Shorts & Specials (34)**: Marvel One-Shots, short films, web series, Special Presentations, and bonus stories.
   - **LEGO & Crossovers (8)**: LEGO Marvel productions and cross-franchise specials.
@@ -27,10 +27,10 @@
   - **Legacy & Archive (37)**: Vintage TV films, serials, pilots, motion comics, and rare adaptations.
 - **📝 Contextual One-Line Descriptions**: Every single movie and series card includes a concise synopsis detailing what the entry is and its role across Marvel screen history.
 - **📊 Minimalist Section-Scoped Sticky HUD Rail**:
-  - Dynamically recalculates **LEFT**, **PACE**, **SKIPPED**, **DONE** (`x/N`), progress bar, **Continue >**, and **Go to Bottom** specifically for whichever of the 7 sections is active (defaulting to **Core Timeline** on load, with all 284 titles available in **All**).
+  - Dynamically recalculates **LEFT**, **PACE**, **SKIPPED**, **DONE** (`x/N`), progress bar, **Continue >**, and **Go to Bottom** specifically for whichever of the 7 sections is active (defaulting to **Core Timeline** on load, with all 285 titles available in **All**).
   - **PACE** targets the latest scheduled future release in the active section, or **December 31 of the current year** when the selected section has no upcoming releases.
 - **🔒 Unreleased Title Lock & Re-release Watch-Time Rule**:
-  - Upcoming releases whose date has not arrived yet are automatically locked from being marked as watched until release day.
+  - Upcoming releases whose `watchable_from_date` (or `release_date` when unset) has not arrived are locked from watched status. Verified earlier territory openings can unlock watching without changing the displayed release date.
   - Theatrical re-releases and extended cuts (e.g., *Avengers: Endgame Encore*, *Spider-Man: (Brand New) Brand New Day*) track only the duration of newly added scenes and post-credits stingers so total watch time is never double-counted.
 - **🕒 Transparent Last Updated Stamp**: Header and footer pills display the exact dataset update date (`DD|MM|YYYY`).
 - **🎨 Dynamic Ambient Landscape Backdrop**:
@@ -47,7 +47,7 @@
   - One-click redirection to official stream, buy, or rent pages.
   - Powered by our Amazon Associates program partner integration (`vaibhavson083-21`).
 - **⭐ Official & Personal Ratings**:
-  - Includes critical IMDb ratings.
+  - Includes IMDb ratings and Rotten Tomatoes critic scores where available, with recent ratings labeled by source.
   - Interactive **Your Rating** popover widget (1-10 stars) with smooth micro-animations and instant local persistence.
 - **💾 100% LocalStorage Persistence**:
   - Tracks **Mark as Watched**, **Skip**, and **Personal Ratings** directly on your device with instant feedback.
@@ -55,11 +55,11 @@
 - **👥 Real-Time Online Presence Pulse**:
   - Dynamic live counter (`● 1 online`) powered by a lightweight Vercel Serverless heartbeat endpoint (`/api/presence`) reflecting active concurrent browser sessions on the instance.
   - *Note on Analytics*: This counter provides a lightweight real-time pulse of active users. For persistent, comprehensive visitor telemetry and traffic source breakdown, integrate a dedicated analytics service such as Vercel Web Analytics or Google Analytics.
-- **🎬 Official YouTube Trailers**:
-  - Embedded responsive modal player with direct YouTube links for all titles.
+- **🎬 Official Trailers & Title Pages**:
+  - Available official trailers open in a responsive modal; upcoming titles without a released trailer link to the official studio page.
 - **⚡ Real-Time Search & 7 Primary Sections**:
   - Instant search across title, release year, character, section, continuity tags, and descriptions.
-  - Section navigation with live counts: **All (284)**, **Core Timeline (116)**, **Animation (80)**, **Shorts & Specials (34)**, **LEGO & Crossovers (8)**, **Documentaries & Extras (9)**, and **Legacy & Archive (37)**.
+  - Section navigation with live counts: **All (285)**, **Core Timeline (117)**, **Animation (80)**, **Shorts & Specials (34)**, **LEGO & Crossovers (8)**, **Documentaries & Extras (9)**, and **Legacy & Archive (37)**.
   - Status filters: **All**, **Remaining**, **Watched**, and **Skipped**.
 - **🚀 Section-Aware "Continue" & "Go to Bottom" Navigation**:
   - Instant navigation to either your next unwatched milestone or the final title inside the active section.
@@ -79,7 +79,7 @@ Marvel Roadmap/
 ├── assets/              # Static branding, vector icons, provider badges & payment assets
 │   └── providers/       # High-resolution vector badges for streaming platforms
 ├── data/
-│   ├── data.js          # JavaScript dataset of all 284 Marvel titles
+│   ├── data.js          # JavaScript dataset of all 285 Marvel titles
 │   └── data.json        # JSON export of the complete roadmap dataset
 ├── pages/
 │   ├── privacy-policy.html # Dedicated zero-tracking privacy and data policy
@@ -162,9 +162,9 @@ The project features a full **Continuous Integration & Continuous Deployment** p
 
 - **Lint & Syntax Checks**: Validates all JavaScript files using `node --check`.
 - **Integrity Test Suite**: Runs `npm test` (`test/validate-data.js`) to verify:
-  - Exact 284 sequentially indexed titles across 7 primary sections.
-  - Presence of all 568 local WebP images (284 portrait + 284 landscape, plus JPEG fallbacks).
-  - Validity of release dates, runtimes, and trailer URLs.
+  - Exact 285 sequentially indexed titles across 7 primary sections.
+  - Presence of all 570 local WebP images (285 portrait + 285 landscape, plus JPEG fallbacks).
+  - **Validity of release dates, runtimes, and official trailer or title-page URLs.**
   - SEO readiness (`sitemap.xml`, `robots.txt`, `og-image.jpg`, meta tags).
 - **Automated Deployment**: Automatically deploys the production build to Vercel upon merging or pushing to `main`.
 
@@ -193,9 +193,9 @@ For detailed contribution breakdowns, PR links, and milestones, please see [CONT
 
 ---
 
-## 📽️ Complete Section Breakdown (284 Titles, ~1780h 29m)
+## 📽️ Complete Section Breakdown (285 Titles, ~1783h 29m, includes predicted runtimes)
 
-- **Core Timeline (116 titles)**: Live-action cinema & scripted series spanning MCU Phases 1-6, Fox X-Men & Fantastic Four, Sony's Spider-Man & Spider-Verse, Netflix/Defenders Saga, *Agents of S.H.I.E.L.D.*, *Agent Carter*, *Inhumans*, *Legion*, *The Gifted*, *Runaways*, *Cloak & Dagger*, *Helstrom*, *Spider-Noir (2026)*, Legacy films, and theatrical re-releases.
+- **Core Timeline (117 titles)**: Live-action cinema & scripted series spanning MCU Phases 1-6, Fox X-Men & Fantastic Four, Sony's Spider-Man & Spider-Verse, Netflix/Defenders Saga, *Agents of S.H.I.E.L.D.*, *Agent Carter*, *Inhumans*, *Legion*, *The Gifted*, *Runaways*, *Cloak & Dagger*, *Helstrom*, *Spider-Noir (2026)*, *Avengers: Doomsday* (released in China; North American date December 18, 2026), and *Avengers: Secret Wars* (December 17, 2027, predicted runtime).
 - **Animation (80 titles)**: Classic 1966-1982 series, 1990s-2000s classics (*X-Men: TAS*, *Spider-Man: TAS*, *Spectacular Spider-Man*, *X-Men: Evolution*), 2010s-2020s series (*Earth's Mightiest Heroes*, *Marvel Anime*, *What If...?*, *X-Men '97*, *Hit-Monkey*, *Moon Girl*), Marvel Animated Features (1980-2016), *Marvel Rising* (9 entries), and *Big Hero 6* animated entries.
 - **Shorts & Specials (34 titles)**: All 8 Marvel One-Shots & *Team Thor* mockumentaries, *No Good Deed*, *Peter's To-Do List*, *Spider-Ham*, *Deadpool and Korg React*, *The Spider Within*, *Werewolf by Night*, *Guardians Holiday Special*, *Punisher: One Last Kill*, *I Am Groot*, and animated web shorts (*It's Jeff*, *Today in Marvel History*, *Baymax* shorts, *What the--?!*, *H.E.R.B.I.E.*).
 - **LEGO & Crossovers (8 titles)**: *Phineas and Ferb: Mission Marvel* and all 7 LEGO Marvel animated specials/miniseries.
@@ -208,7 +208,7 @@ For detailed contribution breakdowns, PR links, and milestones, please see [CONT
 
 - **Core**: Vanilla HTML5 (Pre-rendered for search crawlers & zero-JS support), Vanilla JavaScript (ES6+), Vanilla CSS
 - **Design**: Modern glassmorphism, responsive alternating timeline rail, 7-section filter architecture, CSS Custom Properties
-- **Assets**: Local compressed WebP/JPEG assets (284 portrait + 284 landscape pairs) with Pillow optimization
+- **Assets**: Local compressed WebP/JPEG assets (285 portrait + 285 landscape pairs) with Pillow optimization
 - **APIs & Data**: Curated metadata verified across TMDB, IMDb, TVMaze, Wikipedia, and Marvel archives
 
 ---
