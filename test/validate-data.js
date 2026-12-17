@@ -230,6 +230,13 @@ check(Boolean(secretWarsItem), 'Avengers: Secret Wars must exist in dataset');
 if (doomsdayItem) {
   check(doomsdayItem.release_date === '2026-12-18' && doomsdayItem.watchable_from_date === '2026-12-16', 'Doomsday must keep its official listed release date and use its verified earlier theatrical opening for watched eligibility');
   check(indexHtml.includes(`class="btn-card btn-watched" data-id="${doomsdayItem.id}" title="Toggle watched status"`), 'Doomsday watched action must be enabled in the pre-rendered card');
+  const doomsdayCardStart = indexHtml.indexOf(`id="title-card-${doomsdayItem.id}"`);
+  const doomsdayCardEnd = indexHtml.indexOf('</li>', doomsdayCardStart);
+  const doomsdayCardHtml = indexHtml.slice(doomsdayCardStart, doomsdayCardEnd);
+  check(doomsdayCardHtml.includes('<span class="score-badge">★ 6.8/10</span>'), 'Doomsday must show the requested 6.8/10 average rating');
+  check(doomsdayCardHtml.includes('<span class="score-sub">Score</span>'), 'Doomsday rating must use the standard Score label only');
+  check(doomsdayCardHtml.includes('<div class="official-score" title="Score">'), 'Doomsday score tooltip must not imply a specific rating source');
+  check(!doomsdayItem.rating_source && !doomsdayItem.rating_secondary && !doomsdayItem.rating_updated, 'Doomsday must not show extra rating source details');
 }
 if (secretWarsItem) {
   check(secretWarsItem.release_date === '2027-12-17', 'Avengers: Secret Wars must use the announced release date');
@@ -245,9 +252,7 @@ const brandNewCut = data.find(x => x.title === 'Spider-Man: (Brand New) Brand Ne
 const spiderNoir = data.find(x => x.title === 'Spider-Noir');
 check(Boolean(eyesOfWakanda && eyesOfWakanda.total_watch_time === '2h 04m'), 'Eyes of Wakanda watch time must not carry the predicted label');
 check(!indexHtml.includes('2h 04m (Predicted)'), 'Eyes of Wakanda predicted label must not appear in the generated homepage');
-check(Boolean(doomsdayItem && doomsdayItem.watch_time === '2h 30m' && doomsdayItem.rating === '7.1/10'), 'Avengers: Doomsday must use its released runtime and current IMDb rating');
-check(Boolean(doomsdayItem && doomsdayItem.rating_source === 'IMDb' && doomsdayItem.rating_secondary === 'RT critics 44%' && doomsdayItem.rating_updated === '2026-12-17'), 'Avengers: Doomsday ratings must show their sources and update date');
-check(indexHtml.includes('IMDb · RT critics 44%'), 'Doomsday IMDb and Rotten Tomatoes ratings must appear in the generated homepage');
+check(Boolean(doomsdayItem && doomsdayItem.watch_time === '2h 30m' && doomsdayItem.rating === '6.8/10'), 'Avengers: Doomsday must use its released runtime and requested average rating');
 check(Boolean(secretWarsItem && secretWarsItem.runtime_mins === 180 && secretWarsItem.watch_time === '3h 00m (Predicted)' && secretWarsItem.rating === 'Anticipated'), 'Avengers: Secret Wars must have predicted watch time and no fabricated rating');
 check(Boolean(secretWarsItem && !secretWarsItem.trailer && secretWarsItem.official_url === 'https://www.marvel.com/movies/avengers-secret-wars'), 'Avengers: Secret Wars must link to the official page until an official trailer exists');
 check(indexHtml.includes('3h 00m (Predicted)'), 'Avengers: Secret Wars predicted watch time must be present in the generated homepage');

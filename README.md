@@ -47,7 +47,7 @@
   - One-click redirection to official stream, buy, or rent pages.
   - Powered by our Amazon Associates program partner integration (`vaibhavson083-21`).
 - **⭐ Official & Personal Ratings**:
-  - Includes IMDb ratings and Rotten Tomatoes critic scores where available, with recent ratings labeled by source.
+  - Displays the available reference score for each title, or an anticipated label when no rating is available.
   - Interactive **Your Rating** popover widget (1-10 stars) with smooth micro-animations and instant local persistence.
 - **💾 100% LocalStorage Persistence**:
   - Tracks **Mark as Watched**, **Skip**, and **Personal Ratings** directly on your device with instant feedback.

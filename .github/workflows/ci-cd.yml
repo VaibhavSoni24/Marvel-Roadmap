@@ -96,8 +96,12 @@ jobs:
             echo "::error::Avengers: Secret Wars card missing from production HTML!"
             exit 1
           }
-          echo "$PROD_HTML" | grep -F 'IMDb · RT critics 44%' > /dev/null || {
-            echo "::error::Doomsday ratings missing from production HTML!"
+          echo "$PROD_HTML" | grep -F '★ 6.8/10' > /dev/null || {
+            echo "::error::Doomsday average rating missing from production HTML!"
+            exit 1
+          }
+          echo "$PROD_HTML" | grep -F '<span class="score-sub">Score</span>' > /dev/null || {
+            echo "::error::Doomsday standard Score label missing from production HTML!"
             exit 1
           }
           echo "$PROD_HTML" | grep -F 'Details</a>' > /dev/null || {

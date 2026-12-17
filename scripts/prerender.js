@@ -202,7 +202,7 @@ const cardsHtml = items.map((item, index) => {
               ${watchTimeHtml}
 
               <div class="card-ratings-row">
-                <div class="official-score" title="Critical / IMDb score">
+                <div class="official-score" title="${item.rating_source || 'Score'}">
                   <span class="score-badge">★ ${item.rating}</span>
                   <span class="score-sub">${item.rating_source || 'Score'}${item.rating_secondary ? ` · ${item.rating_secondary}` : ''}</span>
                 </div>
