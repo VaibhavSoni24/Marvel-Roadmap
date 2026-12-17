@@ -38,8 +38,8 @@ const totalHours = Math.floor(totalRuntimeMins / 60);
 const totalMins = totalRuntimeMins % 60;
 const hudHoursFormatted = `${totalHours}h ${totalMins.toString().padStart(2, '0')}m`;
 
-const LAST_UPDATED_ISO = '2026-12-08';
-const LAST_UPDATED_DISPLAY = '08|12|2026';
+const LAST_UPDATED_ISO = '2026-12-17';
+const LAST_UPDATED_DISPLAY = '17|12|2026';
 
 const latestUpcomingReleaseDate = activeInitialItems.reduce((latestDate, item) => {
   if (item.release_date > LAST_UPDATED_ISO && (!latestDate || item.release_date > latestDate)) {
@@ -130,7 +130,8 @@ function getWatchProvidersHtml(item) {
 // 3. Generate HTML for all title cards
 const cardsHtml = items.map((item, index) => {
   const sideClass = (index % 2 === 0) ? 'side-left' : 'side-right';
-  const isUnreleased = Boolean(item.release_date && item.release_date > LAST_UPDATED_ISO);
+  const watchableDate = item.watchable_from_date || item.release_date;
+  const isUnreleased = Boolean(watchableDate && watchableDate > LAST_UPDATED_ISO);
 
   let badgeClass = 'badge-core';
   if (item.category === 'Animation') badgeClass = 'badge-animation';
@@ -203,7 +204,7 @@ const cardsHtml = items.map((item, index) => {
               <div class="card-ratings-row">
                 <div class="official-score" title="Critical / IMDb score">
                   <span class="score-badge">★ ${item.rating}</span>
-                  <span class="score-sub">Score</span>
+                  <span class="score-sub">${item.rating_source || 'Score'}${item.rating_secondary ? ` · ${item.rating_secondary}` : ''}</span>
                 </div>
 ${ratingWidget}
               </div>
@@ -217,10 +218,10 @@ ${getWatchProvidersHtml(item)}
                 <button type="button" class="btn-card btn-skip" data-id="${item.id}" title="Skip this title in watch time calculations">
                   Skip
                 </button>
-                <button type="button" class="btn-card btn-trailer" data-id="${item.id}" data-trailer="${item.trailer}" data-title="${item.title.replace(/"/g, '&quot;')}" title="Watch Official Trailer">
+                ${item.trailer ? `<button type="button" class="btn-card btn-trailer" data-id="${item.id}" data-trailer="${item.trailer}" data-title="${item.title.replace(/"/g, '&quot;')}" title="Watch Official Trailer">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
                   Trailer
-                </button>
+                </button>` : (item.official_url ? `<a class="btn-card btn-trailer" href="${item.official_url}" target="_blank" rel="noopener noreferrer" title="Official Marvel movie page">Details</a>` : '')}
               </div>
             </div>
           </article>
@@ -251,16 +252,16 @@ const faqs = [
     a: 'Yes. Selecting any section recalculates the Sticky HUD (LEFT, PACE, SKIPPED, DONE, and progress bar) as well as Continue and Go to Bottom strictly for that section in real time. Sections with an upcoming scheduled release (such as All and Core Timeline) calculate daily PACE against that future release date; sections without an upcoming scheduled release calculate PACE against December 31 of the current year.'
   },
   {
-    q: 'What is the best order to watch Marvel movies and series?',
-    a: 'Release order is the clearest way to experience the complete Marvel catalogue. From early live-action serials and classic animation to modern live-action films and series, release order preserves post-credits stingers, character debuts, and multiverse callbacks in the sequence audiences experienced them.'
+    q: 'What is the best Marvel and Avengers watch order?',
+    a: `This Marvel Multiverse roadmap uses release order for its ${totalItems} curated screen titles. It includes the Avengers films alongside MCU movies and series, X-Men, Spider-Man, animation, shorts, specials, and legacy adaptations, preserving theatrical order, character introductions, and post-credits callbacks.`
   },
   {
     q: 'How do theatrical re-releases and extended cuts count toward watch time?',
     a: 'For theatrical re-releases or extended cuts of movies already on the roadmap (such as Avengers: Endgame Encore or Spider-Man: (Brand New) Brand New Day), the watch time reflects only the newly added footage, mid-credits, and post-credits scenes rather than re-counting the original film.'
   },
   {
-    q: 'Why are unreleased titles locked from being marked as watched?',
-    a: 'Movies and series whose release date is still in the future are locked from being marked as watched. They unlock automatically on release day, keeping your progress and watch-time totals accurate.'
+    q: 'Why are upcoming movies like Avengers: Secret Wars locked from being marked as watched?',
+    a: 'A title stays locked until its watchable date. For releases that open in some territories before the main listed date, the roadmap can use the earliest verified theatrical release date while keeping the displayed release date unchanged.'
   },
   {
     q: 'Can I track my watch progress, calculate daily pace, and rate Marvel titles privately?',
@@ -276,7 +277,8 @@ const structuredData = {
       '@id': 'https://marvel-multiverse-roadmap.vercel.app/#website',
       'url': 'https://marvel-multiverse-roadmap.vercel.app/',
       'name': 'Marvel Multiverse Roadmap',
-      'description': `A complete release-order Marvel roadmap and watch tracker across ${totalItems} screen productions (1944-Present) spanning Core Timeline, Animation, Shorts & Specials, LEGO & Crossovers, Documentaries, and Legacy & Archive.`,
+      'description': `Release-order Marvel and Avengers roadmap covering ${totalItems} movies, series, animation, shorts, specials, crossovers, documentaries, and archive titles.`,
+      'dateModified': LAST_UPDATED_ISO,
       'inLanguage': 'en-US',
       'publisher': {
         '@type': 'Person',
@@ -289,7 +291,8 @@ const structuredData = {
       '@id': 'https://marvel-multiverse-roadmap.vercel.app/#app',
       'name': 'Marvel Multiverse Roadmap',
       'url': 'https://marvel-multiverse-roadmap.vercel.app/',
-      'description': `Track ${totalItems} Marvel movies, live-action series, animation, One-Shots, web shorts, LEGO specials, documentaries, and vintage classics in release order across 7 dedicated sections.`,
+      'description': `Explore the Marvel Multiverse and Avengers watch order across ${totalItems} curated screen titles, with release dates, predicted runtimes, ratings, trailers, and private progress tracking.`,
+      'dateModified': LAST_UPDATED_ISO,
       'applicationCategory': 'EntertainmentApplication',
       'operatingSystem': 'All',
       'inLanguage': 'en',
@@ -303,20 +306,14 @@ const structuredData = {
         '@type': 'Offer',
         'price': '0',
         'priceCurrency': 'USD'
-      },
-      'aggregateRating': {
-        '@type': 'AggregateRating',
-        'ratingValue': '4.9',
-        'bestRating': '5',
-        'worstRating': '1',
-        'ratingCount': '1280'
       }
     },
     {
       '@type': 'ItemList',
       '@id': 'https://marvel-multiverse-roadmap.vercel.app/#roadmap',
-      'name': 'Complete Marvel Multiverse Roadmap and Watch Tracker (1944-Present)',
-      'description': `A complete release-order guide to ${totalItems} Marvel screen titles organized into 7 primary sections, with section-scoped watch time and progress tracking.`,
+      'name': 'Marvel Multiverse Roadmap and Avengers Watch Order (1944-2027)',
+      'description': `A release-order Marvel and Avengers watch order covering ${totalItems} curated films, series, animation, shorts, specials, documentaries, crossovers, and archive titles, with section-scoped watch-time and progress tracking.`,
+      'dateModified': LAST_UPDATED_ISO,
       'numberOfItems': totalItems,
       'itemListOrder': 'https://schema.org/ItemListOrderAscending',
       'itemListElement': jsonLdItemListElements
@@ -364,14 +361,20 @@ ${faqs.map((faq, i) => `          <details class="faq-item"${i === 0 ? ' open' :
 let html = fs.readFileSync(indexHtmlPath, 'utf8');
 
 // Title & Meta tags consistency
-const consistentTitle = 'Marvel Multiverse Roadmap: Complete Watch Tracker (1944-Present)';
-const consistentDesc = `A complete release-order Marvel roadmap and watch tracker across ${totalItems} films, series, animation, One-Shots, shorts, LEGO crossovers, documentaries, and archives (1944-Present).`;
+const consistentTitle = 'Marvel Multiverse Roadmap and Avengers Watch Order';
+const consistentDesc = `Marvel and Avengers watch order in release order across ${totalItems} films, series, animation, shorts, and specials. Track the MCU and wider Marvel multiverse.`;
+const consistentKeywords = 'Marvel roadmap, Marvel Multiverse roadmap, Avengers roadmap, Avengers watch order, Marvel watch order, Marvel release order, MCU timeline, Marvel movies and series, Marvel animation, multiverse watch order';
 
 html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${consistentTitle}</title>`);
 
 html = html.replace(
   /<meta\s+name="description"[\s\S]*?\/>/,
   `<meta name="description"\n    content="${consistentDesc}" />`
+);
+
+html = html.replace(
+  /<meta\s+name="keywords"[\s\S]*?\/>/,
+  `<meta name="keywords"\n    content="${consistentKeywords}" />`
 );
 
 html = html.replace(
@@ -397,7 +400,7 @@ html = html.replace(
 // Brand subtitle & Last Updated consistency
 html = html.replace(
   /<p class="brand-sub">[\s\S]*?<\/p>/,
-  `<p class="brand-sub">Complete Release-Order Marvel Screen Tracker: Movies, Series, Animation, Shorts, Crossovers, Docs &amp; Archives (1944-Present)</p>`
+  `<p class="brand-sub">Marvel &amp; Avengers Release-Order Watch Guide: Movies, Series, Animation, Shorts &amp; Archive (1944-2027)</p>`
 );
 
 html = html.replace(
@@ -407,8 +410,8 @@ html = html.replace(
 
 // Style & Script cache busters
 html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=11');
-html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=10');
-html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=11');
+html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=11');
+html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=12');
 
 // Structured data replacement
 const structuredDataJson = JSON.stringify(structuredData, null, 2);
@@ -517,3 +520,10 @@ console.log(`   - Complete ${totalItems}-item JSON-LD ItemList with matching #ti
 console.log('   - Visible FAQ section + matching FAQPage schema');
 console.log('   - Pre-populated HUD stats');
 console.log('   - Fan legal disclaimer in footer');
+
+const sitemapPath = path.resolve(__dirname, '../sitemap.xml');
+let sitemap = fs.readFileSync(sitemapPath, 'utf8');
+sitemap = sitemap.replace(/<lastmod>[^<]*<\/lastmod>/g, `<lastmod>${LAST_UPDATED_ISO}</lastmod>`);
+sitemap = sitemap.replace(/<image:title>[^<]*<\/image:title>/, `<image:title>${consistentTitle}</image:title>`);
+sitemap = sitemap.replace(/<image:caption>[^<]*<\/image:caption>/, `<image:caption>Release-order Marvel and Avengers roadmap with ${totalItems} films, series, animation, specials, and archive titles</image:caption>`);
+fs.writeFileSync(sitemapPath, sitemap, 'utf8');

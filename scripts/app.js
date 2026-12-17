@@ -11,7 +11,7 @@
   const STORAGE_KEY_SKIPPED = 'marvel_roadmap_skipped_v1';
   const STORAGE_KEY_RATINGS = 'marvel_roadmap_ratings_v1';
   const STORAGE_KEY_MIGRATED_V2 = 'marvel_roadmap_migrated_v2_284';
-  const ASSET_VERSION = 'v=20261208_1';
+  const ASSET_VERSION = 'v=20261217_1';
 
   // Maps legacy v1 IDs (1-122) to chronological v2 IDs (1-284) so returning users keep 100% of progress
   const LEGACY_ID_MAP = {1:37,2:40,3:43,4:44,5:45,6:46,7:47,8:49,9:50,10:51,11:52,12:54,13:56,14:61,15:62,16:63,17:66,18:67,19:70,20:74,21:80,22:86,23:88,24:91,25:94,26:98,27:99,28:105,29:108,30:115,31:122,32:123,33:125,34:127,35:133,36:134,37:135,38:136,39:139,40:141,41:142,42:143,43:144,44:146,45:148,46:153,47:155,48:157,49:159,50:161,51:166,52:167,53:172,54:174,55:175,56:176,57:180,58:181,59:183,60:186,61:187,62:189,63:191,64:194,65:196,66:198,67:199,68:200,69:210,70:215,71:217,72:219,73:220,74:223,75:224,76:225,77:226,78:228,79:229,80:230,81:231,82:232,83:233,84:235,85:236,86:237,87:238,88:239,89:240,90:242,91:245,92:246,93:247,94:248,95:249,96:250,97:252,98:253,99:254,100:255,101:257,102:258,103:259,104:260,105:261,106:262,107:264,108:265,109:266,110:267,111:268,112:269,113:271,114:273,115:274,116:275,117:277,118:279,119:281,120:282,121:283,122:284};
@@ -27,7 +27,8 @@
   }
 
   function isTitleUnreleased(item) {
-    return Boolean(item && item.release_date && item.release_date > getLocalTodayIso());
+    const watchableDate = item && (item.watchable_from_date || item.release_date);
+    return Boolean(watchableDate && watchableDate > getLocalTodayIso());
   }
 
   function getSectionPaceTargetDate(scopeItems) {
@@ -717,7 +718,7 @@ function getWatchProvidersHtml(item) {
             <div class="card-ratings-row">
               <div class="official-score" title="Critical / IMDb score">
                 <span class="score-badge">★ ${item.rating}</span>
-                <span class="score-sub">Score</span>
+                <span class="score-sub">${item.rating_source || 'Score'}${item.rating_secondary ? ` · ${item.rating_secondary}` : ''}</span>
               </div>
 
               ${ratingWidgetMarkup}
@@ -732,10 +733,10 @@ function getWatchProvidersHtml(item) {
               <button type="button" class="btn-card btn-skip ${isSkipped ? 'is-active' : ''}" data-id="${item.id}" title="Skip this title in watch time calculations">
                 ${isSkipped ? 'Skipped' : 'Skip'}
               </button>
-              <button type="button" class="btn-card btn-trailer" data-id="${item.id}" data-trailer="${item.trailer}" data-title="${item.title}" title="Watch Official Trailer">
+              ${item.trailer ? `<button type="button" class="btn-card btn-trailer" data-id="${item.id}" data-trailer="${item.trailer}" data-title="${item.title}" title="Watch Official Trailer">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
                 Trailer
-              </button>
+              </button>` : (item.official_url ? `<a class="btn-card btn-trailer" href="${item.official_url}" target="_blank" rel="noopener noreferrer" title="Official Marvel movie page">Details</a>` : '')}
             </div>
           </div>
         </article>
@@ -858,6 +859,7 @@ function getWatchProvidersHtml(item) {
       // 3. Trailer Button
       const trailerBtn = e.target.closest('.btn-trailer');
       if (trailerBtn) {
+        if (trailerBtn.tagName !== 'BUTTON') return;
         const url = trailerBtn.dataset.trailer;
         const title = trailerBtn.dataset.title;
         openTrailer(url, title);

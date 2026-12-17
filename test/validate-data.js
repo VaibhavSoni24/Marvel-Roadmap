@@ -42,7 +42,7 @@ try {
 }
 check(JSON.stringify(dataJsEntries) === JSON.stringify(data), 'data/data.js must remain identical to data/data.json');
 
-check(data.length === 284, `Expected exactly 284 items in roadmap, found ${data.length}`);
+check(data.length === 285, `Expected exactly 285 items in roadmap, found ${data.length}`);
 
 const validCategories = new Set([
   'Core Timeline',
@@ -58,10 +58,14 @@ data.forEach((item, index) => {
   check(item.id === expectedId, `Item at index ${index} must have id ${expectedId}, got ${item.id}`);
   check(Boolean(item.title && item.title.trim()), `Item #${expectedId} missing title`);
   check(/^\d{4}-\d{2}-\d{2}$/.test(item.release_date), `Item #${expectedId} invalid release_date: ${item.release_date}`);
-  check(item.year >= 1944 && item.year <= 2026, `Item #${expectedId} unexpected year: ${item.year}`);
+  if (item.watchable_from_date) {
+    check(/^\d{4}-\d{2}-\d{2}$/.test(item.watchable_from_date), `Item #${expectedId} invalid watchable_from_date: ${item.watchable_from_date}`);
+    check(item.watchable_from_date <= item.release_date, `Item #${expectedId} watchable_from_date must not follow the listed release_date`);
+  }
+  check(item.year >= 1944 && item.year <= 2027, `Item #${expectedId} unexpected year: ${item.year}`);
   check(validCategories.has(item.category), `Item #${expectedId} invalid category: ${item.category}`);
   check(typeof item.runtime_mins === 'number' && item.runtime_mins > 0, `Item #${expectedId} invalid runtime_mins: ${item.runtime_mins}`);
-  check(Boolean(item.trailer && item.trailer.startsWith('https://')), `Item #${expectedId} missing or invalid trailer URL`);
+  check(Boolean((item.trailer && item.trailer.startsWith('https://')) || (item.official_url && item.official_url.startsWith('https://'))), `Item #${expectedId} missing an official trailer or title page URL`);
   check(Boolean(item.description && item.description.length > 10), `Item #${expectedId} missing or too short description`);
   check(Array.isArray(item.watch_providers) && item.watch_providers.length > 0, `Item #${expectedId} missing or empty watch_providers`);
 
@@ -125,21 +129,22 @@ const indexHtmlPath = path.resolve(__dirname, '../index.html');
 check(fs.existsSync(indexHtmlPath), 'index.html must exist');
 const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
 
-check(indexHtml.includes('<title>Marvel Multiverse Roadmap: Complete Watch Tracker (1944-Present)</title>'), 'index.html missing targeted consistent SEO <title>');
+check(indexHtml.includes('<title>Marvel Multiverse Roadmap and Avengers Watch Order</title>'), 'index.html missing targeted consistent SEO <title>');
 check(indexHtml.includes('href="style/style.css?v=11"'), 'index.html must use style/style.css?v=11');
-check(indexHtml.includes('src="data/data.js?v=10"'), 'index.html must use data/data.js?v=10');
-check(indexHtml.includes('src="scripts/app.js?v=11"'), 'index.html must use scripts/app.js?v=11');
+check(indexHtml.includes('src="data/data.js?v=11"'), 'index.html must use data/data.js?v=11');
+check(indexHtml.includes('src="scripts/app.js?v=12"'), 'index.html must use scripts/app.js?v=12');
 const ciWorkflowPath = path.resolve(__dirname, '../.github/workflows/ci-cd.yml');
 const ciWorkflow = fs.readFileSync(ciWorkflowPath, 'utf8');
-check(ciWorkflow.includes('Marvel Multiverse Roadmap: Complete Watch Tracker (1944-Present)'), 'CI production smoke test title must match the generated homepage title');
-check(ciWorkflow.includes('id="title-card-284"'), 'CI production smoke test final card assertion must check id="title-card-284"');
+check(ciWorkflow.includes('Marvel Multiverse Roadmap and Avengers Watch Order'), 'CI production smoke test title must match the generated homepage title');
+check(ciWorkflow.includes('id="title-card-285"'), 'CI production smoke test final card assertion must check id="title-card-285"');
 check(ciWorkflow.includes('data-section="Core Timeline"'), 'CI production smoke test must verify Core Timeline default active section');
 check(ciWorkflow.includes('hudScopeLabel'), 'CI production smoke test must enforce removal of hudScopeLabel');
 check(ciWorkflow.includes('/api/presence'), 'CI production smoke test must verify /api/presence endpoint');
 check(ciWorkflow.includes('marvel_roadmap_migrated_v2_284'), 'CI production smoke test must verify v2 migration storage key in privacy-policy');
 check(indexHtml.includes('name="description"'), 'index.html missing meta description');
-check(indexHtml.includes('property="og:title" content="Marvel Multiverse Roadmap: Complete Watch Tracker (1944-Present)"'), 'index.html missing consistent OpenGraph title');
-check(indexHtml.includes('name="twitter:title" content="Marvel Multiverse Roadmap: Complete Watch Tracker (1944-Present)"'), 'index.html missing consistent Twitter title');
+check(indexHtml.includes('property="og:title" content="Marvel Multiverse Roadmap and Avengers Watch Order"'), 'index.html missing consistent OpenGraph title');
+check(indexHtml.includes('name="twitter:title" content="Marvel Multiverse Roadmap and Avengers Watch Order"'), 'index.html missing consistent Twitter title');
+check(indexHtml.includes('name="keywords"') && indexHtml.includes('Avengers roadmap') && indexHtml.includes('Marvel Multiverse roadmap'), 'index.html missing targeted Marvel and Avengers search phrases');
 check(indexHtml.includes('rel="canonical"'), 'index.html missing canonical URL link');
 check(indexHtml.includes('property="og:image"'), 'index.html missing OpenGraph image tag');
 check(indexHtml.includes('application/ld+json'), 'index.html missing JSON-LD structured data');
@@ -147,7 +152,7 @@ check(indexHtml.includes('name="google-site-verification"'), 'index.html missing
 
 // 4. Validate Pre-rendered HTML Content, 7 Primary Sections & Visible FAQ Section
 check(indexHtml.includes('id="title-card-1"'), 'index.html missing pre-rendered card #1');
-check(indexHtml.includes('id="title-card-284"'), 'index.html missing pre-rendered card #284');
+check(indexHtml.includes('id="title-card-285"'), 'index.html missing pre-rendered card #285');
 check(indexHtml.includes('id="sectionFilters"'), 'index.html missing #sectionFilters navigation');
 check(!indexHtml.includes('id="universeFilters"'), 'index.html should remove legacy #universeFilters tags');
 ['all', 'Core Timeline', 'Animation', 'Shorts & Specials', 'LEGO & Crossovers', 'Documentaries & Extras', 'Legacy & Archive'].forEach(sec => {
@@ -174,7 +179,7 @@ check(!indexHtml.includes('netflix'), 'index.html must not contain obsolete netf
 check(!indexHtml.includes('sonyliv'), 'index.html must not contain obsolete sonyliv provider');
 check(!indexHtml.includes('jiocinema'), 'index.html must not contain obsolete jiocinema provider');
 
-// 5. Validate JSON-LD contains all 284 items and matching anchor links
+// 5. Validate JSON-LD contains all 285 items and matching anchor links
 const jsonLdMatch = indexHtml.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/);
 check(Boolean(jsonLdMatch && jsonLdMatch[1]), 'Failed to extract JSON-LD structured data script block');
 if (jsonLdMatch && jsonLdMatch[1]) {
@@ -183,16 +188,17 @@ if (jsonLdMatch && jsonLdMatch[1]) {
     const itemList = parsed['@graph'].find(g => g['@type'] === 'ItemList');
     check(Boolean(itemList), 'JSON-LD missing ItemList');
     if (itemList) {
-      check(itemList.numberOfItems === 284, `ItemList declared ${itemList.numberOfItems} items instead of 284`);
-      check(itemList.itemListElement.length === 284, `ItemList has ${itemList.itemListElement.length} elements instead of 284`);
+      check(itemList.numberOfItems === 285, `ItemList declared ${itemList.numberOfItems} items instead of 285`);
+      check(itemList.itemListElement.length === 285, `ItemList has ${itemList.itemListElement.length} elements instead of 285`);
       check(itemList.itemListElement[0].url.endsWith('#title-card-1'), `Card #1 URL anchor mismatch: ${itemList.itemListElement[0].url}`);
-      check(itemList.itemListElement[283].url.endsWith('#title-card-284'), `Card #284 URL anchor mismatch: ${itemList.itemListElement[283].url}`);
+      check(itemList.itemListElement[284].url.endsWith('#title-card-285'), `Card #285 URL anchor mismatch: ${itemList.itemListElement[284].url}`);
     }
 
     const webApp = parsed['@graph'].find(g => g['@type'] === 'WebApplication');
     check(Boolean(webApp), 'JSON-LD missing WebApplication');
     if (webApp) {
-      check(Boolean(webApp.aggregateRating && webApp.aggregateRating.ratingValue), 'WebApplication missing aggregateRating schema');
+      check(!webApp.aggregateRating, 'WebApplication must not claim unverified aggregate ratings');
+      check(webApp.dateModified === '2026-12-17', 'WebApplication schema must reflect the current update date');
     }
 
     const faqPage = parsed['@graph'].find(g => g['@type'] === 'FAQPage');
@@ -218,9 +224,16 @@ check(indexHtml.includes('class="user-rating-btn is-locked"'), 'index.html missi
 check(indexHtml.includes('class="rating-lock-icon"'), 'index.html missing rating lock icon');
 check(indexHtml.includes('class="btn-card btn-watched is-unreleased"'), 'index.html missing unreleased watched lock state');
 const doomsdayItem = data.find(x => x.title === 'Avengers: Doomsday');
+const secretWarsItem = data.find(x => x.title === 'Avengers: Secret Wars');
 check(Boolean(doomsdayItem), 'Avengers: Doomsday must exist in dataset');
+check(Boolean(secretWarsItem), 'Avengers: Secret Wars must exist in dataset');
 if (doomsdayItem) {
-  check(indexHtml.includes(`btn-watched is-unreleased" data-id="${doomsdayItem.id}" disabled aria-disabled="true"`), 'index.html must natively disable the unreleased title watched button');
+  check(doomsdayItem.release_date === '2026-12-18' && doomsdayItem.watchable_from_date === '2026-12-16', 'Doomsday must keep its official listed release date and use its verified earlier theatrical opening for watched eligibility');
+  check(indexHtml.includes(`class="btn-card btn-watched" data-id="${doomsdayItem.id}" title="Toggle watched status"`), 'Doomsday watched action must be enabled in the pre-rendered card');
+}
+if (secretWarsItem) {
+  check(secretWarsItem.release_date === '2027-12-17', 'Avengers: Secret Wars must use the announced release date');
+  check(indexHtml.includes(`btn-watched is-unreleased" data-id="${secretWarsItem.id}" disabled aria-disabled="true"`), 'Avengers: Secret Wars must remain locked until its release');
 }
 check(indexHtml.includes('What is the Marvel Multiverse Roadmap?'), 'index.html FAQ must introduce the complete roadmap and watch tracker');
 check(indexHtml.includes('class="last-updated-badge"'), 'index.html missing header last-updated badge');
@@ -232,8 +245,13 @@ const brandNewCut = data.find(x => x.title === 'Spider-Man: (Brand New) Brand Ne
 const spiderNoir = data.find(x => x.title === 'Spider-Noir');
 check(Boolean(eyesOfWakanda && eyesOfWakanda.total_watch_time === '2h 04m'), 'Eyes of Wakanda watch time must not carry the predicted label');
 check(!indexHtml.includes('2h 04m (Predicted)'), 'Eyes of Wakanda predicted label must not appear in the generated homepage');
-check(Boolean(doomsdayItem && doomsdayItem.watch_time === '2h 30m (Predicted)'), 'Avengers: Doomsday must label its watch time as predicted');
-check(indexHtml.includes('2h 30m (Predicted)'), 'Avengers: Doomsday predicted watch time must be present in the generated homepage');
+check(Boolean(doomsdayItem && doomsdayItem.watch_time === '2h 30m' && doomsdayItem.rating === '7.1/10'), 'Avengers: Doomsday must use its released runtime and current IMDb rating');
+check(Boolean(doomsdayItem && doomsdayItem.rating_source === 'IMDb' && doomsdayItem.rating_secondary === 'RT critics 44%' && doomsdayItem.rating_updated === '2026-12-17'), 'Avengers: Doomsday ratings must show their sources and update date');
+check(indexHtml.includes('IMDb · RT critics 44%'), 'Doomsday IMDb and Rotten Tomatoes ratings must appear in the generated homepage');
+check(Boolean(secretWarsItem && secretWarsItem.runtime_mins === 180 && secretWarsItem.watch_time === '3h 00m (Predicted)' && secretWarsItem.rating === 'Anticipated'), 'Avengers: Secret Wars must have predicted watch time and no fabricated rating');
+check(Boolean(secretWarsItem && !secretWarsItem.trailer && secretWarsItem.official_url === 'https://www.marvel.com/movies/avengers-secret-wars'), 'Avengers: Secret Wars must link to the official page until an official trailer exists');
+check(indexHtml.includes('3h 00m (Predicted)'), 'Avengers: Secret Wars predicted watch time must be present in the generated homepage');
+check(indexHtml.includes('title="Official Marvel movie page">Details</a>'), 'Avengers: Secret Wars must have an official details link instead of a fake trailer');
 check(Boolean(encore && encore.runtime_mins === 6 && encore.watch_time === '0h 06m'), 'Avengers: Endgame Encore must record only 6m added footage watch time');
 check(Boolean(encore && /re-release/i.test(encore.description) && encore.description.length <= 125 && !/watch only/i.test(encore.description)), 'Avengers: Endgame Encore must have a concise, neutral re-release description');
 check(indexHtml.includes(encore.description), 'Avengers: Endgame Encore description must be present in generated HTML and SEO data');
@@ -249,6 +267,8 @@ if (fs.existsSync(appJsPath)) {
   const appJs = fs.readFileSync(appJsPath, 'utf8');
   check(appJs.includes('!watchedSet.has(id) || skippedSet.has(id)'), 'app.js missing rating lock check');
   check(appJs.includes('isTitleUnreleased'), 'app.js missing unreleased movie lock check');
+  check(appJs.includes("trailerBtn.tagName !== 'BUTTON'"), 'app.js must allow official title-page links to open without launching the trailer modal');
+  check(appJs.includes('item.watchable_from_date || item.release_date'), 'app.js must respect earlier verified watchable dates without changing listed release dates');
   check(appJs.includes('btnWatched.disabled = true'), 'app.js must disable the watched button for unreleased titles');
   check(appJs.includes('getSectionItems'), 'app.js must support section-scoped calculations and filtering');
   check(appJs.includes('updateBottomButton'), 'app.js must support section-scoped Go to Bottom navigation');
