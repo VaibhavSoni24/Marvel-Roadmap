@@ -307,7 +307,7 @@ const structuredData = {
         'name': 'Vaibhav Soni',
         'url': 'https://github.com/VaibhavSoni24'
       },
-      'image': 'https://marvelroadmap.gravitontva.dev/og-image.jpg?v=20261218',
+      'image': 'https://marvelroadmap.gravitontva.dev/og-image.jpg?v=20261218_2',
       'offers': {
         '@type': 'Offer',
         'price': '0',
