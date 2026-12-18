@@ -86,6 +86,29 @@ check(fs.existsSync(robotsPath), 'robots.txt must exist');
 
 const ogImagePath = path.resolve(__dirname, '../og-image.jpg');
 check(fs.existsSync(ogImagePath), 'og-image.jpg must exist');
+if (fs.existsSync(ogImagePath)) {
+  const ogBuf = fs.readFileSync(ogImagePath);
+  let pos = 2;
+  let ogWidth = 0;
+  let ogHeight = 0;
+  let hasExif = false;
+  while (pos + 4 < ogBuf.length && ogBuf[pos] === 0xff) {
+    const marker = ogBuf[pos + 1];
+    if (marker === 0xda || marker === 0xd9) break;
+    const segLen = ogBuf.readUInt16BE(pos + 2);
+    if (marker === 0xe1 && ogBuf.subarray(pos + 4, pos + 10).toString('ascii') === 'Exif\0\0') {
+      hasExif = true;
+    }
+    if ((marker >= 0xc0 && marker <= 0xc3) || (marker >= 0xc5 && marker <= 0xc7) || (marker >= 0xc9 && marker <= 0xcb)) {
+      ogHeight = ogBuf.readUInt16BE(pos + 5);
+      ogWidth = ogBuf.readUInt16BE(pos + 7);
+      break;
+    }
+    pos += 2 + segLen;
+  }
+  check(ogWidth > ogHeight && ogWidth >= 1200, `og-image.jpg physical pixels must be landscape (got ${ogWidth}x${ogHeight})`);
+  check(!hasExif, 'og-image.jpg must strip EXIF orientation metadata so social crawlers never rotate it');
+}
 
 const manifestPath = path.resolve(__dirname, '../manifest.json');
 check(fs.existsSync(manifestPath), 'manifest.json must exist');
@@ -147,7 +170,7 @@ check(indexHtml.includes('name="twitter:title" content="Marvel Multiverse Roadma
 check(indexHtml.includes('name="keywords"') && indexHtml.includes('Avengers roadmap') && indexHtml.includes('Marvel Multiverse roadmap'), 'index.html missing targeted Marvel and Avengers search phrases');
 check(indexHtml.includes('rel="canonical" href="https://marvelroadmap.gravitontva.dev/"'), 'index.html missing custom-domain canonical URL');
 check(indexHtml.includes('property="og:url" content="https://marvelroadmap.gravitontva.dev/"'), 'index.html missing custom-domain OpenGraph URL');
-check(indexHtml.includes('property="og:image" content="https://marvelroadmap.gravitontva.dev/og-image.jpg?v=20261218"'), 'index.html missing versioned custom-domain OpenGraph image tag');
+check(indexHtml.includes('property="og:image" content="https://marvelroadmap.gravitontva.dev/og-image.jpg?v=20261218_2"'), 'index.html missing versioned custom-domain OpenGraph image tag');
 check(indexHtml.includes('property="og:image:width" content="1200"') && indexHtml.includes('property="og:image:height" content="675"'), 'index.html social image dimensions must match 1200x675');
 check(indexHtml.includes('name="twitter:image:alt"'), 'index.html missing Twitter image alt text');
 check(indexHtml.includes('id="exportProgressBtn"') && indexHtml.includes('id="importProgressBtn"'), 'index.html must provide progress export and import controls');
@@ -576,7 +599,7 @@ check(sitemapContent.includes('<loc>https://marvelroadmap.gravitontva.dev/</loc>
 check(sitemapContent.includes('<loc>https://marvelroadmap.gravitontva.dev/support</loc>'), 'sitemap.xml missing /support URL');
 check(sitemapContent.includes('<loc>https://marvelroadmap.gravitontva.dev/supporters</loc>'), 'sitemap.xml missing /supporters URL');
 check(sitemapContent.includes('<loc>https://marvelroadmap.gravitontva.dev/privacy-policy</loc>'), 'sitemap.xml missing /privacy-policy URL');
-check(sitemapContent.includes('<image:loc>https://marvelroadmap.gravitontva.dev/og-image.jpg?v=20261218</image:loc>'), 'sitemap.xml must expose the versioned social preview image URL');
+check(sitemapContent.includes('<image:loc>https://marvelroadmap.gravitontva.dev/og-image.jpg?v=20261218_2</image:loc>'), 'sitemap.xml must expose the versioned social preview image URL');
 check(!sitemapContent.includes('.html</loc>'), 'sitemap.xml should not contain legacy .html URLs');
 const sitemapLastmods = [...sitemapContent.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
 check(sitemapLastmods.length === 4 && sitemapLastmods.every(d => d === expectedSitemapIso), `sitemap.xml <lastmod> dates must all equal ${expectedSitemapIso}`);

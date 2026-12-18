@@ -163,7 +163,7 @@ jobs:
             echo "::error::Production Open Graph URL missing or incorrect!"
             exit 1
           }
-          echo "$PROD_HTML" | grep -F 'property="og:image" content="https://marvelroadmap.gravitontva.dev/og-image.jpg?v=20261218"' > /dev/null || {
+          echo "$PROD_HTML" | grep -F 'property="og:image" content="https://marvelroadmap.gravitontva.dev/og-image.jpg?v=20261218_2"' > /dev/null || {
             echo "::error::Production Open Graph image URL missing or incorrect!"
             exit 1
           }
