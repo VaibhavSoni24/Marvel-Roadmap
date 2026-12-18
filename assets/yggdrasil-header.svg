@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 96" width="900" height="96" role="img" aria-label="Yggdrasil Multiverse Theme Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#02140a" />
+      <stop offset="28%" stop-color="#052e16" />
+      <stop offset="50%" stop-color="#064e3b" />
+      <stop offset="72%" stop-color="#052e16" />
+      <stop offset="100%" stop-color="#02140a" />
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="52%" r="48%">
+      <stop offset="0%" stop-color="#bef264" stop-opacity="0.45" />
+      <stop offset="35%" stop-color="#84cc16" stop-opacity="0.22" />
+      <stop offset="70%" stop-color="#10b981" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#02140a" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="branchLime" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.15" />
+      <stop offset="35%" stop-color="#84cc16" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#bef264" stop-opacity="1" />
+      <stop offset="65%" stop-color="#84cc16" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.15" />
+    </linearGradient>
+    <linearGradient id="borderLime" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669" stop-opacity="0.35" />
+      <stop offset="50%" stop-color="#84cc16" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.35" />
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="896" height="92" rx="16" fill="url(#bgGrad)" stroke="url(#borderLime)" stroke-width="1.5" />
+  <rect x="2" y="2" width="896" height="92" rx="16" fill="url(#coreGlow)" />
+
+  <!-- Left Multiverse Timeline Branches -->
+  <path d="M 450 48 C 360 48, 280 22, 48 16" fill="none" stroke="url(#branchLime)" stroke-width="1.8" opacity="0.65" />
+  <path d="M 450 48 C 340 48, 240 34, 30 34" fill="none" stroke="url(#branchLime)" stroke-width="1.4" opacity="0.55" />
+  <path d="M 450 48 L 16 48" fill="none" stroke="url(#branchLime)" stroke-width="2.4" opacity="0.9" />
+  <path d="M 450 48 C 340 48, 240 62, 30 62" fill="none" stroke="url(#branchLime)" stroke-width="1.4" opacity="0.55" />
+  <path d="M 450 48 C 360 48, 280 74, 48 80" fill="none" stroke="url(#branchLime)" stroke-width="1.8" opacity="0.65" />
+
+  <!-- Right Multiverse Timeline Branches -->
+  <path d="M 450 48 C 540 48, 620 22, 852 16" fill="none" stroke="url(#branchLime)" stroke-width="1.8" opacity="0.65" />
+  <path d="M 450 48 C 560 48, 660 34, 870 34" fill="none" stroke="url(#branchLime)" stroke-width="1.4" opacity="0.55" />
+  <path d="M 450 48 L 884 48" fill="none" stroke="url(#branchLime)" stroke-width="2.4" opacity="0.9" />
+  <path d="M 450 48 C 560 48, 660 62, 870 62" fill="none" stroke="url(#branchLime)" stroke-width="1.4" opacity="0.55" />
+  <path d="M 450 48 C 540 48, 620 74, 852 80" fill="none" stroke="url(#branchLime)" stroke-width="1.8" opacity="0.65" />
+
+  <!-- Central Yggdrasil Tree Silhouette -->
+  <path d="M 450 78 C 449 62, 449 52, 450 38 C 451 52, 451 62, 450 78 Z" fill="#bef264" />
+  <path d="M 450 44 C 442 36, 434 26, 424 20 M 450 40 C 446 30, 442 20, 440 12 M 450 38 L 450 10 M 450 40 C 454 30, 458 20, 460 12 M 450 44 C 458 36, 466 26, 476 20 M 450 70 C 441 76, 432 82, 420 84 M 450 70 C 459 76, 468 82, 480 84"
+        fill="none" stroke="#a3e635" stroke-width="2.2" stroke-linecap="round" />
+
+  <!-- Accent Nexus Nodes -->
+  <circle cx="450" cy="48" r="24" fill="none" stroke="#84cc16" stroke-width="1.2" opacity="0.45" />
+  <circle cx="295" cy="48" r="3.5" fill="#84cc16" opacity="0.85" />
+  <circle cx="195" cy="28" r="2.5" fill="#10b981" opacity="0.75" />
+  <circle cx="195" cy="68" r="2.5" fill="#10b981" opacity="0.75" />
+  <circle cx="605" cy="48" r="3.5" fill="#84cc16" opacity="0.85" />
+  <circle cx="705" cy="28" r="2.5" fill="#10b981" opacity="0.75" />
+  <circle cx="705" cy="68" r="2.5" fill="#10b981" opacity="0.75" />
+</svg>
