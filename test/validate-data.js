@@ -42,7 +42,7 @@ try {
 }
 check(JSON.stringify(dataJsEntries) === JSON.stringify(data), 'data/data.js must remain identical to data/data.json');
 
-check(data.length === 285, `Expected exactly 285 items in roadmap, found ${data.length}`);
+check(data.length === 289, `Expected exactly 289 items in roadmap, found ${data.length}`);
 
 const validCategories = new Set([
   'Core Timeline',
@@ -62,7 +62,7 @@ data.forEach((item, index) => {
     check(/^\d{4}-\d{2}-\d{2}$/.test(item.watchable_from_date), `Item #${expectedId} invalid watchable_from_date: ${item.watchable_from_date}`);
     check(item.watchable_from_date <= item.release_date, `Item #${expectedId} watchable_from_date must not follow the listed release_date`);
   }
-  check(item.year >= 1944 && item.year <= 2027, `Item #${expectedId} unexpected year: ${item.year}`);
+  check(item.year >= 1944 && item.year <= 2028, `Item #${expectedId} unexpected year: ${item.year}`);
   check(validCategories.has(item.category), `Item #${expectedId} invalid category: ${item.category}`);
   check(typeof item.runtime_mins === 'number' && item.runtime_mins > 0, `Item #${expectedId} invalid runtime_mins: ${item.runtime_mins}`);
   check(Boolean((item.trailer && item.trailer.startsWith('https://')) || (item.official_url && item.official_url.startsWith('https://'))), `Item #${expectedId} missing an official trailer or title page URL`);
@@ -131,12 +131,12 @@ const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
 
 check(indexHtml.includes('<title>Marvel Multiverse Roadmap | MCU Watch Order &amp; Tracker</title>'), 'index.html missing targeted consistent SEO <title>');
 check(indexHtml.includes('href="style/style.css?v=11"'), 'index.html must use style/style.css?v=11');
-check(indexHtml.includes('src="data/data.js?v=11"'), 'index.html must use data/data.js?v=11');
-check(indexHtml.includes('src="scripts/app.js?v=13"'), 'index.html must use scripts/app.js?v=13');
+check(indexHtml.includes('src="data/data.js?v=12"'), 'index.html must use data/data.js?v=12');
+check(indexHtml.includes('src="scripts/app.js?v=14"'), 'index.html must use scripts/app.js?v=14');
 const ciWorkflowPath = path.resolve(__dirname, '../.github/workflows/ci-cd.yml');
 const ciWorkflow = fs.readFileSync(ciWorkflowPath, 'utf8');
 check(ciWorkflow.includes('Marvel Multiverse Roadmap | MCU Watch Order &amp; Tracker'), 'CI production smoke test title must match the generated homepage title');
-check(ciWorkflow.includes('id="title-card-285"'), 'CI production smoke test final card assertion must check id="title-card-285"');
+check(ciWorkflow.includes('id="title-card-289"'), 'CI production smoke test final card assertion must check id="title-card-289"');
 check(ciWorkflow.includes('data-section="Core Timeline"'), 'CI production smoke test must verify Core Timeline default active section');
 check(ciWorkflow.includes('hudScopeLabel'), 'CI production smoke test must enforce removal of hudScopeLabel');
 check(ciWorkflow.includes('/api/presence'), 'CI production smoke test must verify /api/presence endpoint');
@@ -167,7 +167,7 @@ check(indexHtml.includes(`"dateModified": "${expectedSitemapIso}"`), 'index.html
 
 // 4. Validate Pre-rendered HTML Content, 7 Primary Sections & Visible FAQ Section
 check(indexHtml.includes('id="title-card-1"'), 'index.html missing pre-rendered card #1');
-check(indexHtml.includes('id="title-card-285"'), 'index.html missing pre-rendered card #285');
+check(indexHtml.includes('id="title-card-289"'), 'index.html missing pre-rendered card #289');
 check(indexHtml.includes('id="sectionFilters"'), 'index.html missing #sectionFilters navigation');
 check(!indexHtml.includes('id="universeFilters"'), 'index.html should remove legacy #universeFilters tags');
 ['all', 'Core Timeline', 'Animation', 'Shorts & Specials', 'LEGO & Crossovers', 'Documentaries & Extras', 'Legacy & Archive'].forEach(sec => {
@@ -203,10 +203,10 @@ if (jsonLdMatch && jsonLdMatch[1]) {
     const itemList = parsed['@graph'].find(g => g['@type'] === 'ItemList');
     check(Boolean(itemList), 'JSON-LD missing ItemList');
     if (itemList) {
-      check(itemList.numberOfItems === 285, `ItemList declared ${itemList.numberOfItems} items instead of 285`);
-      check(itemList.itemListElement.length === 285, `ItemList has ${itemList.itemListElement.length} elements instead of 285`);
+      check(itemList.numberOfItems === 289, `ItemList declared ${itemList.numberOfItems} items instead of 289`);
+      check(itemList.itemListElement.length === 289, `ItemList has ${itemList.itemListElement.length} elements instead of 289`);
       check(itemList.itemListElement[0].url.endsWith('#title-card-1'), `Card #1 URL anchor mismatch: ${itemList.itemListElement[0].url}`);
-      check(itemList.itemListElement[284].url.endsWith('#title-card-285'), `Card #285 URL anchor mismatch: ${itemList.itemListElement[284].url}`);
+      check(itemList.itemListElement[288].url.endsWith('#title-card-289'), `Card #289 URL anchor mismatch: ${itemList.itemListElement[288].url}`);
     }
 
     const webApp = parsed['@graph'].find(g => g['@type'] === 'WebApplication');
@@ -239,9 +239,17 @@ check(indexHtml.includes('class="user-rating-btn is-locked"'), 'index.html missi
 check(indexHtml.includes('class="rating-lock-icon"'), 'index.html missing rating lock icon');
 check(indexHtml.includes('class="btn-card btn-watched is-unreleased"'), 'index.html missing unreleased watched lock state');
 const doomsdayItem = data.find(x => x.title === 'Avengers: Doomsday');
+const beyondSpiderVerse = data.find(x => x.title === 'Spider-Man: Beyond the Spider-Verse');
 const secretWarsItem = data.find(x => x.title === 'Avengers: Secret Wars');
+const xmen2028 = data.find(x => x.title === 'X-Men' && x.year === 2028);
+const ghostRider2028 = data.find(x => x.title === 'Ghost Rider' && x.year === 2028);
+const blackPanther3 = data.find(x => x.title === 'Black Panther 3');
 check(Boolean(doomsdayItem), 'Avengers: Doomsday must exist in dataset');
+check(Boolean(beyondSpiderVerse), 'Spider-Man: Beyond the Spider-Verse must exist in dataset');
 check(Boolean(secretWarsItem), 'Avengers: Secret Wars must exist in dataset');
+check(Boolean(xmen2028), 'X-Men (2028) must exist in dataset');
+check(Boolean(ghostRider2028), 'Ghost Rider (2028) must exist in dataset');
+check(Boolean(blackPanther3), 'Black Panther 3 (2028) must exist in dataset');
 if (doomsdayItem) {
   check(doomsdayItem.release_date === '2026-12-18' && doomsdayItem.watchable_from_date === '2026-12-16', 'Doomsday must keep its official listed release date and use its verified earlier theatrical opening for watched eligibility');
   check(indexHtml.includes(`class="btn-card btn-watched" data-id="${doomsdayItem.id}" title="Toggle watched status"`), 'Doomsday watched action must be enabled in the pre-rendered card');
@@ -255,10 +263,19 @@ if (doomsdayItem) {
   check(doomsdayCardHtml.includes('<div class="official-score" title="Score">'), 'Doomsday score tooltip must not imply a specific rating source');
   check(!doomsdayItem.rating_source && !doomsdayItem.rating_secondary && !doomsdayItem.rating_updated, 'Doomsday must not show extra rating source details');
 }
-if (secretWarsItem) {
-  check(secretWarsItem.release_date === '2027-12-17', 'Avengers: Secret Wars must use the announced release date');
-  check(indexHtml.includes(`btn-watched is-unreleased" data-id="${secretWarsItem.id}" disabled aria-disabled="true"`), 'Avengers: Secret Wars must remain locked until its release');
-}
+[
+  { item: beyondSpiderVerse, date: '2027-06-18', cat: 'Animation' },
+  { item: secretWarsItem, date: '2027-12-17', cat: 'Core Timeline' },
+  { item: xmen2028, date: '2028-05-05', cat: 'Core Timeline' },
+  { item: ghostRider2028, date: '2028-07-28', cat: 'Core Timeline' },
+  { item: blackPanther3, date: '2028-12-15', cat: 'Core Timeline' }
+].forEach(({ item, date, cat }) => {
+  if (item) {
+    check(item.release_date === date && item.category === cat, `${item.title} must use official release date ${date} and category ${cat}`);
+    check(item.rating === 'Anticipated' && /\(Predicted\)$/.test(item.watch_time), `${item.title} must have Anticipated rating and Predicted watch_time`);
+    check(indexHtml.includes(`btn-watched is-unreleased" data-id="${item.id}" disabled aria-disabled="true"`), `${item.title} must remain locked until its release`);
+  }
+});
 check(indexHtml.includes('What is the Marvel Multiverse Roadmap?'), 'index.html FAQ must introduce the complete roadmap and watch tracker');
 check(indexHtml.includes('class="last-updated-badge"'), 'index.html missing header last-updated badge');
 check(indexHtml.includes('class="last-updated-badge footer-last-updated"'), 'index.html missing footer last-updated badge');
@@ -270,8 +287,12 @@ const spiderNoir = data.find(x => x.title === 'Spider-Noir');
 check(Boolean(eyesOfWakanda && eyesOfWakanda.total_watch_time === '2h 04m'), 'Eyes of Wakanda watch time must not carry the predicted label');
 check(!indexHtml.includes('2h 04m (Predicted)'), 'Eyes of Wakanda predicted label must not appear in the generated homepage');
 check(Boolean(doomsdayItem && doomsdayItem.runtime_mins === 151 && doomsdayItem.watch_time === '2h 31m' && doomsdayItem.rating === '6.8/10'), 'Avengers: Doomsday must use its confirmed 151-minute runtime and requested average rating');
+check(Boolean(beyondSpiderVerse && beyondSpiderVerse.trailer === 'https://www.youtube.com/watch?v=pDFKv81BxFU' && beyondSpiderVerse.watch_time === '2h 25m (Predicted)'), 'Spider-Man: Beyond the Spider-Verse must have its official trailer and 2h 25m predicted runtime');
 check(Boolean(secretWarsItem && secretWarsItem.runtime_mins === 180 && secretWarsItem.watch_time === '3h 00m (Predicted)' && secretWarsItem.rating === 'Anticipated'), 'Avengers: Secret Wars must have predicted watch time and no fabricated rating');
 check(Boolean(secretWarsItem && !secretWarsItem.trailer && secretWarsItem.official_url === 'https://www.marvel.com/movies/avengers-secret-wars'), 'Avengers: Secret Wars must link to the official page until an official trailer exists');
+check(Boolean(xmen2028 && !xmen2028.trailer && xmen2028.official_url.startsWith('https://www.marvel.com/')), 'X-Men (2028) must link to the official Marvel announcement until a trailer exists');
+check(Boolean(ghostRider2028 && !ghostRider2028.trailer && ghostRider2028.official_url === 'https://www.marvel.com/movies/ghost-rider'), 'Ghost Rider (2028) must link to the official Marvel page until a trailer exists');
+check(Boolean(blackPanther3 && !blackPanther3.trailer && blackPanther3.official_url === 'https://www.marvel.com/movies/black-panther-3'), 'Black Panther 3 (2028) must link to the official Marvel page until a trailer exists');
 check(indexHtml.includes('3h 00m (Predicted)'), 'Avengers: Secret Wars predicted watch time must be present in the generated homepage');
 check(indexHtml.includes('title="Official Marvel movie page">Details</a>'), 'Avengers: Secret Wars must have an official details link instead of a fake trailer');
 check(Boolean(encore && encore.runtime_mins === 6 && encore.watch_time === '0h 06m'), 'Avengers: Endgame Encore must record only 6m added footage watch time');
@@ -363,8 +384,8 @@ const supportPath = path.resolve(__dirname, '../pages/support.html');
 check(fs.existsSync(supportPath), 'support.html must exist');
 if (fs.existsSync(supportPath)) {
   const supportHtml = fs.readFileSync(supportPath, 'utf8');
-  check(/all 285\s+Marvel screen productions/.test(supportHtml), 'support.html must state the roadmap contains 285 Marvel screen productions');
-  check(!/all 284\s+Marvel screen productions/.test(supportHtml), 'support.html must not show the stale 284-title count');
+  check(/all 289\s+Marvel screen productions/.test(supportHtml), 'support.html must state the roadmap contains 289 Marvel screen productions');
+  check(!/all (284|285)\s+Marvel screen productions/.test(supportHtml), 'support.html must not show stale title counts');
   check(supportHtml.includes('6350366202-r52f@axl'), 'support.html missing UPI ID');
   check(supportHtml.includes('43330823145'), 'support.html missing Account Number');
   check(supportHtml.includes('SBIN0015336'), 'support.html missing IFSC Code');
@@ -385,8 +406,8 @@ const supportersPath = path.resolve(__dirname, '../pages/supporters.html');
 check(fs.existsSync(supportersPath), 'supporters.html must exist');
 if (fs.existsSync(supportersPath)) {
   const supportersHtml = fs.readFileSync(supportersPath, 'utf8');
-  check(/curating 285 Marvel screen productions/.test(supportersHtml), 'supporters.html must state the roadmap contains 285 Marvel screen productions');
-  check(!/curating 284 Marvel screen productions/.test(supportersHtml), 'supporters.html must not show the stale 284-title count');
+  check(/curating 289 Marvel screen productions/.test(supportersHtml), 'supporters.html must state the roadmap contains 289 Marvel screen productions');
+  check(!/curating (284|285) Marvel screen productions/.test(supportersHtml), 'supporters.html must not show stale title counts');
   check(supportersHtml.includes('Saumya Soni'), 'supporters.html missing Saumya Soni');
   check(supportersHtml.includes('https://github.com/saumyasoni051203-oss'), 'supporters.html missing correct GitHub URL for Saumya Soni');
   check(supportersHtml.includes('contributor-avatar-img'), 'supporters.html missing contributor avatar image');
