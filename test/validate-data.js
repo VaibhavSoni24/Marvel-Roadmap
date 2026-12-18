@@ -110,6 +110,13 @@ if (fs.existsSync(ogImagePath)) {
   check(!hasExif, 'og-image.jpg must strip EXIF orientation metadata so social crawlers never rotate it');
 }
 
+const iconSvgPath = path.resolve(__dirname, '../assets/icon.svg');
+check(fs.existsSync(iconSvgPath), 'assets/icon.svg must exist');
+if (fs.existsSync(iconSvgPath)) {
+  const iconSvg = fs.readFileSync(iconSvgPath, 'utf8');
+  check(!iconSvg.includes('>M<') && !iconSvg.includes('#e50914') && iconSvg.includes('#84cc16'), 'assets/icon.svg must use the lime Yggdrasil design with no letter emblem');
+}
+check(fs.existsSync(path.resolve(__dirname, '../assets/apple-touch-icon.png')), 'assets/apple-touch-icon.png must exist');
 const manifestPath = path.resolve(__dirname, '../manifest.json');
 check(fs.existsSync(manifestPath), 'manifest.json must exist');
 
@@ -151,6 +158,9 @@ if (fs.existsSync(gscFilePath)) {
 const indexHtmlPath = path.resolve(__dirname, '../index.html');
 check(fs.existsSync(indexHtmlPath), 'index.html must exist');
 const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
+
+check(indexHtml.includes('href="/assets/icon.svg?v=2"') && indexHtml.includes('href="/assets/apple-touch-icon.png?v=2"'), 'index.html must reference the new Yggdrasil favicon and apple-touch-icon');
+check(!indexHtml.includes("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23e50914'"), 'index.html must not contain legacy red M favicon');
 
 check(indexHtml.includes('<title>Marvel Multiverse Roadmap | MCU Watch Order &amp; Tracker</title>'), 'index.html missing targeted consistent SEO <title>');
 check(indexHtml.includes('href="style/style.css?v=11"'), 'index.html must use style/style.css?v=11');

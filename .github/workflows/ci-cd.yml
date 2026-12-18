@@ -167,6 +167,10 @@ jobs:
             echo "::error::Production Open Graph image URL missing or incorrect!"
             exit 1
           }
+          echo "$PROD_HTML" | grep -F 'href="/assets/icon.svg?v=2"' > /dev/null || {
+            echo "::error::Production homepage missing Yggdrasil SVG favicon!"
+            exit 1
+          }
 
           # Check Canonical Link
           echo "$PROD_HTML" | grep -F 'rel="canonical" href="https://marvelroadmap.gravitontva.dev/"' > /dev/null || {
