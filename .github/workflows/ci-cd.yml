@@ -142,8 +142,8 @@ jobs:
             echo "::error::Production homepage missing data.js?v=14!"
             exit 1
           }
-          echo "$PROD_HTML" | grep -F 'src="scripts/app.js?v=16"' > /dev/null || {
-            echo "::error::Production homepage missing app.js?v=16!"
+          echo "$PROD_HTML" | grep -F 'src="scripts/app.js?v=17"' > /dev/null || {
+            echo "::error::Production homepage missing app.js?v=17!"
             exit 1
           }
 
