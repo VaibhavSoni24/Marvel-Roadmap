@@ -249,7 +249,7 @@ const faqs = [
   },
   {
     q: 'Do watch-time calculations, Pace, Continue, and Go to Bottom adapt per section?',
-    a: 'Yes. Selecting any section recalculates the Sticky HUD (LEFT, PACE, SKIPPED, DONE, and progress bar) as well as Continue and Go to Bottom strictly for that section in real time. Sections with an upcoming scheduled release (such as All and Core Timeline) calculate daily PACE against that future release date; sections without an upcoming scheduled release calculate PACE against December 31 of the current year.'
+    a: 'Yes. Selecting any section recalculates the Sticky HUD (LEFT, PACE, SKIPPED, DONE, and progress bar) as well as Continue and Go to Bottom strictly for that section in real time. Sections with an upcoming scheduled release (such as All, Core Timeline, and Animation) calculate daily PACE against that future release date; sections without an upcoming scheduled release calculate PACE against December 31 of the current year.'
   },
   {
     q: 'What is the best Marvel and Avengers watch order?',
@@ -260,7 +260,7 @@ const faqs = [
     a: 'For theatrical re-releases or extended cuts of movies already on the roadmap (such as Avengers: Endgame Encore or Spider-Man: (Brand New) Brand New Day), the watch time reflects only the newly added footage, mid-credits, and post-credits scenes rather than re-counting the original film.'
   },
   {
-    q: 'Why are upcoming movies like Avengers: Secret Wars locked from being marked as watched?',
+    q: 'Why are upcoming movies like Spider-Man: Beyond the Spider-Verse, Avengers: Secret Wars, X-Men, Ghost Rider, and Black Panther 3 locked from being marked as watched?',
     a: 'A title stays locked until its watchable date. For releases that open in some territories before the main listed date, the roadmap can use the earliest verified theatrical release date while keeping the displayed release date unchanged.'
   },
   {
@@ -311,7 +311,7 @@ const structuredData = {
     {
       '@type': 'ItemList',
       '@id': 'https://marvelroadmap.gravitontva.dev/#roadmap',
-      'name': 'Marvel Multiverse Roadmap and Avengers Watch Order (1944-2027)',
+      'name': 'Marvel Multiverse Roadmap and Avengers Watch Order (1944-2028)',
       'description': `A release-order Marvel and Avengers watch order covering ${totalItems} curated films, series, animation, shorts, specials, documentaries, crossovers, and archive titles, with section-scoped watch-time and progress tracking.`,
       'dateModified': LAST_UPDATED_ISO,
       'numberOfItems': totalItems,
@@ -363,7 +363,7 @@ let html = fs.readFileSync(indexHtmlPath, 'utf8');
 // Title & Meta tags consistency
 const consistentTitle = 'Marvel Multiverse Roadmap | MCU Watch Order &amp; Tracker';
 const consistentDesc = `Explore ${totalItems} Marvel and Avengers titles in release order. Track MCU movies, Disney+ series, animation, and specials with a free interactive watchlist.`;
-const consistentKeywords = 'Marvel roadmap, Marvel Multiverse roadmap, Avengers roadmap, Avengers watch order, Marvel watch order, Marvel release order, MCU timeline, Marvel movies and series, Marvel animation, multiverse watch order';
+const consistentKeywords = 'Marvel roadmap, Marvel Multiverse roadmap, Avengers roadmap, Avengers watch order, Marvel watch order, Marvel release order, MCU timeline, Marvel movies and series, Marvel animation, X-Men 2028, Ghost Rider 2028, Black Panther 3, Beyond the Spider-Verse, multiverse watch order';
 
 html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${consistentTitle}</title>`);
 
@@ -400,7 +400,7 @@ html = html.replace(
 // Brand subtitle & Last Updated consistency
 html = html.replace(
   /<p class="brand-sub">[\s\S]*?<\/p>/,
-  `<p class="brand-sub">Marvel &amp; Avengers Release-Order Watch Guide: Movies, Series, Animation, Shorts &amp; Archive (1944-2027)</p>`
+  `<p class="brand-sub">Marvel &amp; Avengers Release-Order Watch Guide: Movies, Series, Animation, Shorts &amp; Archive (1944-2028)</p>`
 );
 
 html = html.replace(
@@ -410,8 +410,8 @@ html = html.replace(
 
 // Style & Script cache busters
 html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=11');
-html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=11');
-html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=13');
+html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=12');
+html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=14');
 
 // Structured data replacement
 const structuredDataJson = JSON.stringify(structuredData, null, 2);
