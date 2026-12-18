@@ -40,7 +40,7 @@ const hudHoursFormatted = `${totalHours}h ${totalMins.toString().padStart(2, '0'
 
 const LAST_UPDATED_ISO = '2026-12-18';
 const LAST_UPDATED_DISPLAY = '18|12|2026';
-const ASSET_VERSION = 'v=20261218_4';
+const ASSET_VERSION = 'v=20261218_5';
 
 const nextUpcomingMovieDate = activeInitialItems.reduce((nextDate, item) => {
   if (
@@ -417,7 +417,7 @@ html = html.replace(
 // Style & Script cache busters
 html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=11');
 html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=14');
-html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=16');
+html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=17');
 
 // Structured data replacement
 const structuredDataJson = JSON.stringify(structuredData, null, 2);
