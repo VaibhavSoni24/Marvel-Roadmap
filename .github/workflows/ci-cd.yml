@@ -88,8 +88,8 @@ jobs:
           }
 
           # Check the final roadmap card
-          echo "$PROD_HTML" | grep -F 'id="title-card-289"' > /dev/null || {
-            echo "::error::Final roadmap card (#289) missing from production HTML!"
+          echo "$PROD_HTML" | grep -F 'id="title-card-303"' > /dev/null || {
+            echo "::error::Final roadmap card (#303) missing from production HTML!"
             exit 1
           }
           echo "$PROD_HTML" | grep -F 'Spider-Man: Beyond the Spider-Verse' > /dev/null || {
@@ -100,12 +100,12 @@ jobs:
             echo "::error::Avengers: Secret Wars card missing from production HTML!"
             exit 1
           }
-          echo "$PROD_HTML" | grep -F 'Ghost Rider' > /dev/null || {
-            echo "::error::Ghost Rider (2028) card missing from production HTML!"
+          echo "$PROD_HTML" | grep -F 'Shang-Chi 2' > /dev/null || {
+            echo "::error::Shang-Chi 2 card missing from production HTML!"
             exit 1
           }
-          echo "$PROD_HTML" | grep -F 'Black Panther 3' > /dev/null || {
-            echo "::error::Black Panther 3 card missing from production HTML!"
+          echo "$PROD_HTML" | grep -F 'Nova' > /dev/null || {
+            echo "::error::Nova card missing from production HTML!"
             exit 1
           }
           echo "$PROD_HTML" | grep -F '★ 6.8/10' > /dev/null || {
@@ -130,20 +130,20 @@ jobs:
             echo "::error::Removed HUD scope capsule (#hudScopeLabel) still present in production HTML!"
             exit 1
           fi
-          echo "$PROD_HTML" | grep -F 'id="hudTotalCount">120<' > /dev/null || {
-            echo "::error::Production HUD total count does not match Core Timeline (120)!"
+          echo "$PROD_HTML" | grep -F 'id="hudTotalCount">125<' > /dev/null || {
+            echo "::error::Production HUD total count does not match Core Timeline (125)!"
             exit 1
           }
           echo "$PROD_HTML" | grep -F 'href="style/style.css?v=11"' > /dev/null || {
             echo "::error::Production homepage missing style.css?v=11!"
             exit 1
           }
-          echo "$PROD_HTML" | grep -F 'src="data/data.js?v=13"' > /dev/null || {
-            echo "::error::Production homepage missing data.js?v=13!"
+          echo "$PROD_HTML" | grep -F 'src="data/data.js?v=14"' > /dev/null || {
+            echo "::error::Production homepage missing data.js?v=14!"
             exit 1
           }
-          echo "$PROD_HTML" | grep -F 'src="scripts/app.js?v=15"' > /dev/null || {
-            echo "::error::Production homepage missing app.js?v=15!"
+          echo "$PROD_HTML" | grep -F 'src="scripts/app.js?v=16"' > /dev/null || {
+            echo "::error::Production homepage missing app.js?v=16!"
             exit 1
           }
 
