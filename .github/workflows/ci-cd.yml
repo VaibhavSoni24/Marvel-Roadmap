@@ -138,12 +138,12 @@ jobs:
             echo "::error::Production homepage missing style.css?v=11!"
             exit 1
           }
-          echo "$PROD_HTML" | grep -F 'src="data/data.js?v=12"' > /dev/null || {
-            echo "::error::Production homepage missing data.js?v=12!"
+          echo "$PROD_HTML" | grep -F 'src="data/data.js?v=13"' > /dev/null || {
+            echo "::error::Production homepage missing data.js?v=13!"
             exit 1
           }
-          echo "$PROD_HTML" | grep -F 'src="scripts/app.js?v=14"' > /dev/null || {
-            echo "::error::Production homepage missing app.js?v=14!"
+          echo "$PROD_HTML" | grep -F 'src="scripts/app.js?v=15"' > /dev/null || {
+            echo "::error::Production homepage missing app.js?v=15!"
             exit 1
           }
 

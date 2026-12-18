@@ -28,7 +28,7 @@
 - **📝 Contextual One-Line Descriptions**: Every single movie and series card includes a concise synopsis detailing what the entry is and its role across Marvel screen history.
 - **📊 Minimalist Section-Scoped Sticky HUD Rail**:
   - Dynamically recalculates **LEFT**, **PACE**, **SKIPPED**, **DONE** (`x/N`), progress bar, **Continue >**, and **Go to Bottom** specifically for whichever of the 7 sections is active (defaulting to **Core Timeline** on load, with all 289 titles available in **All**).
-  - **PACE** targets the latest scheduled future release in the active section, or **December 31 of the current year** when the selected section has no upcoming releases.
+  - **PACE** targets the latest scheduled upcoming movie (`type: 'movie'`) in the active section, or **December 31 of the current year** when the selected section has no upcoming movies.
 - **🔒 Unreleased Title Lock & Re-release Watch-Time Rule**:
   - Upcoming releases whose `watchable_from_date` (or `release_date` when unset) has not arrived are locked from watched status. Verified earlier territory openings can unlock watching without changing the displayed release date.
   - Theatrical re-releases and extended cuts (e.g., *Avengers: Endgame Encore*, *Spider-Man: (Brand New) Brand New Day*) track only the duration of newly added scenes and post-credits stingers so total watch time is never double-counted.

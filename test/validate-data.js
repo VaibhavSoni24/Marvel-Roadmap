@@ -131,8 +131,8 @@ const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
 
 check(indexHtml.includes('<title>Marvel Multiverse Roadmap | MCU Watch Order &amp; Tracker</title>'), 'index.html missing targeted consistent SEO <title>');
 check(indexHtml.includes('href="style/style.css?v=11"'), 'index.html must use style/style.css?v=11');
-check(indexHtml.includes('src="data/data.js?v=12"'), 'index.html must use data/data.js?v=12');
-check(indexHtml.includes('src="scripts/app.js?v=14"'), 'index.html must use scripts/app.js?v=14');
+check(indexHtml.includes('src="data/data.js?v=13"'), 'index.html must use data/data.js?v=13');
+check(indexHtml.includes('src="scripts/app.js?v=15"'), 'index.html must use scripts/app.js?v=15');
 const ciWorkflowPath = path.resolve(__dirname, '../.github/workflows/ci-cd.yml');
 const ciWorkflow = fs.readFileSync(ciWorkflowPath, 'utf8');
 check(ciWorkflow.includes('Marvel Multiverse Roadmap | MCU Watch Order &amp; Tracker'), 'CI production smoke test title must match the generated homepage title');
@@ -288,6 +288,10 @@ check(Boolean(eyesOfWakanda && eyesOfWakanda.total_watch_time === '2h 04m'), 'Ey
 check(!indexHtml.includes('2h 04m (Predicted)'), 'Eyes of Wakanda predicted label must not appear in the generated homepage');
 check(Boolean(doomsdayItem && doomsdayItem.runtime_mins === 151 && doomsdayItem.watch_time === '2h 31m' && doomsdayItem.rating === '6.8/10'), 'Avengers: Doomsday must use its confirmed 151-minute runtime and requested average rating');
 check(Boolean(beyondSpiderVerse && beyondSpiderVerse.trailer === 'https://www.youtube.com/watch?v=pDFKv81BxFU' && beyondSpiderVerse.watch_time === '2h 25m (Predicted)'), 'Spider-Man: Beyond the Spider-Verse must have its official trailer and 2h 25m predicted runtime');
+const portrait285 = fs.readFileSync(path.resolve(__dirname, '../poster/portrait/285.webp'));
+const portrait286 = fs.readFileSync(path.resolve(__dirname, '../poster/portrait/286.webp'));
+check(Buffer.compare(portrait285, portrait286) !== 0, 'Beyond the Spider-Verse (#285) and Avengers: Secret Wars (#286) portrait posters must be distinct binary assets');
+check(indexHtml.includes('src="poster/portrait/285.webp?v='), 'Card #285 portrait poster URL must include cache-buster query string');
 check(Boolean(secretWarsItem && secretWarsItem.runtime_mins === 180 && secretWarsItem.watch_time === '3h 00m (Predicted)' && secretWarsItem.rating === 'Anticipated'), 'Avengers: Secret Wars must have predicted watch time and no fabricated rating');
 check(Boolean(secretWarsItem && !secretWarsItem.trailer && secretWarsItem.official_url === 'https://www.marvel.com/movies/avengers-secret-wars'), 'Avengers: Secret Wars must link to the official page until an official trailer exists');
 check(Boolean(xmen2028 && !xmen2028.trailer && xmen2028.official_url.startsWith('https://www.marvel.com/')), 'X-Men (2028) must link to the official Marvel announcement until a trailer exists');
@@ -321,7 +325,8 @@ if (fs.existsSync(appJsPath)) {
   check(appJs.includes("card.classList.remove('has-open-popover')"), 'app.js missing popover cleanup in updateSingleRatingWidget');
   check(appJs.includes("let activeSection = 'Core Timeline';"), 'app.js must default activeSection to Core Timeline');
   check(!appJs.includes('hudScopeLabel'), 'app.js must remove obsolete hudScopeLabel references');
-  check(appJs.includes('getSectionPaceTargetDate') && appJs.includes('-12-31'), 'app.js must fall back to December 31 end-of-year pace calculation when no upcoming release exists');
+  check(appJs.includes('getSectionPaceTargetDate') && appJs.includes("item.type === 'movie'") && appJs.includes('-12-31'), 'app.js must target the latest upcoming movie per section or December 31 of the current year');
+  check(appJs.includes('${item.poster_portrait}?${ASSET_VERSION}'), 'app.js must cache-bust card portrait poster URLs');
   check(!appJs.includes("? '--' :"), 'app.js must never render "--" fallback for section pace');
 }
 
