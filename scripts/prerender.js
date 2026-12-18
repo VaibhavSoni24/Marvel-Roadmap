@@ -40,15 +40,20 @@ const hudHoursFormatted = `${totalHours}h ${totalMins.toString().padStart(2, '0'
 
 const LAST_UPDATED_ISO = '2026-12-18';
 const LAST_UPDATED_DISPLAY = '18|12|2026';
-const ASSET_VERSION = 'v=20261218_3';
+const ASSET_VERSION = 'v=20261218_4';
 
-const latestUpcomingReleaseDate = activeInitialItems.reduce((latestDate, item) => {
-  if (item.type === 'movie' && item.release_date > LAST_UPDATED_ISO && (!latestDate || item.release_date > latestDate)) {
+const nextUpcomingMovieDate = activeInitialItems.reduce((nextDate, item) => {
+  if (
+    item.type === 'movie' &&
+    /^\d{4}-\d{2}-\d{2}$/.test(item.release_date) &&
+    item.release_date > LAST_UPDATED_ISO &&
+    (!nextDate || item.release_date < nextDate)
+  ) {
     return item.release_date;
   }
-  return latestDate;
+  return nextDate;
 }, null);
-const targetPaceDate = latestUpcomingReleaseDate || `${LAST_UPDATED_ISO.slice(0, 4)}-12-31`;
+const targetPaceDate = nextUpcomingMovieDate || `${LAST_UPDATED_ISO.slice(0, 4)}-12-31`;
 const refDate = new Date(`${LAST_UPDATED_ISO}T00:00:00`);
 const diffDays = Math.max(1, Math.ceil((new Date(`${targetPaceDate}T00:00:00`) - refDate) / (1000 * 60 * 60 * 24)));
 const paceFormatted = `${((totalRuntimeMins / 60) / diffDays).toFixed(1)}h/d`;
@@ -132,7 +137,7 @@ function getWatchProvidersHtml(item) {
 const cardsHtml = items.map((item, index) => {
   const sideClass = (index % 2 === 0) ? 'side-left' : 'side-right';
   const watchableDate = item.watchable_from_date || item.release_date;
-  const isUnreleased = Boolean(watchableDate && watchableDate > LAST_UPDATED_ISO);
+  const isUnreleased = Boolean(!watchableDate || !/^\d{4}-\d{2}-\d{2}$/.test(watchableDate) || watchableDate > LAST_UPDATED_ISO);
 
   let badgeClass = 'badge-core';
   if (item.category === 'Animation') badgeClass = 'badge-animation';
@@ -222,7 +227,7 @@ ${getWatchProvidersHtml(item)}
                 ${item.trailer ? `<button type="button" class="btn-card btn-trailer" data-id="${item.id}" data-trailer="${item.trailer}" data-title="${item.title.replace(/"/g, '&quot;')}" title="Watch Official Trailer">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
                   Trailer
-                </button>` : (item.official_url ? `<a class="btn-card btn-trailer" href="${item.official_url}" target="_blank" rel="noopener noreferrer" title="Official Marvel movie page">Details</a>` : '')}
+                </button>` : (item.official_url ? `<a class="btn-card btn-trailer" href="${item.official_url}" target="_blank" rel="noopener noreferrer" title="${item.type === 'series' ? 'Official Marvel series page' : 'Official Marvel movie page'}">Details</a>` : '')}
               </div>
             </div>
           </article>
@@ -250,7 +255,7 @@ const faqs = [
   },
   {
     q: 'Do watch-time calculations, Pace, Continue, and Go to Bottom adapt per section?',
-    a: 'Yes. Selecting any section recalculates the Sticky HUD (LEFT, PACE, SKIPPED, DONE, and progress bar) as well as Continue and Go to Bottom strictly for that section in real time. Each section calculates daily PACE against the latest upcoming movie in that section (All and Core Timeline target Black Panther 3; Animation targets Spider-Man: Beyond the Spider-Verse); sections without an upcoming movie calculate PACE against December 31 of the current year.'
+    a: 'Yes. Selecting any section recalculates the Sticky HUD (LEFT, PACE, SKIPPED, DONE, and progress bar) as well as Continue and Go to Bottom strictly for that section in real time. Each section calculates daily PACE against its next upcoming dated movie (Core Timeline targets Avengers: Secret Wars on December 17, 2027; Animation and All target Spider-Man: Beyond the Spider-Verse on June 18, 2027), ignoring undated TBA entries; sections without a dated upcoming movie target December 31 of the current year.'
   },
   {
     q: 'What is the best Marvel and Avengers watch order?',
@@ -261,8 +266,8 @@ const faqs = [
     a: 'For theatrical re-releases or extended cuts of movies already on the roadmap (such as Avengers: Endgame Encore or Spider-Man: (Brand New) Brand New Day), the watch time reflects only the newly added footage, mid-credits, and post-credits scenes rather than re-counting the original film.'
   },
   {
-    q: 'Why are upcoming movies like Spider-Man: Beyond the Spider-Verse, Avengers: Secret Wars, X-Men, Ghost Rider, and Black Panther 3 locked from being marked as watched?',
-    a: 'A title stays locked until its watchable date. For releases that open in some territories before the main listed date, the roadmap can use the earliest verified theatrical release date while keeping the displayed release date unchanged.'
+    q: 'Why are upcoming titles like Avengers: Secret Wars, X-Men, and Shang-Chi 2 locked from being marked as watched?',
+    a: 'Every confirmed upcoming movie and series (both dated releases and TBA titles marked Date Not Released Yet) stays locked until its watchable date arrives. Verified earlier territory openings can unlock watching without changing the displayed release date.'
   },
   {
     q: 'Can I track my watch progress, calculate daily pace, and rate Marvel titles privately?',
@@ -312,7 +317,7 @@ const structuredData = {
     {
       '@type': 'ItemList',
       '@id': 'https://marvelroadmap.gravitontva.dev/#roadmap',
-      'name': 'Marvel Multiverse Roadmap and Avengers Watch Order (1944-2028)',
+      'name': 'Marvel Multiverse Roadmap and Avengers Watch Order (1944-Present)',
       'description': `A release-order Marvel and Avengers watch order covering ${totalItems} curated films, series, animation, shorts, specials, documentaries, crossovers, and archive titles, with section-scoped watch-time and progress tracking.`,
       'dateModified': LAST_UPDATED_ISO,
       'numberOfItems': totalItems,
@@ -401,7 +406,7 @@ html = html.replace(
 // Brand subtitle & Last Updated consistency
 html = html.replace(
   /<p class="brand-sub">[\s\S]*?<\/p>/,
-  `<p class="brand-sub">Marvel &amp; Avengers Release-Order Watch Guide: Movies, Series, Animation, Shorts &amp; Archive (1944-2028)</p>`
+  `<p class="brand-sub">Marvel &amp; Avengers Release-Order Watch Guide: Movies, Series, Animation, Shorts &amp; Archive (1944-Present)</p>`
 );
 
 html = html.replace(
@@ -411,8 +416,8 @@ html = html.replace(
 
 // Style & Script cache busters
 html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=11');
-html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=13');
-html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=15');
+html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=14');
+html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=16');
 
 // Structured data replacement
 const structuredDataJson = JSON.stringify(structuredData, null, 2);

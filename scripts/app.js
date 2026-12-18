@@ -11,7 +11,7 @@
   const STORAGE_KEY_SKIPPED = 'marvel_roadmap_skipped_v1';
   const STORAGE_KEY_RATINGS = 'marvel_roadmap_ratings_v1';
   const STORAGE_KEY_MIGRATED_V2 = 'marvel_roadmap_migrated_v2_284';
-  const ASSET_VERSION = 'v=20261218_3';
+  const ASSET_VERSION = 'v=20261218_4';
 
   // Maps legacy v1 IDs (1-122) to chronological v2 IDs (1-284) so returning users keep 100% of progress
   const LEGACY_ID_MAP = {1:37,2:40,3:43,4:44,5:45,6:46,7:47,8:49,9:50,10:51,11:52,12:54,13:56,14:61,15:62,16:63,17:66,18:67,19:70,20:74,21:80,22:86,23:88,24:91,25:94,26:98,27:99,28:105,29:108,30:115,31:122,32:123,33:125,34:127,35:133,36:134,37:135,38:136,39:139,40:141,41:142,42:143,43:144,44:146,45:148,46:153,47:155,48:157,49:159,50:161,51:166,52:167,53:172,54:174,55:175,56:176,57:180,58:181,59:183,60:186,61:187,62:189,63:191,64:194,65:196,66:198,67:199,68:200,69:210,70:215,71:217,72:219,73:220,74:223,75:224,76:225,77:226,78:228,79:229,80:230,81:231,82:232,83:233,84:235,85:236,86:237,87:238,88:239,89:240,90:242,91:245,92:246,93:247,94:248,95:249,96:250,97:252,98:253,99:254,100:255,101:257,102:258,103:259,104:260,105:261,106:262,107:264,108:265,109:266,110:267,111:268,112:269,113:271,114:273,115:274,116:275,117:277,118:279,119:281,120:282,121:283,122:284};
@@ -27,20 +27,29 @@
   }
 
   function isTitleUnreleased(item) {
-    const watchableDate = item && (item.watchable_from_date || item.release_date);
-    return Boolean(watchableDate && watchableDate > getLocalTodayIso());
+    if (!item) return false;
+    const watchableDate = item.watchable_from_date || item.release_date;
+    if (!watchableDate || !/^\d{4}-\d{2}-\d{2}$/.test(watchableDate)) {
+      return true;
+    }
+    return watchableDate > getLocalTodayIso();
   }
 
   function getSectionPaceTargetDate(scopeItems) {
     const source = Array.isArray(scopeItems) ? scopeItems : items;
     const today = getLocalTodayIso();
-    const upcomingRelease = source.reduce((latestDate, item) => {
-      if (item.type === 'movie' && item.release_date > today && (!latestDate || item.release_date > latestDate)) {
+    const nextUpcomingMovie = source.reduce((nextDate, item) => {
+      if (
+        item.type === 'movie' &&
+        /^\d{4}-\d{2}-\d{2}$/.test(item.release_date) &&
+        item.release_date > today &&
+        (!nextDate || item.release_date < nextDate)
+      ) {
         return item.release_date;
       }
-      return latestDate;
+      return nextDate;
     }, null);
-    if (upcomingRelease) return upcomingRelease;
+    if (nextUpcomingMovie) return nextUpcomingMovie;
     return `${new Date().getFullYear()}-12-31`;
   }
 
@@ -820,7 +829,7 @@ function getWatchProvidersHtml(item) {
               ${item.trailer ? `<button type="button" class="btn-card btn-trailer" data-id="${item.id}" data-trailer="${item.trailer}" data-title="${item.title}" title="Watch Official Trailer">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
                 Trailer
-              </button>` : (item.official_url ? `<a class="btn-card btn-trailer" href="${item.official_url}" target="_blank" rel="noopener noreferrer" title="Official Marvel movie page">Details</a>` : '')}
+              </button>` : (item.official_url ? `<a class="btn-card btn-trailer" href="${item.official_url}" target="_blank" rel="noopener noreferrer" title="${item.type === 'series' ? 'Official Marvel series page' : 'Official Marvel movie page'}">Details</a>` : '')}
             </div>
           </div>
         </article>
