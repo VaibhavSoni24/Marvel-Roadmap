@@ -10,28 +10,31 @@
   <meta name="keywords" content="Marvel Roadmap privacy policy, data privacy, localStorage, telemetry, Vaibhav Soni" />
   <meta name="author" content="Vaibhav Soni" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://marvel-multiverse-roadmap.vercel.app/privacy-policy" />
+  <link rel="canonical" href="https://marvelroadmap.gravitontva.dev/privacy-policy" />
   <meta name="theme-color" content="#e50914" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://marvel-multiverse-roadmap.vercel.app/privacy-policy" />
+  <meta property="og:url" content="https://marvelroadmap.gravitontva.dev/privacy-policy" />
   <meta property="og:title" content="Privacy Policy | Marvel Multiverse Roadmap" />
   <meta property="og:description"
     content="Learn how the Marvel Multiverse Roadmap handles client-side local storage, telemetry, and embedded media." />
-  <meta property="og:image" content="https://marvel-multiverse-roadmap.vercel.app/og-image.jpg" />
+  <meta property="og:image" content="https://marvelroadmap.gravitontva.dev/og-image.jpg?v=20261218" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:image:height" content="675" />
+  <meta property="og:image:alt" content="An original glowing cosmic tree representing the Marvel multiverse, beside the title Marvel Multiverse Roadmap." />
   <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="Marvel Multiverse Roadmap" />
 
   <!-- Twitter / X Cards -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://marvel-multiverse-roadmap.vercel.app/privacy-policy" />
+  <meta name="twitter:url" content="https://marvelroadmap.gravitontva.dev/privacy-policy" />
   <meta name="twitter:title" content="Privacy Policy | Marvel Multiverse Roadmap" />
   <meta name="twitter:description"
     content="Learn how the Marvel Multiverse Roadmap handles client-side local storage, telemetry, and embedded media." />
-  <meta name="twitter:image" content="https://marvel-multiverse-roadmap.vercel.app/og-image.jpg" />
+  <meta name="twitter:image" content="https://marvelroadmap.gravitontva.dev/og-image.jpg?v=20261218" />
+  <meta name="twitter:image:alt" content="An original glowing cosmic tree representing the Marvel multiverse, beside the title Marvel Multiverse Roadmap." />
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml"
@@ -53,14 +56,14 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://marvel-multiverse-roadmap.vercel.app/privacy-policy#webpage",
-        "url": "https://marvel-multiverse-roadmap.vercel.app/privacy-policy",
+        "@id": "https://marvelroadmap.gravitontva.dev/privacy-policy#webpage",
+        "url": "https://marvelroadmap.gravitontva.dev/privacy-policy",
         "name": "Privacy Policy | Marvel Multiverse Roadmap",
         "description": "Privacy policy for the Marvel Multiverse Roadmap fan application.",
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://marvel-multiverse-roadmap.vercel.app/#website",
-          "url": "https://marvel-multiverse-roadmap.vercel.app/",
+          "@id": "https://marvelroadmap.gravitontva.dev/#website",
+          "url": "https://marvelroadmap.gravitontva.dev/",
           "name": "Marvel Multiverse Roadmap"
         },
         "author": {
@@ -71,19 +74,19 @@
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://marvel-multiverse-roadmap.vercel.app/privacy-policy#breadcrumb",
+        "@id": "https://marvelroadmap.gravitontva.dev/privacy-policy#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
             "name": "Roadmap Home",
-            "item": "https://marvel-multiverse-roadmap.vercel.app/"
+            "item": "https://marvelroadmap.gravitontva.dev/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Privacy Policy",
-            "item": "https://marvel-multiverse-roadmap.vercel.app/privacy-policy"
+            "item": "https://marvelroadmap.gravitontva.dev/privacy-policy"
           }
         ]
       }
@@ -147,13 +150,13 @@
           <circle cx="12" cy="12" r="10"></circle>
           <polyline points="12 6 12 12 16 14"></polyline>
         </svg>
-        <span>Last Updated: <strong class="last-updated-date">17|12|2026</strong></span>
+        <span>Last Updated: <strong class="last-updated-date">18|12|2026</strong></span>
       </div>
 
       <div class="page-intro-box">
         <p>
           At <strong>Marvel Multiverse Roadmap</strong> (<a
-            href="https://marvel-multiverse-roadmap.vercel.app/">https://marvel-multiverse-roadmap.vercel.app/</a>), we
+            href="https://marvelroadmap.gravitontva.dev/">https://marvelroadmap.gravitontva.dev/</a>), we
           believe fan tools should respect user privacy. This policy explains what information is processed, where your
           data lives, and our strict commitment to zero third-party commercial advertising tracking.
         </p>
@@ -180,13 +183,16 @@
             numeric IDs.</li>
           <li><strong>Personal 1-10 Star Ratings:</strong> Saved under key <code>marvel_roadmap_ratings_v1</code> as an
             object of ID-to-score mappings.</li>
-          <li><strong>Catalog Migration Flag:</strong> Saved under key <code>marvel_roadmap_migrated_v2_284</code> so
-            legacy 1-122 v1 progress maps seamlessly to the expanded 284-title chronological catalog.</li>
+          <li><strong>Catalog Migration Flag:</strong> Saved under key <code>marvel_roadmap_migrated_v2_284</code> to
+            preserve legacy title IDs during migration to the expanded chronological catalog.</li>
         </ul>
         <p class="support-card-desc">
-          We do not store your watch history on remote databases. Your ratings and progress never leave your computer or
-          phone. If you clear your browser cache or reset progress using the "Reset All Progress" button, this local
-          data is permanently erased.
+          We do not store your watch history on remote databases. Browser storage is separated by website origin, so the
+          Vercel address and custom domain do not automatically share progress. Use <strong>Export Progress</strong> on
+          the old address and <strong>Import Progress</strong> on the new one to transfer a private JSON backup. The
+          backup is downloaded to your device and is not sent to our server. Import replaces saved progress on the
+          destination origin after confirmation. If you clear browser storage or reset progress, that local data is
+          permanently erased.
         </p>
       </article>
 
@@ -285,7 +291,7 @@
             <circle cx="12" cy="12" r="10"></circle>
             <polyline points="12 6 12 12 16 14"></polyline>
           </svg>
-          <span>Last Updated: <strong class="last-updated-date">17|12|2026</strong></span>
+          <span>Last Updated: <strong class="last-updated-date">18|12|2026</strong></span>
         </div>
         <p class="footer-desc">The complete release-order Marvel screen tracker spanning Core Timeline, Animation,
           Shorts &amp; Specials, LEGO &amp; Crossovers, Documentaries &amp; Extras, and Legacy &amp; Archive, updated continuously through the latest releases.</p>

@@ -1,7 +1,7 @@
 {
   "name": "marvel-multiverse-roadmap",
   "version": "1.0.0",
-  "description": "A release-order Marvel and Avengers watch roadmap across 285 curated screen titles (1944-2027) organized into 7 primary sections.",
+  "description": "Free interactive Marvel and Avengers release-order roadmap and watch tracker for 285 movies, series, animation, shorts, specials, and archive titles.",
   "main": "index.html",
   "scripts": {
     "prerender": "node scripts/prerender.js",
@@ -33,6 +33,6 @@
   "bugs": {
     "url": "https://github.com/VaibhavSoni24/Marvel-Roadmap/issues"
   },
-  "homepage": "https://marvel-multiverse-roadmap.vercel.app/",
+  "homepage": "https://marvelroadmap.gravitontva.dev/",
   "license": "MIT"
 }

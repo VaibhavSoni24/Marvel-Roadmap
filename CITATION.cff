@@ -6,10 +6,10 @@ authors:
     given-names: "Vaibhav"
     email: "vaibhavsoni280506@gmail.com"
     website: "https://github.com/VaibhavSoni24"
-date-released: "2026-12-17"
+date-released: "2026-12-18"
 version: "2.1.0"
 repository-code: "https://github.com/VaibhavSoni24/Marvel-Roadmap"
-url: "https://marvel-multiverse-roadmap.vercel.app/"
+url: "https://marvelroadmap.gravitontva.dev/"
 license: "MIT"
 keywords:
   - "marvel"

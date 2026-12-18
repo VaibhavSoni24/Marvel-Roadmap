@@ -73,10 +73,10 @@ jobs:
           sleep 8
 
           echo "🧪 1. Testing Production Homepage..."
-          PROD_HTML=$(curl -sSL --fail https://marvel-multiverse-roadmap.vercel.app/)
+          PROD_HTML=$(curl -sSL --fail https://marvelroadmap.gravitontva.dev/)
 
           # Check Title
-          echo "$PROD_HTML" | grep -F "Marvel Multiverse Roadmap and Avengers Watch Order" > /dev/null || {
+          echo "$PROD_HTML" | grep -F '<title>Marvel Multiverse Roadmap | MCU Watch Order &amp; Tracker</title>' > /dev/null || {
             echo "::error::Homepage roadmap title missing or incorrect!"
             exit 1
           }
@@ -130,8 +130,8 @@ jobs:
             echo "::error::Production homepage missing data.js?v=11!"
             exit 1
           }
-          echo "$PROD_HTML" | grep -F 'src="scripts/app.js?v=12"' > /dev/null || {
-            echo "::error::Production homepage missing app.js?v=12!"
+          echo "$PROD_HTML" | grep -F 'src="scripts/app.js?v=13"' > /dev/null || {
+            echo "::error::Production homepage missing app.js?v=13!"
             exit 1
           }
 
@@ -147,8 +147,17 @@ jobs:
             exit 1
           }
 
+          echo "$PROD_HTML" | grep -F 'property="og:url" content="https://marvelroadmap.gravitontva.dev/"' > /dev/null || {
+            echo "::error::Production Open Graph URL missing or incorrect!"
+            exit 1
+          }
+          echo "$PROD_HTML" | grep -F 'property="og:image" content="https://marvelroadmap.gravitontva.dev/og-image.jpg?v=20261218"' > /dev/null || {
+            echo "::error::Production Open Graph image URL missing or incorrect!"
+            exit 1
+          }
+
           # Check Canonical Link
-          echo "$PROD_HTML" | grep -F 'rel="canonical" href="https://marvel-multiverse-roadmap.vercel.app/"' > /dev/null || {
+          echo "$PROD_HTML" | grep -F 'rel="canonical" href="https://marvelroadmap.gravitontva.dev/"' > /dev/null || {
             echo "::error::Production canonical URL missing or incorrect!"
             exit 1
           }
@@ -168,40 +177,40 @@ jobs:
           }
 
           echo "🧪 2. Testing Google Site Verification HTML File..."
-          GSC_STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://marvel-multiverse-roadmap.vercel.app/google28ae9fc02e0b86f1.html)
+          GSC_STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://marvelroadmap.gravitontva.dev/google28ae9fc02e0b86f1.html)
           if [ "$GSC_STATUS" -ne 200 ]; then
             echo "::error::google28ae9fc02e0b86f1.html returned HTTP $GSC_STATUS instead of 200!"
             exit 1
           fi
-          GSC_BODY=$(curl -sSL https://marvel-multiverse-roadmap.vercel.app/google28ae9fc02e0b86f1.html)
+          GSC_BODY=$(curl -sSL https://marvelroadmap.gravitontva.dev/google28ae9fc02e0b86f1.html)
           echo "$GSC_BODY" | grep -F "google-site-verification: google28ae9fc02e0b86f1.html" > /dev/null || {
             echo "::error::google28ae9fc02e0b86f1.html content mismatch!"
             exit 1
           }
 
           echo "🧪 3. Testing Sitemap & Robots.txt..."
-          SITEMAP_BODY=$(curl -sSL --fail https://marvel-multiverse-roadmap.vercel.app/sitemap.xml)
-          echo "$SITEMAP_BODY" | grep -F "<loc>https://marvel-multiverse-roadmap.vercel.app/support</loc>" > /dev/null || {
+          SITEMAP_BODY=$(curl -sSL --fail https://marvelroadmap.gravitontva.dev/sitemap.xml)
+          echo "$SITEMAP_BODY" | grep -F "<loc>https://marvelroadmap.gravitontva.dev/support</loc>" > /dev/null || {
             echo "::error::sitemap.xml missing /support entry!"
             exit 1
           }
-          echo "$SITEMAP_BODY" | grep -F "<loc>https://marvel-multiverse-roadmap.vercel.app/supporters</loc>" > /dev/null || {
+          echo "$SITEMAP_BODY" | grep -F "<loc>https://marvelroadmap.gravitontva.dev/supporters</loc>" > /dev/null || {
             echo "::error::sitemap.xml missing /supporters entry!"
             exit 1
           }
-          echo "$SITEMAP_BODY" | grep -F "<loc>https://marvel-multiverse-roadmap.vercel.app/privacy-policy</loc>" > /dev/null || {
+          echo "$SITEMAP_BODY" | grep -F "<loc>https://marvelroadmap.gravitontva.dev/privacy-policy</loc>" > /dev/null || {
             echo "::error::sitemap.xml missing /privacy-policy entry!"
             exit 1
           }
 
-          ROBOTS_BODY=$(curl -sSL --fail https://marvel-multiverse-roadmap.vercel.app/robots.txt)
-          echo "$ROBOTS_BODY" | grep -F "Sitemap: https://marvel-multiverse-roadmap.vercel.app/sitemap.xml" > /dev/null || {
+          ROBOTS_BODY=$(curl -sSL --fail https://marvelroadmap.gravitontva.dev/robots.txt)
+          echo "$ROBOTS_BODY" | grep -F "Sitemap: https://marvelroadmap.gravitontva.dev/sitemap.xml" > /dev/null || {
             echo "::error::robots.txt missing sitemap link!"
             exit 1
           }
 
           echo "🧪 4. Testing Clean URLs for Support, Supporters, and Privacy Policy..."
-          SUPPORT_HTML=$(curl -sSL --fail https://marvel-multiverse-roadmap.vercel.app/support)
+          SUPPORT_HTML=$(curl -sSL --fail https://marvelroadmap.gravitontva.dev/support)
           echo "$SUPPORT_HTML" | grep -F "6350366202-r52f@axl" > /dev/null || {
             echo "::error::Production /support missing UPI ID!"
             exit 1
@@ -224,7 +233,7 @@ jobs:
             exit 1
           }
 
-          SUPPORTERS_HTML=$(curl -sSL --fail https://marvel-multiverse-roadmap.vercel.app/supporters)
+          SUPPORTERS_HTML=$(curl -sSL --fail https://marvelroadmap.gravitontva.dev/supporters)
           echo "$SUPPORTERS_HTML" | grep -F "Saumya Soni" > /dev/null || {
             echo "::error::Production /supporters missing Saumya Soni!"
             exit 1
@@ -242,7 +251,7 @@ jobs:
             exit 1
           }
 
-          PRIVACY_HTML=$(curl -sSL --fail https://marvel-multiverse-roadmap.vercel.app/privacy-policy)
+          PRIVACY_HTML=$(curl -sSL --fail https://marvelroadmap.gravitontva.dev/privacy-policy)
           echo "$PRIVACY_HTML" | grep -F "PRIVACY POLICY" > /dev/null || {
             echo "::error::Production /privacy-policy missing PRIVACY POLICY heading!"
             exit 1
@@ -269,7 +278,7 @@ jobs:
           }
 
           echo "🧪 5. Testing External Page Scripts & Presence Endpoint..."
-          APP_JS=$(curl -sSL --fail https://marvel-multiverse-roadmap.vercel.app/scripts/app.js)
+          APP_JS=$(curl -sSL --fail https://marvelroadmap.gravitontva.dev/scripts/app.js)
           echo "$APP_JS" | grep -F "let activeSection = 'Core Timeline';" > /dev/null || {
             echo "::error::Production /scripts/app.js missing Core Timeline default section!"
             exit 1
@@ -279,43 +288,43 @@ jobs:
             exit 1
           }
 
-          PRESENCE_RESP=$(curl -sSL --fail https://marvel-multiverse-roadmap.vercel.app/api/presence)
+          PRESENCE_RESP=$(curl -sSL --fail https://marvelroadmap.gravitontva.dev/api/presence)
           echo "$PRESENCE_RESP" | grep -F '"online"' > /dev/null || {
             echo "::error::Production /api/presence failed to return expected online payload!"
             exit 1
           }
-          SUPPORT_JS=$(curl -sSL --fail https://marvel-multiverse-roadmap.vercel.app/scripts/support.js)
+          SUPPORT_JS=$(curl -sSL --fail https://marvelroadmap.gravitontva.dev/scripts/support.js)
           echo "$SUPPORT_JS" | grep -F "copyText" > /dev/null || {
             echo "::error::Production /scripts/support.js content mismatch!"
             exit 1
           }
 
-          SUPPORTERS_JS=$(curl -sSL --fail https://marvel-multiverse-roadmap.vercel.app/scripts/supporters.js)
+          SUPPORTERS_JS=$(curl -sSL --fail https://marvelroadmap.gravitontva.dev/scripts/supporters.js)
           echo "$SUPPORTERS_JS" | grep -F "fetchContributorAvatars" > /dev/null || {
             echo "::error::Production /scripts/supporters.js content mismatch!"
             exit 1
           }
 
           echo "🧪 6. Testing Permanent 308 Redirects for Legacy URLs..."
-          REDIRECT_SUPPORT=$(curl -s -o /dev/null -w "%{http_code}" https://marvel-multiverse-roadmap.vercel.app/support.html)
+          REDIRECT_SUPPORT=$(curl -s -o /dev/null -w "%{http_code}" https://marvelroadmap.gravitontva.dev/support.html)
           if [ "$REDIRECT_SUPPORT" -ne 308 ]; then
             echo "::error::/support.html returned HTTP $REDIRECT_SUPPORT instead of 308 redirect!"
             exit 1
           fi
 
-          REDIRECT_SUPPORTERS=$(curl -s -o /dev/null -w "%{http_code}" https://marvel-multiverse-roadmap.vercel.app/supporters.html)
+          REDIRECT_SUPPORTERS=$(curl -s -o /dev/null -w "%{http_code}" https://marvelroadmap.gravitontva.dev/supporters.html)
           if [ "$REDIRECT_SUPPORTERS" -ne 308 ]; then
             echo "::error::/supporters.html returned HTTP $REDIRECT_SUPPORTERS instead of 308 redirect!"
             exit 1
           fi
 
-          REDIRECT_PRIVACY=$(curl -s -o /dev/null -w "%{http_code}" https://marvel-multiverse-roadmap.vercel.app/privacy-policy.html)
+          REDIRECT_PRIVACY=$(curl -s -o /dev/null -w "%{http_code}" https://marvelroadmap.gravitontva.dev/privacy-policy.html)
           if [ "$REDIRECT_PRIVACY" -ne 308 ]; then
             echo "::error::/privacy-policy.html returned HTTP $REDIRECT_PRIVACY instead of 308 redirect!"
             exit 1
           fi
 
-          REDIRECT_INDEX=$(curl -s -o /dev/null -w "%{http_code}" https://marvel-multiverse-roadmap.vercel.app/index.html)
+          REDIRECT_INDEX=$(curl -s -o /dev/null -w "%{http_code}" https://marvelroadmap.gravitontva.dev/index.html)
           if [ "$REDIRECT_INDEX" -ne 308 ]; then
             echo "::error::/index.html returned HTTP $REDIRECT_INDEX instead of 308 redirect!"
             exit 1

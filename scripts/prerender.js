@@ -38,8 +38,8 @@ const totalHours = Math.floor(totalRuntimeMins / 60);
 const totalMins = totalRuntimeMins % 60;
 const hudHoursFormatted = `${totalHours}h ${totalMins.toString().padStart(2, '0')}m`;
 
-const LAST_UPDATED_ISO = '2026-12-17';
-const LAST_UPDATED_DISPLAY = '17|12|2026';
+const LAST_UPDATED_ISO = '2026-12-18';
+const LAST_UPDATED_DISPLAY = '18|12|2026';
 
 const latestUpcomingReleaseDate = activeInitialItems.reduce((latestDate, item) => {
   if (item.release_date > LAST_UPDATED_ISO && (!latestDate || item.release_date > latestDate)) {
@@ -233,8 +233,8 @@ const jsonLdItemListElements = items.map(item => ({
   '@type': 'ListItem',
   position: item.id,
   name: `${item.title} (${item.year})`,
-  url: `https://marvel-multiverse-roadmap.vercel.app/#title-card-${item.id}`,
-  image: `https://marvel-multiverse-roadmap.vercel.app/${item.poster_portrait}`,
+  url: `https://marvelroadmap.gravitontva.dev/#title-card-${item.id}`,
+  image: `https://marvelroadmap.gravitontva.dev/${item.poster_portrait}`,
   description: item.description || `${item.title} released in ${item.year} part of ${item.universe}.`
 }));
 
@@ -265,7 +265,7 @@ const faqs = [
   },
   {
     q: 'Can I track my watch progress, calculate daily pace, and rate Marvel titles privately?',
-    a: 'Yes. The roadmap includes interactive "Mark Watched" and "Skip" toggles, a section-aware daily watch pace calculator HUD, and a 1-10 star personal rating widget unlocked after watching a title. All progress and ratings stay privately in your browser local storage.'
+    a: 'Yes. The roadmap includes interactive "Mark Watched" and "Skip" toggles, a section-aware daily watch pace calculator HUD, and a 1-10 star personal rating widget unlocked after watching a title. Progress and ratings stay in this browser. Use Export Progress and Import Progress to move a backup between site addresses or browsers, because browser storage is isolated by origin.'
   }
 ];
 
@@ -274,8 +274,8 @@ const structuredData = {
   '@graph': [
     {
       '@type': 'WebSite',
-      '@id': 'https://marvel-multiverse-roadmap.vercel.app/#website',
-      'url': 'https://marvel-multiverse-roadmap.vercel.app/',
+      '@id': 'https://marvelroadmap.gravitontva.dev/#website',
+      'url': 'https://marvelroadmap.gravitontva.dev/',
       'name': 'Marvel Multiverse Roadmap',
       'description': `Release-order Marvel and Avengers roadmap covering ${totalItems} movies, series, animation, shorts, specials, crossovers, documentaries, and archive titles.`,
       'dateModified': LAST_UPDATED_ISO,
@@ -288,9 +288,9 @@ const structuredData = {
     },
     {
       '@type': 'WebApplication',
-      '@id': 'https://marvel-multiverse-roadmap.vercel.app/#app',
+      '@id': 'https://marvelroadmap.gravitontva.dev/#app',
       'name': 'Marvel Multiverse Roadmap',
-      'url': 'https://marvel-multiverse-roadmap.vercel.app/',
+      'url': 'https://marvelroadmap.gravitontva.dev/',
       'description': `Explore the Marvel Multiverse and Avengers watch order across ${totalItems} curated screen titles, with release dates, predicted runtimes, ratings, trailers, and private progress tracking.`,
       'dateModified': LAST_UPDATED_ISO,
       'applicationCategory': 'EntertainmentApplication',
@@ -301,7 +301,7 @@ const structuredData = {
         'name': 'Vaibhav Soni',
         'url': 'https://github.com/VaibhavSoni24'
       },
-      'image': 'https://marvel-multiverse-roadmap.vercel.app/og-image.jpg',
+      'image': 'https://marvelroadmap.gravitontva.dev/og-image.jpg?v=20261218',
       'offers': {
         '@type': 'Offer',
         'price': '0',
@@ -310,7 +310,7 @@ const structuredData = {
     },
     {
       '@type': 'ItemList',
-      '@id': 'https://marvel-multiverse-roadmap.vercel.app/#roadmap',
+      '@id': 'https://marvelroadmap.gravitontva.dev/#roadmap',
       'name': 'Marvel Multiverse Roadmap and Avengers Watch Order (1944-2027)',
       'description': `A release-order Marvel and Avengers watch order covering ${totalItems} curated films, series, animation, shorts, specials, documentaries, crossovers, and archive titles, with section-scoped watch-time and progress tracking.`,
       'dateModified': LAST_UPDATED_ISO,
@@ -320,7 +320,7 @@ const structuredData = {
     },
     {
       '@type': 'FAQPage',
-      '@id': 'https://marvel-multiverse-roadmap.vercel.app/#faq',
+      '@id': 'https://marvelroadmap.gravitontva.dev/#faq',
       'mainEntity': faqs.map(faq => ({
         '@type': 'Question',
         'name': faq.q,
@@ -361,8 +361,8 @@ ${faqs.map((faq, i) => `          <details class="faq-item"${i === 0 ? ' open' :
 let html = fs.readFileSync(indexHtmlPath, 'utf8');
 
 // Title & Meta tags consistency
-const consistentTitle = 'Marvel Multiverse Roadmap and Avengers Watch Order';
-const consistentDesc = `Marvel and Avengers watch order in release order across ${totalItems} films, series, animation, shorts, and specials. Track the MCU and wider Marvel multiverse.`;
+const consistentTitle = 'Marvel Multiverse Roadmap | MCU Watch Order &amp; Tracker';
+const consistentDesc = `Explore ${totalItems} Marvel and Avengers titles in release order. Track MCU movies, Disney+ series, animation, and specials with a free interactive watchlist.`;
 const consistentKeywords = 'Marvel roadmap, Marvel Multiverse roadmap, Avengers roadmap, Avengers watch order, Marvel watch order, Marvel release order, MCU timeline, Marvel movies and series, Marvel animation, multiverse watch order';
 
 html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${consistentTitle}</title>`);
@@ -411,7 +411,7 @@ html = html.replace(
 // Style & Script cache busters
 html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=11');
 html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=11');
-html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=12');
+html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=13');
 
 // Structured data replacement
 const structuredDataJson = JSON.stringify(structuredData, null, 2);

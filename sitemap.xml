@@ -2,31 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://marvel-multiverse-roadmap.vercel.app/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://marvelroadmap.gravitontva.dev/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://marvel-multiverse-roadmap.vercel.app/og-image.jpg</image:loc>
-      <image:title>Marvel Multiverse Roadmap and Avengers Watch Order</image:title>
+      <image:loc>https://marvelroadmap.gravitontva.dev/og-image.jpg?v=20261218</image:loc>
+      <image:title>Marvel Multiverse Roadmap | MCU Watch Order &amp; Tracker</image:title>
       <image:caption>Release-order Marvel and Avengers roadmap with 285 films, series, animation, specials, and archive titles</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://marvel-multiverse-roadmap.vercel.app/support</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://marvelroadmap.gravitontva.dev/support</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marvel-multiverse-roadmap.vercel.app/supporters</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://marvelroadmap.gravitontva.dev/supporters</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marvel-multiverse-roadmap.vercel.app/privacy-policy</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://marvelroadmap.gravitontva.dev/privacy-policy</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

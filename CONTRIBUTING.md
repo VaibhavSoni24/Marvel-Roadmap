@@ -124,7 +124,7 @@ If adding or updating a theatrical re-release or extended cut of a film already 
 
 ## 👥 Recognition of Contributors
 
-All accepted contributions, bug fixes, feature implementations, and trailer updates are recognized in our [CONTRIBUTORS.md](https://github.com/VaibhavSoni24/Marvel-Roadmap/blob/main/CONTRIBUTORS.md) document as well as on our live [Hall of Supporters & Contributors](https://marvel-multiverse-roadmap.vercel.app/supporters#contributors) page. Thank you for helping make this community roadmap better!
+All accepted contributions, bug fixes, feature implementations, and trailer updates are recognized in our [CONTRIBUTORS.md](https://github.com/VaibhavSoni24/Marvel-Roadmap/blob/main/CONTRIBUTORS.md) document as well as on our live [Hall of Supporters & Contributors](https://marvelroadmap.gravitontva.dev/supporters#contributors) page. Thank you for helping make this community roadmap better!
 
 ---
 

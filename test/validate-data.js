@@ -129,26 +129,41 @@ const indexHtmlPath = path.resolve(__dirname, '../index.html');
 check(fs.existsSync(indexHtmlPath), 'index.html must exist');
 const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
 
-check(indexHtml.includes('<title>Marvel Multiverse Roadmap and Avengers Watch Order</title>'), 'index.html missing targeted consistent SEO <title>');
+check(indexHtml.includes('<title>Marvel Multiverse Roadmap | MCU Watch Order &amp; Tracker</title>'), 'index.html missing targeted consistent SEO <title>');
 check(indexHtml.includes('href="style/style.css?v=11"'), 'index.html must use style/style.css?v=11');
 check(indexHtml.includes('src="data/data.js?v=11"'), 'index.html must use data/data.js?v=11');
-check(indexHtml.includes('src="scripts/app.js?v=12"'), 'index.html must use scripts/app.js?v=12');
+check(indexHtml.includes('src="scripts/app.js?v=13"'), 'index.html must use scripts/app.js?v=13');
 const ciWorkflowPath = path.resolve(__dirname, '../.github/workflows/ci-cd.yml');
 const ciWorkflow = fs.readFileSync(ciWorkflowPath, 'utf8');
-check(ciWorkflow.includes('Marvel Multiverse Roadmap and Avengers Watch Order'), 'CI production smoke test title must match the generated homepage title');
+check(ciWorkflow.includes('Marvel Multiverse Roadmap | MCU Watch Order &amp; Tracker'), 'CI production smoke test title must match the generated homepage title');
 check(ciWorkflow.includes('id="title-card-285"'), 'CI production smoke test final card assertion must check id="title-card-285"');
 check(ciWorkflow.includes('data-section="Core Timeline"'), 'CI production smoke test must verify Core Timeline default active section');
 check(ciWorkflow.includes('hudScopeLabel'), 'CI production smoke test must enforce removal of hudScopeLabel');
 check(ciWorkflow.includes('/api/presence'), 'CI production smoke test must verify /api/presence endpoint');
 check(ciWorkflow.includes('marvel_roadmap_migrated_v2_284'), 'CI production smoke test must verify v2 migration storage key in privacy-policy');
 check(indexHtml.includes('name="description"'), 'index.html missing meta description');
-check(indexHtml.includes('property="og:title" content="Marvel Multiverse Roadmap and Avengers Watch Order"'), 'index.html missing consistent OpenGraph title');
-check(indexHtml.includes('name="twitter:title" content="Marvel Multiverse Roadmap and Avengers Watch Order"'), 'index.html missing consistent Twitter title');
+check(indexHtml.includes('property="og:title" content="Marvel Multiverse Roadmap | MCU Watch Order &amp; Tracker"'), 'index.html missing consistent OpenGraph title');
+check(indexHtml.includes('name="twitter:title" content="Marvel Multiverse Roadmap | MCU Watch Order &amp; Tracker"'), 'index.html missing consistent Twitter title');
 check(indexHtml.includes('name="keywords"') && indexHtml.includes('Avengers roadmap') && indexHtml.includes('Marvel Multiverse roadmap'), 'index.html missing targeted Marvel and Avengers search phrases');
-check(indexHtml.includes('rel="canonical"'), 'index.html missing canonical URL link');
-check(indexHtml.includes('property="og:image"'), 'index.html missing OpenGraph image tag');
+check(indexHtml.includes('rel="canonical" href="https://marvelroadmap.gravitontva.dev/"'), 'index.html missing custom-domain canonical URL');
+check(indexHtml.includes('property="og:url" content="https://marvelroadmap.gravitontva.dev/"'), 'index.html missing custom-domain OpenGraph URL');
+check(indexHtml.includes('property="og:image" content="https://marvelroadmap.gravitontva.dev/og-image.jpg?v=20261218"'), 'index.html missing versioned custom-domain OpenGraph image tag');
+check(indexHtml.includes('property="og:image:width" content="1200"') && indexHtml.includes('property="og:image:height" content="675"'), 'index.html social image dimensions must match 1200x675');
+check(indexHtml.includes('name="twitter:image:alt"'), 'index.html missing Twitter image alt text');
+check(indexHtml.includes('id="exportProgressBtn"') && indexHtml.includes('id="importProgressBtn"'), 'index.html must provide progress export and import controls');
+
+check(!indexHtml.includes('marvel-multiverse-roadmap.vercel.app'), 'index.html must use the custom domain as its canonical public origin');
 check(indexHtml.includes('application/ld+json'), 'index.html missing JSON-LD structured data');
 check(indexHtml.includes('name="google-site-verification"'), 'index.html missing google-site-verification meta tag');
+
+
+const homepageUpdateDates = [...indexHtml.matchAll(/class="last-updated-date">([^<]+)</g)].map(match => match[1]);
+check(homepageUpdateDates.length === 2, 'index.html must show Last Updated in both header and footer');
+check(new Set(homepageUpdateDates).size === 1, 'index.html header and footer Last Updated dates must match');
+check(/^\d{2}\|\d{2}\|\d{4}$/.test(homepageUpdateDates[0]), 'Last Updated date badge must use DD|MM|YYYY format');
+const [updDay, updMonth, updYear] = homepageUpdateDates[0].split('|');
+const expectedSitemapIso = `${updYear}-${updMonth}-${updDay}`;
+check(indexHtml.includes(`"dateModified": "${expectedSitemapIso}"`), 'index.html structured data must use the current update date');
 
 // 4. Validate Pre-rendered HTML Content, 7 Primary Sections & Visible FAQ Section
 check(indexHtml.includes('id="title-card-1"'), 'index.html missing pre-rendered card #1');
@@ -198,7 +213,7 @@ if (jsonLdMatch && jsonLdMatch[1]) {
     check(Boolean(webApp), 'JSON-LD missing WebApplication');
     if (webApp) {
       check(!webApp.aggregateRating, 'WebApplication must not claim unverified aggregate ratings');
-      check(webApp.dateModified === '2026-12-17', 'WebApplication schema must reflect the current update date');
+      check(webApp.dateModified === expectedSitemapIso, 'WebApplication schema must reflect the current update date');
     }
 
     const faqPage = parsed['@graph'].find(g => g['@type'] === 'FAQPage');
@@ -273,6 +288,8 @@ check(fs.existsSync(appJsPath), 'app.js must exist');
 if (fs.existsSync(appJsPath)) {
   const appJs = fs.readFileSync(appJsPath, 'utf8');
   check(appJs.includes('!watchedSet.has(id) || skippedSet.has(id)'), 'app.js missing rating lock check');
+  check(appJs.includes('schemaVersion: 1') && appJs.includes('function exportProgress()') && appJs.includes('async function importProgress(file)'), 'app.js must support validated progress backup export and import');
+  check(appJs.includes("exportProgressBtn.addEventListener('click', exportProgress)") && appJs.includes("importProgressBtn.addEventListener('click', () => importProgressFile.click())"), 'app.js must connect the progress backup controls');
   check(appJs.includes('isTitleUnreleased'), 'app.js missing unreleased movie lock check');
   check(appJs.includes("trailerBtn.tagName !== 'BUTTON'"), 'app.js must allow official title-page links to open without launching the trailer modal');
   check(appJs.includes('item.watchable_from_date || item.release_date'), 'app.js must respect earlier verified watchable dates without changing listed release dates');
@@ -303,13 +320,6 @@ if (fs.existsSync(appJsPath)) {
   check(appJs.includes('floatingContinueBtn'), 'app.js missing floatingContinueBtn reference');
   check(appJs.includes('isAtTop'), 'app.js missing isAtTop check to suppress continue button on top');
 }
-
-const homepageUpdateDates = [...indexHtml.matchAll(/class="last-updated-date">([^<]+)</g)].map(match => match[1]);
-check(homepageUpdateDates.length === 2, 'index.html must show Last Updated in both header and footer');
-check(new Set(homepageUpdateDates).size === 1, 'index.html header and footer Last Updated dates must match');
-check(/^\d{2}\|\d{2}\|\d{4}$/.test(homepageUpdateDates[0]), 'Last Updated date badge must use DD|MM|YYYY format');
-const [updDay, updMonth, updYear] = homepageUpdateDates[0].split('|');
-const expectedSitemapIso = `${updYear}-${updMonth}-${updDay}`;
 
 // 8. Validate Header Quick Navigation & Go To Bottom Button
 check(indexHtml.includes('id="bottomBtn"'), 'index.html missing #bottomBtn');
@@ -406,6 +416,7 @@ if (fs.existsSync(privacyPolicyPath)) {
   check(privacyUpdateDates.every(date => date === homepageUpdateDates[0]), 'privacy-policy.html Last Updated dates must match the homepage');
   check(privacyHtml.includes('href="/style/style.css?v=11"'), 'privacy-policy.html must use /style/style.css?v=11');
   check(privacyHtml.includes('marvel_roadmap_migrated_v2_284'), 'privacy-policy.html must document marvel_roadmap_migrated_v2_284 storage key');
+  check(privacyHtml.includes('separated by website origin') && privacyHtml.includes('Export Progress') && privacyHtml.includes('Import Progress'), 'privacy-policy.html must explain origin-specific storage and progress transfer');
   check(privacyHtml.includes('"@type": "BreadcrumbList"') || privacyHtml.includes('"@type":"BreadcrumbList"'), 'privacy-policy.html missing BreadcrumbList JSON-LD');
 }
 
@@ -435,12 +446,12 @@ check(indexHtml.includes('href="/privacy-policy"'), 'index.html missing clean li
 if (fs.existsSync(contributingPath)) {
   const contribDoc = fs.readFileSync(contributingPath, 'utf8');
   check(contribDoc.includes('CONTRIBUTORS.md'), 'CONTRIBUTING.md missing link to CONTRIBUTORS.md');
-  check(contribDoc.includes('https://marvel-multiverse-roadmap.vercel.app/supporters#contributors'), 'CONTRIBUTING.md missing live Supporters page recognition link');
+  check(contribDoc.includes('https://marvelroadmap.gravitontva.dev/supporters#contributors'), 'CONTRIBUTING.md missing live Supporters page recognition link');
 }
 
 if (fs.existsSync(contributorsPath)) {
   const contribsDoc = fs.readFileSync(contributorsPath, 'utf8');
-  check(contribsDoc.includes('https://marvel-multiverse-roadmap.vercel.app/supporters#contributors'), 'CONTRIBUTORS.md missing live Supporters page link');
+  check(contribsDoc.includes('https://marvelroadmap.gravitontva.dev/supporters#contributors'), 'CONTRIBUTORS.md missing live Supporters page link');
 }
 
 // 11. Zero Em-Dash & En-Dash Policy Verification
@@ -490,10 +501,11 @@ filesToCheckNoDashes.forEach(relPath => {
 // 12. Complete SEO Audit Checks
 // Verify Sitemap URLs
 const sitemapContent = fs.readFileSync(sitemapPath, 'utf8');
-check(sitemapContent.includes('<loc>https://marvel-multiverse-roadmap.vercel.app/</loc>'), 'sitemap.xml missing root URL');
-check(sitemapContent.includes('<loc>https://marvel-multiverse-roadmap.vercel.app/support</loc>'), 'sitemap.xml missing /support URL');
-check(sitemapContent.includes('<loc>https://marvel-multiverse-roadmap.vercel.app/supporters</loc>'), 'sitemap.xml missing /supporters URL');
-check(sitemapContent.includes('<loc>https://marvel-multiverse-roadmap.vercel.app/privacy-policy</loc>'), 'sitemap.xml missing /privacy-policy URL');
+check(sitemapContent.includes('<loc>https://marvelroadmap.gravitontva.dev/</loc>'), 'sitemap.xml missing root URL');
+check(sitemapContent.includes('<loc>https://marvelroadmap.gravitontva.dev/support</loc>'), 'sitemap.xml missing /support URL');
+check(sitemapContent.includes('<loc>https://marvelroadmap.gravitontva.dev/supporters</loc>'), 'sitemap.xml missing /supporters URL');
+check(sitemapContent.includes('<loc>https://marvelroadmap.gravitontva.dev/privacy-policy</loc>'), 'sitemap.xml missing /privacy-policy URL');
+check(sitemapContent.includes('<image:loc>https://marvelroadmap.gravitontva.dev/og-image.jpg?v=20261218</image:loc>'), 'sitemap.xml must expose the versioned social preview image URL');
 check(!sitemapContent.includes('.html</loc>'), 'sitemap.xml should not contain legacy .html URLs');
 const sitemapLastmods = [...sitemapContent.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
 check(sitemapLastmods.length === 4 && sitemapLastmods.every(d => d === expectedSitemapIso), `sitemap.xml <lastmod> dates must all equal ${expectedSitemapIso}`);

@@ -11,7 +11,7 @@
   const STORAGE_KEY_SKIPPED = 'marvel_roadmap_skipped_v1';
   const STORAGE_KEY_RATINGS = 'marvel_roadmap_ratings_v1';
   const STORAGE_KEY_MIGRATED_V2 = 'marvel_roadmap_migrated_v2_284';
-  const ASSET_VERSION = 'v=20261217_1';
+  const ASSET_VERSION = 'v=20261218_1';
 
   // Maps legacy v1 IDs (1-122) to chronological v2 IDs (1-284) so returning users keep 100% of progress
   const LEGACY_ID_MAP = {1:37,2:40,3:43,4:44,5:45,6:46,7:47,8:49,9:50,10:51,11:52,12:54,13:56,14:61,15:62,16:63,17:66,18:67,19:70,20:74,21:80,22:86,23:88,24:91,25:94,26:98,27:99,28:105,29:108,30:115,31:122,32:123,33:125,34:127,35:133,36:134,37:135,38:136,39:139,40:141,41:142,42:143,43:144,44:146,45:148,46:153,47:155,48:157,49:159,50:161,51:166,52:167,53:172,54:174,55:175,56:176,57:180,58:181,59:183,60:186,61:187,62:189,63:191,64:194,65:196,66:198,67:199,68:200,69:210,70:215,71:217,72:219,73:220,74:223,75:224,76:225,77:226,78:228,79:229,80:230,81:231,82:232,83:233,84:235,85:236,86:237,87:238,88:239,89:240,90:242,91:245,92:246,93:247,94:248,95:249,96:250,97:252,98:253,99:254,100:255,101:257,102:258,103:259,104:260,105:261,106:262,107:264,108:265,109:266,110:267,111:268,112:269,113:271,114:273,115:274,116:275,117:277,118:279,119:281,120:282,121:283,122:284};
@@ -99,6 +99,9 @@
 
   const shareBtn = document.getElementById('shareBtn');
   const copyLinkBtn = document.getElementById('copyLinkBtn');
+  const exportProgressBtn = document.getElementById('exportProgressBtn');
+  const importProgressBtn = document.getElementById('importProgressBtn');
+  const importProgressFile = document.getElementById('importProgressFile');
   const resetProgressBtn = document.getElementById('resetProgressBtn');
   const toastContainer = document.getElementById('toastContainer');
 
@@ -206,6 +209,87 @@
       localStorage.setItem(STORAGE_KEY_RATINGS, JSON.stringify(ratingsMap));
     } catch (e) {
       console.warn('Failed to save progress to localStorage:', e);
+    }
+  }
+
+  function exportProgress() {
+    const backup = {
+      schemaVersion: 1,
+      dataVersion: 2,
+      exportedAt: new Date().toISOString(),
+      watched: [...watchedSet],
+      skipped: [...skippedSet],
+      ratings: ratingsMap
+    };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+    const downloadUrl = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = downloadUrl;
+    link.download = `marvel-roadmap-progress-${getLocalTodayIso()}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+    showToast('Progress backup downloaded');
+  }
+
+  async function importProgress(file) {
+    if (!file) return;
+    if (file.size > 1024 * 1024) {
+      showToast('Progress backup is too large to import');
+      return;
+    }
+
+    try {
+      const backup = JSON.parse(await file.text());
+      if (
+        !backup || backup.schemaVersion !== 1 || backup.dataVersion !== 2 ||
+        !Array.isArray(backup.watched) || !Array.isArray(backup.skipped) ||
+        !backup.ratings || typeof backup.ratings !== 'object' || Array.isArray(backup.ratings)
+      ) {
+        throw new Error('Unsupported progress backup format');
+      }
+
+      const knownIds = new Set(items.map(item => item.id));
+      const validIds = values => new Set(values.filter(id => Number.isInteger(id) && knownIds.has(id)));
+      const importedWatched = validIds(backup.watched);
+      const importedSkipped = validIds(backup.skipped);
+      const importedRatings = {};
+
+      for (const [idString, value] of Object.entries(backup.ratings)) {
+        const id = Number(idString);
+        if (Number.isInteger(id) && knownIds.has(id) && Number.isInteger(value) && value >= 1 && value <= 10) {
+          importedRatings[id] = value;
+        }
+      }
+
+      const invalidWatchedIds = [...importedWatched].filter(id => isTitleUnreleased(items.find(item => item.id === id)));
+      invalidWatchedIds.forEach(id => importedWatched.delete(id));
+      importedSkipped.forEach(id => importedWatched.delete(id));
+      for (const idString of Object.keys(importedRatings)) {
+        const id = Number(idString);
+        if (!importedWatched.has(id) || importedSkipped.has(id)) delete importedRatings[idString];
+      }
+
+      if (!window.confirm('Importing this backup will replace the progress currently saved on this domain. Continue?')) {
+        return;
+      }
+
+      watchedSet = importedWatched;
+      skippedSet = importedSkipped;
+      ratingsMap = importedRatings;
+      localStorage.setItem(STORAGE_KEY_MIGRATED_V2, '1');
+      saveStorage();
+      renderTimeline();
+      updateStats();
+      updateContinueButton();
+      updateBottomButton();
+      showToast('Progress backup imported');
+    } catch (e) {
+      console.warn('Failed to import progress backup:', e);
+      showToast('Could not import this progress backup');
+    } finally {
+      if (importProgressFile) importProgressFile.value = '';
     }
   }
 
@@ -1019,9 +1103,14 @@ function getWatchProvidersHtml(item) {
       if (e.target === trailerModal) closeTrailer();
     });
 
-    // Share & Copy Link
+    // Share, copy, and private progress backup
     shareBtn.addEventListener('click', handleShare);
     copyLinkBtn.addEventListener('click', handleCopyLink);
+    if (exportProgressBtn) exportProgressBtn.addEventListener('click', exportProgress);
+    if (importProgressBtn && importProgressFile) {
+      importProgressBtn.addEventListener('click', () => importProgressFile.click());
+      importProgressFile.addEventListener('change', event => importProgress(event.target.files[0]));
+    }
 
     // Reset All Progress
     resetProgressBtn.addEventListener('click', handleResetProgress);
