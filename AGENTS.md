@@ -8,7 +8,7 @@ Welcome! This document provides operating instructions, architectural guidelines
 
 The **Marvel Multiverse Roadmap** is an interactive, zero-dependency release-order Marvel screen tracker across **285** curated Marvel productions (spanning **1944 to 2027**) organized into **7 primary sections**.
 
-- **Production URL**: [https://marvel-multiverse-roadmap.vercel.app/](https://marvel-multiverse-roadmap.vercel.app/)
+- **Production URL**: [https://marvelroadmap.gravitontva.dev/](https://marvelroadmap.gravitontva.dev/)
 - **Repository**: [https://github.com/VaibhavSoni24/Marvel-Roadmap](https://github.com/VaibhavSoni24/Marvel-Roadmap)
 - **Maintainer & Creator**: Vaibhav Soni ([@VaibhavSoni24](https://github.com/VaibhavSoni24))
 

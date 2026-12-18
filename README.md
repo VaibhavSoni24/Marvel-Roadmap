@@ -1,14 +1,14 @@
 # 🎬 Marvel Multiverse Roadmap (1944 - 2027)
 
 [![CI/CD Pipeline](https://github.com/VaibhavSoni24/Marvel-Roadmap/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/VaibhavSoni24/Marvel-Roadmap/actions/workflows/ci-cd.yml)
-[![Vercel Deployment](https://img.shields.io/badge/Deployment-Live-22c55e?style=flat&logo=vercel)](https://marvel-multiverse-roadmap.vercel.app/)
-[![Roadmap](https://img.shields.io/badge/Roadmap-285%20Titles-e50914?style=flat&logo=marvel)](https://marvel-multiverse-roadmap.vercel.app/)
+[![Vercel Deployment](https://img.shields.io/badge/Deployment-Live-22c55e?style=flat&logo=vercel)](https://marvelroadmap.gravitontva.dev/)
+[![Roadmap](https://img.shields.io/badge/Roadmap-285%20Titles-e50914?style=flat&logo=marvel)](https://marvelroadmap.gravitontva.dev/)
 [![Contributors](https://img.shields.io/github/contributors/VaibhavSoni24/Marvel-Roadmap?style=flat&logo=github&color=orange)](CONTRIBUTORS.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
 > **A continuously updated release-order Marvel and Avengers watch roadmap covering 285 curated screen titles (1944-2027) across Core Timeline, Animation, Shorts & Specials, LEGO & Crossovers, Documentaries & Extras, and Legacy & Archive.**
 >
-> 🌐 **Live Application**: [https://marvel-multiverse-roadmap.vercel.app/](https://marvel-multiverse-roadmap.vercel.app/)
+> 🌐 **Live Application**: [https://marvelroadmap.gravitontva.dev/](https://marvelroadmap.gravitontva.dev/)
 >
 > 📚 **Project Wiki & Guides**: [https://github.com/VaibhavSoni24/Marvel-Roadmap/wiki](https://github.com/VaibhavSoni24/Marvel-Roadmap/wiki)
 
@@ -66,6 +66,19 @@
 - **📱 Responsive Multi-Device Architecture**:
   - Engineered for clean presentation across all screen sizes: ultra-compact phones (320px-360px), modern iOS & Android devices (375px-430px), tablets (768px-1024px), up to 4K desktop screens.
   - Features zero horizontal overflow, touch-friendly 33px uniform action buttons, iOS safe-area insets, and aspect-ratio constrained tablet cards.
+
+---
+
+## 🔄 Moving Progress Between Site Addresses
+
+Watch progress and ratings use browser `localStorage`, which is isolated by website origin. The Vercel address and `marvelroadmap.gravitontva.dev` therefore cannot share live browser storage automatically.
+
+To move your existing progress once:
+1. Open the old Vercel address and choose **Export Progress** in the footer. Keep the downloaded JSON backup private.
+2. Open `https://marvelroadmap.gravitontva.dev/`, choose **Import Progress**, and select that backup. Import replaces progress already saved on the custom domain after confirmation.
+3. Confirm watched, skipped, and rated titles are present before setting up a redirect from the old address.
+
+A redirect does not merge storage. After migration, configure it in Vercel under **Project Settings > Domains**: edit the old Vercel hostname and set **Redirect to** to `marvelroadmap.gravitontva.dev`. A standard redirect cannot test whether its destination is healthy or automatically fall back, and both hostnames currently use the same Vercel deployment. Ongoing synchronization between different origins would require a shared backend or account system.
 
 ---
 
@@ -189,7 +202,7 @@ A huge thank you to everyone who has contributed to the Marvel Multiverse Roadma
 - **Vaibhav Soni** ([@VaibhavSoni24](https://github.com/VaibhavSoni24)) - Project Creator & Lead Maintainer (Owner)
 - **Saumya Soni** ([@saumyasoni051203-oss](https://github.com/saumyasoni051203-oss)) - Open-Source Contributor (Trailer Corrections & Header Navigation)
 
-For detailed contribution breakdowns, PR links, and milestones, please see [CONTRIBUTORS.md](CONTRIBUTORS.md) as well as our live [Hall of Supporters & Contributors](https://marvel-multiverse-roadmap.vercel.app/supporters#contributors) page.
+For detailed contribution breakdowns, PR links, and milestones, please see [CONTRIBUTORS.md](CONTRIBUTORS.md) as well as our live [Hall of Supporters & Contributors](https://marvelroadmap.gravitontva.dev/supporters#contributors) page.
 
 ---
 
@@ -217,12 +230,12 @@ For detailed contribution breakdowns, PR links, and milestones, please see [CONT
 
 If this roadmap helped you conquer the Marvel Multiverse, you can support its hosting and ongoing maintenance:
 
-- **☕ Buy Me a Coffee & Direct Transfer**: [https://marvel-multiverse-roadmap.vercel.app/support](https://marvel-multiverse-roadmap.vercel.app/support)
+- **☕ Buy Me a Coffee & Direct Transfer**: [https://marvelroadmap.gravitontva.dev/support](https://marvelroadmap.gravitontva.dev/support)
   - **UPI & QR Code (India - 0% Fee)**: Instant peer-to-peer support via PhonePe, Google Pay, Paytm, or BHIM (`6350366202-r52f@axl`).
   - **Direct Bank Transfer (India & International)**: Direct wire via NEFT/IMPS/RTGS or foreign SWIFT transfer.
-- **🏆 Hall of Supporters**: [https://marvel-multiverse-roadmap.vercel.app/supporters](https://marvel-multiverse-roadmap.vercel.app/supporters)
+- **🏆 Hall of Supporters**: [https://marvelroadmap.gravitontva.dev/supporters](https://marvelroadmap.gravitontva.dev/supporters)
   - Every supporter is recognized on our monthly community Hall of Fame! Email your payment confirmation or transaction ID to `vaibhavsoni280506@gmail.com` to be featured.
-- **🔒 Privacy Policy**: [https://marvel-multiverse-roadmap.vercel.app/privacy-policy](https://marvel-multiverse-roadmap.vercel.app/privacy-policy)
+- **🔒 Privacy Policy**: [https://marvelroadmap.gravitontva.dev/privacy-policy](https://marvelroadmap.gravitontva.dev/privacy-policy)
   - Zero analytics, zero third-party cookies, and strictly client-side localStorage.
 
 ---
