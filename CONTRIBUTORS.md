@@ -27,9 +27,9 @@ All accepted contributors are recognized in this document as well as on our live
 #### Contributions Overview
 - **Core Architecture & Dataset**:
   - Conceived, architected, and built the entire Marvel Multiverse Roadmap web application from scratch using zero-dependency Vanilla HTML5, CSS3, and modern ES6+ JavaScript.
-  - Curated, researched, and verified the 285-title chronological release dataset (`data.json`, `data.js`) spanning 1944 to 2027 across 7 primary sections.
-  - Curated, compressed, and optimized 570 local high-resolution portrait posters and landscape backdrops in WebP format with JPEG fallbacks.
-  - Crafted concise, contextual one-line descriptions for all 285 entries explaining their role across Marvel screen history.
+  - Curated, researched, and verified the 289-title chronological release dataset (`data.json`, `data.js`) spanning 1944 to 2028 across 7 primary sections.
+  - Curated, compressed, and optimized 578 local high-resolution portrait posters and landscape backdrops in WebP format with JPEG fallbacks.
+  - Crafted concise, contextual one-line descriptions for all 289 entries explaining their role across Marvel screen history.
 - **UI & UX Engineering**:
   - Engineered the alternating chronological timeline with central gradient rail, numbered milestone nodes, and dark glassmorphic styling.
   - Engineered the **Section-Scoped Sticky HUD Progress Rail** with live remaining watch time (`LEFT`), daily watch pace calculator (`PACE`), skipped duration tracking (`SKIPPED`), and live percentage progress bar (`DONE`) per section.
@@ -41,7 +41,7 @@ All accepted contributors are recognized in this document as well as on our live
   - Developed section-scoped header "Continue" navigation and dual floating action buttons (bottom-right smooth scroll-to-top and bottom-left dynamic continue card jump with directional travel indicators and top-of-page suppression).
 - **Backend, Telemetry & CI/CD**:
   - Developed the live online presence visitor pulse powered by a lightweight Vercel Serverless heartbeat endpoint (`api/presence.js`).
-  - Created automated Node.js pre-renderer (`scripts/prerender.js`) for full SSR SEO indexation, generating 285 pre-rendered cards, unified OpenGraph/Twitter metadata, visible FAQ accordion, and 285-item Schema.org JSON-LD structured data (`ItemList`, `WebApplication`, `FAQPage`).
+  - Created automated Node.js pre-renderer (`scripts/prerender.js`) for full SSR SEO indexation, generating 289 pre-rendered cards, unified OpenGraph/Twitter metadata, visible FAQ accordion, and 289-item Schema.org JSON-LD structured data (`ItemList`, `WebApplication`, `FAQPage`).
   - Configured GitHub Actions automated CI/CD pipeline (`.github/workflows/ci-cd.yml`) and automated data & SEO integrity test suite (`test/validate-data.js`).
   - Production deployment, custom domain setup, and caching rules on Vercel (`vercel.json`).
 

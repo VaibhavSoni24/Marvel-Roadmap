@@ -1,7 +1,7 @@
 {
   "name": "marvel-multiverse-roadmap",
   "version": "1.0.0",
-  "description": "Free interactive Marvel and Avengers release-order roadmap and watch tracker for 285 movies, series, animation, shorts, specials, and archive titles.",
+  "description": "Free interactive Marvel and Avengers release-order roadmap and watch tracker for 289 movies, series, animation, shorts, specials, and archive titles.",
   "main": "index.html",
   "scripts": {
     "prerender": "node scripts/prerender.js",

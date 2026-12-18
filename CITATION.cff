@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you reference, use, or build upon this roadmap, dataset, or watch-time calculations in your project or academic research, please cite it as below."
-title: "Marvel Multiverse Roadmap and Avengers Watch Order (1944-2027)"
+title: "Marvel Multiverse Roadmap and Avengers Watch Order (1944-2028)"
 authors:
   - family-names: "Soni"
     given-names: "Vaibhav"
     email: "vaibhavsoni280506@gmail.com"
     website: "https://github.com/VaibhavSoni24"
 date-released: "2026-12-18"
-version: "2.1.0"
+version: "2.2.0"
 repository-code: "https://github.com/VaibhavSoni24/Marvel-Roadmap"
 url: "https://marvelroadmap.gravitontva.dev/"
 license: "MIT"
@@ -21,4 +21,4 @@ keywords:
   - "timeline"
   - "responsive-design"
   - "streaming-guide"
-abstract: "An interactive release-order Marvel screen tracker and section-scoped watch-time pace calculator spanning 285 curated titles (1944-2027) across Core Timeline, Animation, Shorts & Specials, LEGO & Crossovers, Documentaries & Extras, and Legacy & Archive."
+abstract: "An interactive release-order Marvel screen tracker and section-scoped watch-time pace calculator spanning 289 curated titles (1944-2028) across Core Timeline, Animation, Shorts & Specials, LEGO & Crossovers, Documentaries & Extras, and Legacy & Archive."

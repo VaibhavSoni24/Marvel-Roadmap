@@ -7,8 +7,8 @@ The standout interactive feature of the **Marvel Multiverse Roadmap** is its min
 ## 🎯 Target Date: Latest Scheduled Release or End of Current Year
 
 The pace estimate uses the latest future release date inside the currently selected section, falling back to the end of the current calendar year when a section has no upcoming titles:
-* **When future releases exist in the active section** (e.g., **All** or **Core Timeline**): **PACE** targets the latest future `release_date` within that section (such as *Avengers: Secret Wars* on `2027-12-17`).
-* **When no releases are upcoming in the active section** (e.g., **Animation**, **Shorts & Specials**, **LEGO & Crossovers**, **Documentaries & Extras**, or **Legacy & Archive**): **PACE** targets **December 31 of the current year** (`YYYY-12-31`), giving you a concrete daily goal to finish that catalog before year-end.
+* **When future releases exist in the active section** (e.g., **All**, **Core Timeline**, or **Animation**): **PACE** targets the latest future `release_date` within that section (such as *Black Panther 3* on `2028-12-15` in **Core Timeline** and **All**, or *Spider-Man: Beyond the Spider-Verse* on `2027-06-18` in **Animation**).
+* **When no releases are upcoming in the active section** (e.g., **Shorts & Specials**, **LEGO & Crossovers**, **Documentaries & Extras**, or **Legacy & Archive**): **PACE** targets **December 31 of the current year** (`YYYY-12-31`), giving you a concrete daily goal to finish that catalog before year-end.
 
 ---
 
