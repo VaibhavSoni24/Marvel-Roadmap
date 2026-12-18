@@ -50,7 +50,7 @@ Before submitting changes, ensure your local changes pass all automated integrit
 # Validate JavaScript syntax
 npm run lint
 
-# Validate all 289 items, media paths, 7 sections, and SEO metadata
+# Validate all 303 items, media paths, 7 sections, and SEO metadata
 npm test
 ```
 
@@ -64,10 +64,10 @@ If you use AI coding assistants (such as Claude Code, Cursor, Antigravity, GitHu
 - Ensure all automated checks (`npm run lint` and `npm test`) pass cleanly before submitting your pull request.
 
 The validation suite checks:
-- JSON structure and sequential ID order (1 to 289).
+- JSON structure and sequential ID order (1 to 303).
 - Section assignment across the 6 content categories (`Core Timeline`, `Animation`, `Shorts & Specials`, `LEGO & Crossovers`, `Documentaries & Extras`, `Legacy & Archive`).
 - Existence of portrait posters (`poster/portrait/*.webp`) and landscape backdrops (`poster/landscape/*.webp`).
-- Format of release dates (`YYYY-MM-DD`), runtime minutes, and an official trailer or title-page link when no trailer has been released.
+- Format of release dates (`YYYY-MM-DD`, `Month YYYY`, `YYYY`, or `Date Not Released Yet` for confirmed undated upcoming titles), runtime minutes, and an official trailer or title-page link when no trailer has been released.
 - SEO assets (`sitemap.xml`, `robots.txt`, `og-image.jpg`).
 
 ---

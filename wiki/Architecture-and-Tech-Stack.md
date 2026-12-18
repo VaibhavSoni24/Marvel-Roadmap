@@ -42,12 +42,12 @@ Instead of heavyweight frontend frameworks (React, Next.js, Vue) that ship megab
 
 ## 2. Static Pre-Rendering Pipeline (`scripts/prerender.js`)
 
-To ensure search engines (Googlebot, Bing) and non-JavaScript clients can immediately parse all 289 title cards:
+To ensure search engines (Googlebot, Bing) and non-JavaScript clients can immediately parse all 303 title cards:
 * **Build Step**: `npm run prerender` executes `node scripts/prerender.js`.
 * **Output**:
-  * Injects all 289 fully formed `<li class="timeline-item">` elements directly into `index.html` for search crawlability while `Core Timeline` (120 titles) loads as the active default view in client JavaScript.
-  * Computes initial `Core Timeline` HUD values (`LEFT`, `PACE`) for instant first-paint display (targeting the section's latest upcoming release or December 31 of the current year when none exist).
-  * Injects 289-item Schema.org `ItemList`, `WebApplication`, and `FAQPage` JSON-LD structured data.
+  * Injects all 303 fully formed `<li class="timeline-item">` elements directly into `index.html` for search crawlability while `Core Timeline` (125 titles) loads as the active default view in client JavaScript.
+  * Computes initial `Core Timeline` HUD values (`LEFT`, `PACE`) for instant first-paint display (targeting the section's next upcoming dated movie or December 31 of the current year when none exist).
+  * Injects 303-item Schema.org `ItemList`, `WebApplication`, and `FAQPage` JSON-LD structured data.
 
 ---
 
@@ -95,7 +95,7 @@ The online presence indicator at the top right displays active visitors without 
 Every pull request and push to `main` executes GitHub Actions (`.github/workflows/ci-cd.yml`):
 * `npm run lint`: Verifies syntax across all JS files via `node --check`.
 * `npm test`: Executes `test/validate-data.js`:
-  * Validates sequential dataset integrity (1 to 289) across the 6 content categories.
-  * Asserts all 578 portrait and landscape WebP images (plus JPEG fallbacks) exist on disk.
+  * Validates sequential dataset integrity (1 to 303) across the 6 content categories.
+  * Asserts all 606 portrait and landscape WebP images (plus JPEG fallbacks) exist on disk.
   * Asserts all community documents (`README.md`, `CONTRIBUTING.md`, `CONTRIBUTORS.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CITATION.cff`) exist.
   * Enforces strict default section (`Core Timeline`), minimalist Sticky HUD, end-of-year pace calculation, asset cache versions, and zero prohibited dashes across all source, data, and `wiki/*.md` files.

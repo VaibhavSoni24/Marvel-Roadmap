@@ -4,11 +4,11 @@ The standout interactive feature of the **Marvel Multiverse Roadmap** is its min
 
 ---
 
-## 🎯 Target Date: Latest Scheduled Release or End of Current Year
+## 🎯 Target Date: Next Upcoming Dated Movie or End of Current Year
 
-The pace estimate uses the latest future movie release date (`type: 'movie'`) inside the currently selected section, falling back to December 31 of the current calendar year when a section has no upcoming movies:
-* **When future movies exist in the active section** (e.g., **All**, **Core Timeline**, or **Animation**): **PACE** targets the latest future movie `release_date` within that section (such as *Black Panther 3* on `2028-12-15` in **Core Timeline** and **All**, or *Spider-Man: Beyond the Spider-Verse* on `2027-06-18` in **Animation**).
-* **When no upcoming movies are scheduled in the active section** (e.g., **Shorts & Specials**, **LEGO & Crossovers**, **Documentaries & Extras**, or **Legacy & Archive**): **PACE** targets **December 31 of the current year** (`YYYY-12-31`, such as `2026-12-31` in 2026 and `2027-12-31` automatically in 2027), giving you a concrete daily goal to finish that catalog before year-end.
+The pace estimate uses the next upcoming dated theatrical movie (`type: 'movie'` with exact `YYYY-MM-DD > today`, ignoring undated TBA entries and TV series) inside the currently selected section, falling back to December 31 of the current calendar year when a section has no upcoming dated movies:
+* **When future dated movies exist in the active section** (e.g., **All**, **Core Timeline**, or **Animation**): **PACE** targets the next scheduled movie `release_date` within that section (*Avengers: Secret Wars* on `2027-12-17` in **Core Timeline**, and *Spider-Man: Beyond the Spider-Verse* on `2027-06-18` in **Animation** and **All**).
+* **When no upcoming dated movies are scheduled in the active section** (e.g., **Shorts & Specials**, **LEGO & Crossovers**, **Documentaries & Extras**, or **Legacy & Archive**): **PACE** targets **December 31 of the current year** (`YYYY-12-31`, such as `2026-12-31` in 2026 and `2027-12-31` automatically in 2027), giving you a concrete daily goal to finish that catalog before year-end.
 
 ---
 
@@ -22,7 +22,7 @@ $$\text{Remaining Minutes} = \sum_{i \notin \text{Watched} \cup \text{Skipped}} 
 The remaining watch time is displayed in hours and minutes (e.g. `430h 24m`).
 
 ### 2. Daily Watch Pace (`PACE`)
-The daily viewing commitment required to finish by the active section's target date (latest upcoming release date, or December 31 of the current year if none are scheduled):
+The daily viewing commitment required to finish by the active section's target date (next upcoming dated movie, or December 31 of the current year if none are scheduled):
 
 $$\text{Days Remaining} = \max\left(1, \left\lceil \frac{\text{Target Date} - \text{Current Date}}{86,400,000 \text{ ms}} \right\rceil\right)$$
 
@@ -40,7 +40,7 @@ Not every fan wants or has time to rewatch all 16 seasons of the Defenders saga 
 ### 4. Re-release & Extended Cut Watch-Time Rule
 For theatrical re-releases or extended cuts of movies already in the roadmap (such as *Avengers: Endgame Encore* and *Spider-Man: (Brand New) Brand New Day*):
 * `runtime_mins` and `watch_time` record **only** the newly added footage (`0h 06m` for Encore, `0h 10m` for `(Brand New) Brand New Day`), preventing marathoners from double-counting the original film.
-* Upcoming titles whose `watchable_from_date` (or `release_date` when unset) is in the future are locked from **Watched** status. For a verified earlier territory opening, the watchable date can precede the displayed release date; *Avengers: Doomsday* opened in China on December 16, 2026, before its listed December 18 date.
+* Upcoming titles whose `watchable_from_date` (or `release_date` when unset) is in the future, or whose release date is a season window / `Date Not Released Yet`, are locked from **Watched** status. For a verified earlier territory opening, the watchable date can precede the displayed release date; *Avengers: Doomsday* opened in China on December 16, 2026, before its listed December 18 date.
 
 ### 5. Progress Percentage (`DONE`)
 Calculated dynamically against the total count $N_{\text{section}}$ of the active section (e.g. `285` in **All**, `117` in **Core Timeline**, `80` in **Animation**, `34` in **Shorts & Specials**, `8` in **LEGO & Crossovers**, `9` in **Documentaries & Extras**, `37` in **Legacy & Archive**):

@@ -6,7 +6,7 @@ Welcome! This document provides operating instructions, architectural guidelines
 
 ## 🧭 Project Overview
 
-The **Marvel Multiverse Roadmap** is an interactive, zero-dependency release-order Marvel screen tracker across **289** curated Marvel productions (spanning **1944 to 2028**) organized into **7 primary sections**.
+The **Marvel Multiverse Roadmap** is an interactive, zero-dependency release-order Marvel screen tracker across **303** curated Marvel productions (spanning **1944 to the present, plus confirmed 2027-2029 & TBA announcements**) organized into **7 primary sections**.
 
 - **Production URL**: [https://marvelroadmap.gravitontva.dev/](https://marvelroadmap.gravitontva.dev/)
 - **Repository**: [https://github.com/VaibhavSoni24/Marvel-Roadmap](https://github.com/VaibhavSoni24/Marvel-Roadmap)
@@ -23,7 +23,7 @@ This project deliberately avoids heavyweight frameworks (React, Next.js, Vue, Ta
 | **Frontend Layout** | Semantic HTML5 | Pre-rendered SSR for instant crawlability and zero-JS accessibility |
 | **Styling** | Vanilla CSS3 | Custom dark glassmorphic design, CSS variables, responsive timeline rail |
 | **Interactivity** | Vanilla ES6+ | State management, LocalStorage synchronization (with legacy v1 ID migration), section-scoped HUD pace calculator |
-| **Dataset** | JSON / JS | 289 curated titles across 7 sections in `data/data.json` and mirrored in `data/data.js` |
+| **Dataset** | JSON / JS | 303 curated titles across 7 sections in `data/data.json` and mirrored in `data/data.js` |
 | **SSR Pre-Renderer** | Node.js | `scripts/prerender.js` generates static cards, SEO tags, and JSON-LD |
 | **Telemetry** | Vercel Serverless | Lightweight presence heartbeat endpoint (`api/presence.js`) |
 | **CI/CD** | GitHub Actions | Automated linting, test suite, Vercel deployment, and production smoke tests |
@@ -42,8 +42,8 @@ Marvel Roadmap/
 ├── assets/                    # Static branding, vector icons, provider badges & payment assets
 │   └── providers/             # High-resolution vector badges for streaming platforms
 ├── data/
-│   ├── data.js                # JavaScript dataset of all 289 Marvel titles
-data.json               # JSON export of the 289-title roadmap dataset
+│   ├── data.js                # JavaScript dataset of all 303 Marvel titles
+│   └── data.json              # JSON export of the 303-title roadmap dataset
 ├── pages/
 │   ├── privacy-policy.html    # Zero-tracking privacy and data policy documentation
 │   ├── support.html           # Dedicated Buy Me a Coffee & direct transfer page
@@ -115,9 +115,9 @@ npm start
 - Every entry's `category` must belong to one of the 6 content sections: `Core Timeline`, `Animation`, `Shorts & Specials`, `LEGO & Crossovers`, `Documentaries & Extras`, or `Legacy & Archive` (all 6 combine in the 7th view, `All - Complete Catalogue`).
 - After modifying either dataset file, always execute `npm test` so that `scripts/prerender.js` rebuilds `index.html`.
 - Every title includes a `watch_providers` array (e.g. `['hotstar', 'prime']`) and Amazon Associates tag `vaibhavson083-21` for streaming affiliate monetization.
-- **Section-Scoped Tracking & Default View**: `Core Timeline` (120 titles) is the active default section on load. Switching between the 7 sections dynamically scopes the minimalist Sticky HUD (`LEFT`, `PACE`, `SKIPPED`, `DONE`, with no section capsule pill), `Continue`, and `Go to Bottom` calculations exclusively to the active section. `PACE` targets the latest upcoming movie (`type: 'movie'`) `release_date` within the active section, or falls back to December 31 of the current year when the section has no upcoming movies.
+- **Section-Scoped Tracking & Default View**: `Core Timeline` (125 titles) is the active default section on load. Switching between the 7 sections dynamically scopes the minimalist Sticky HUD (`LEFT`, `PACE`, `SKIPPED`, `DONE`, with no section capsule pill), `Continue`, and `Go to Bottom` calculations exclusively to the active section. `PACE` targets the next upcoming dated movie (`type: 'movie'` with exact `YYYY-MM-DD > today`, ignoring undated TBA entries) within the active section, or falls back to December 31 of the current year when the section has no upcoming dated movies.
 - **Re-release / Extended Cut Movie Card Rule**: Whenever adding or updating a theatrical re-release or extended cut of a movie already present in the roadmap (such as *Avengers: Endgame Encore* or *Spider-Man: (Brand New) Brand New Day*), `runtime_mins` and `watch_time` **MUST** count only the duration of the newly added scenes (extended sequences, mid-credits, and post-credits stingers) rather than re-counting the original film's full runtime. The `description` must neutrally state that the card is a re-release / extended cut and summarize the extra minutes and added scenes (never use imperative commands like "Watch only").
-- **Unreleased Lock Policy**: Titles whose `watchable_from_date` (or `release_date` when no earlier date is recorded) is after the current local date are automatically locked from being marked as watched in both SSR pre-rendering and runtime JS (`isTitleUnreleased`). Keep the displayed `release_date` accurate, record an earlier `watchable_from_date` only when a verified territory release warrants it, and update `LAST_UPDATED_ISO` / `LAST_UPDATED_DISPLAY` in `scripts/prerender.js` whenever updating the dataset.
+- **Unreleased Lock Policy**: Titles whose `watchable_from_date` (or `release_date` when no earlier date is recorded) is after the current local date or uses an unconfirmed/non-exact release window (`Month YYYY`, `YYYY`, or `Date Not Released Yet`) are automatically locked from being marked as watched in both SSR pre-rendering and runtime JS (`isTitleUnreleased`). Keep the displayed `release_date` accurate, record an earlier `watchable_from_date` only when a verified territory release warrants it, and update `LAST_UPDATED_ISO` / `LAST_UPDATED_DISPLAY` in `scripts/prerender.js` whenever updating the dataset.
 
 ### 3. Clean URLs & Routing
 - Never link to `.html` in internal hrefs or sitemaps. Use clean URLs:
@@ -148,6 +148,6 @@ npm start
 
 Before pushing or completing any turn:
 - [ ] Run `npm run lint` - 0 errors allowed.
-- [ ] Run `npm test` - validates 289 titles, 578 WebP media files, 7 primary sections, clean URLs, JSON-LD schema, and zero em-dash policy.
+- [ ] Run `npm test` - validates 303 titles, 606 WebP media files, 7 primary sections, clean URLs, JSON-LD schema, and zero em-dash policy.
 - [ ] Verify `git diff --exit-code` - ensure no unintended drift or uncommitted pre-render outputs.
 - [ ] Push to `main` and verify that the GitHub Actions CI/CD workflow passes all quality checks, Vercel deployment, and live production smoke tests.
