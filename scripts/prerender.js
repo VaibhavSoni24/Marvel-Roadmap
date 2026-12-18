@@ -40,9 +40,10 @@ const hudHoursFormatted = `${totalHours}h ${totalMins.toString().padStart(2, '0'
 
 const LAST_UPDATED_ISO = '2026-12-18';
 const LAST_UPDATED_DISPLAY = '18|12|2026';
+const ASSET_VERSION = 'v=20261218_3';
 
 const latestUpcomingReleaseDate = activeInitialItems.reduce((latestDate, item) => {
-  if (item.release_date > LAST_UPDATED_ISO && (!latestDate || item.release_date > latestDate)) {
+  if (item.type === 'movie' && item.release_date > LAST_UPDATED_ISO && (!latestDate || item.release_date > latestDate)) {
     return item.release_date;
   }
   return latestDate;
@@ -179,8 +180,8 @@ const cardsHtml = items.map((item, index) => {
             <div class="card-media">
               <img 
                 class="card-poster-img"
-                src="${item.poster_portrait}" 
-                onerror="this.onerror=null; this.src='${item.poster_portrait_fallback || 'poster/portrait/' + item.id + '.jpg'}'"
+                src="${item.poster_portrait}?${ASSET_VERSION}" 
+                onerror="this.onerror=null; this.src='${item.poster_portrait_fallback || 'poster/portrait/' + item.id + '.jpg'}?${ASSET_VERSION}'"
                 alt="${item.title} (${item.year}) poster" 
                 loading="lazy" 
                 width="145" 
@@ -249,7 +250,7 @@ const faqs = [
   },
   {
     q: 'Do watch-time calculations, Pace, Continue, and Go to Bottom adapt per section?',
-    a: 'Yes. Selecting any section recalculates the Sticky HUD (LEFT, PACE, SKIPPED, DONE, and progress bar) as well as Continue and Go to Bottom strictly for that section in real time. Sections with an upcoming scheduled release (such as All, Core Timeline, and Animation) calculate daily PACE against that future release date; sections without an upcoming scheduled release calculate PACE against December 31 of the current year.'
+    a: 'Yes. Selecting any section recalculates the Sticky HUD (LEFT, PACE, SKIPPED, DONE, and progress bar) as well as Continue and Go to Bottom strictly for that section in real time. Each section calculates daily PACE against the latest upcoming movie in that section (All and Core Timeline target Black Panther 3; Animation targets Spider-Man: Beyond the Spider-Verse); sections without an upcoming movie calculate PACE against December 31 of the current year.'
   },
   {
     q: 'What is the best Marvel and Avengers watch order?',
@@ -410,8 +411,8 @@ html = html.replace(
 
 // Style & Script cache busters
 html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=11');
-html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=12');
-html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=14');
+html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=13');
+html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=15');
 
 // Structured data replacement
 const structuredDataJson = JSON.stringify(structuredData, null, 2);
