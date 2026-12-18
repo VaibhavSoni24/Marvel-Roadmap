@@ -363,6 +363,8 @@ const supportPath = path.resolve(__dirname, '../pages/support.html');
 check(fs.existsSync(supportPath), 'support.html must exist');
 if (fs.existsSync(supportPath)) {
   const supportHtml = fs.readFileSync(supportPath, 'utf8');
+  check(/all 285\s+Marvel screen productions/.test(supportHtml), 'support.html must state the roadmap contains 285 Marvel screen productions');
+  check(!/all 284\s+Marvel screen productions/.test(supportHtml), 'support.html must not show the stale 284-title count');
   check(supportHtml.includes('6350366202-r52f@axl'), 'support.html missing UPI ID');
   check(supportHtml.includes('43330823145'), 'support.html missing Account Number');
   check(supportHtml.includes('SBIN0015336'), 'support.html missing IFSC Code');
@@ -383,6 +385,8 @@ const supportersPath = path.resolve(__dirname, '../pages/supporters.html');
 check(fs.existsSync(supportersPath), 'supporters.html must exist');
 if (fs.existsSync(supportersPath)) {
   const supportersHtml = fs.readFileSync(supportersPath, 'utf8');
+  check(/curating 285 Marvel screen productions/.test(supportersHtml), 'supporters.html must state the roadmap contains 285 Marvel screen productions');
+  check(!/curating 284 Marvel screen productions/.test(supportersHtml), 'supporters.html must not show the stale 284-title count');
   check(supportersHtml.includes('Saumya Soni'), 'supporters.html missing Saumya Soni');
   check(supportersHtml.includes('https://github.com/saumyasoni051203-oss'), 'supporters.html missing correct GitHub URL for Saumya Soni');
   check(supportersHtml.includes('contributor-avatar-img'), 'supporters.html missing contributor avatar image');
