@@ -415,7 +415,7 @@ html = html.replace(
 );
 
 // Style & Script cache busters
-html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=12');
+html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=13');
 html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=14');
 html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=18');
 

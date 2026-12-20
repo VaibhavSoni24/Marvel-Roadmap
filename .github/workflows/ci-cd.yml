@@ -134,8 +134,8 @@ jobs:
             echo "::error::Production HUD total count does not match Core Timeline (125)!"
             exit 1
           }
-          echo "$PROD_HTML" | grep -F 'href="style/style.css?v=12"' > /dev/null || {
-            echo "::error::Production homepage missing style.css?v=12!"
+          echo "$PROD_HTML" | grep -F 'href="style/style.css?v=13"' > /dev/null || {
+            echo "::error::Production homepage missing style.css?v=13!"
             exit 1
           }
           echo "$PROD_HTML" | grep -F 'src="data/data.js?v=14"' > /dev/null || {
@@ -248,8 +248,8 @@ jobs:
             echo "::error::Production /support missing script tag for /scripts/support.js!"
             exit 1
           }
-          echo "$SUPPORT_HTML" | grep -F 'href="/style/style.css?v=12"' > /dev/null || {
-            echo "::error::Production /support missing style.css?v=12!"
+          echo "$SUPPORT_HTML" | grep -F 'href="/style/style.css?v=13"' > /dev/null || {
+            echo "::error::Production /support missing style.css?v=13!"
             exit 1
           }
 
@@ -266,8 +266,8 @@ jobs:
             echo "::error::Production /supporters missing script tag for /scripts/supporters.js!"
             exit 1
           }
-          echo "$SUPPORTERS_HTML" | grep -F 'href="/style/style.css?v=12"' > /dev/null || {
-            echo "::error::Production /supporters missing style.css?v=12!"
+          echo "$SUPPORTERS_HTML" | grep -F 'href="/style/style.css?v=13"' > /dev/null || {
+            echo "::error::Production /supporters missing style.css?v=13!"
             exit 1
           }
 
@@ -292,8 +292,8 @@ jobs:
             echo "::error::Production /privacy-policy missing v2 migration key disclosure!"
             exit 1
           }
-          echo "$PRIVACY_HTML" | grep -F 'href="/style/style.css?v=12"' > /dev/null || {
-            echo "::error::Production /privacy-policy missing style.css?v=12!"
+          echo "$PRIVACY_HTML" | grep -F 'href="/style/style.css?v=13"' > /dev/null || {
+            echo "::error::Production /privacy-policy missing style.css?v=13!"
             exit 1
           }
 
