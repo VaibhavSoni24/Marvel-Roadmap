@@ -59,7 +59,7 @@
 - **🔒 Unreleased Title Lock & Re-release Watch-Time Rule**:
   - Upcoming releases whose `watchable_from_date` (or `release_date` when unset) has not arrived, or whose release date is a season window / `Date Not Released Yet`, are locked from watched status. Verified earlier territory openings can unlock watching without changing the displayed release date.
   - Theatrical re-releases and extended cuts (e.g., *Avengers: Endgame Encore*, *Spider-Man: (Brand New) Brand New Day*) track only the duration of newly added scenes and post-credits stingers so total watch time is never double-counted.
-- **🕒 Live Upcoming Countdown Capsule & Overlay Card**: Top-center header capsule displays a second-by-second countdown to the next upcoming dated release (such as *Avengers: Secret Wars*), smoothly morphing on hover/tap into an expanded overlay card with a 50%-opacity landscape backdrop, `UPCOMING` status badge, live countdown timer + progress bar, concise synopsis, and a dynamic Trailer or Official Website action button.
+- **🕒 Live Upcoming Countdown Capsule & Overlay Card**: Top-center header capsule displays a second-by-second countdown to the next upcoming dated release (such as *Avengers: Secret Wars*), smoothly morphing on hover/tap into an expanded overlay card with a 50%-opacity landscape backdrop, `UPCOMING` status badge, live countdown timer, concise synopsis, and a dynamic Trailer or Official Website action button.
 - **🕒 Transparent Last Updated Stamp**: Header and footer pills display the exact dataset update date (`DD|MM|YYYY`).
 - **🎨 Dynamic Ambient Landscape Backdrop**:
   - Full-screen high-definition backdrop automatically transitions as you scroll or hover over movie cards.

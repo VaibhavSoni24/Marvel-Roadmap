@@ -357,7 +357,7 @@ body {
   position: absolute;
   inset: 0;
   z-index: 2;
-  padding: 16px 20px 20px;
+  padding: 18px 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -525,24 +525,6 @@ body {
 .upcoming-card-cta:hover {
   transform: translateY(-1px);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-}
-
-.upcoming-card-progress-track {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 6px;
-  z-index: 3;
-  background: rgba(255, 255, 255, 0.16);
-}
-
-.upcoming-card-progress-fill {
-  height: 100%;
-  width: 2%;
-  background: linear-gradient(90deg, #10b981 0%, #84cc16 55%, #bef264 100%);
-  box-shadow: 0 0 12px rgba(132, 204, 22, 0.75);
-  transition: width 0.8s linear;
 }
 
 .journey-back-btn {

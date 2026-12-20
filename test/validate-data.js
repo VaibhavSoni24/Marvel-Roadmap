@@ -163,10 +163,10 @@ check(indexHtml.includes('href="/assets/icon.svg?v=2"') && indexHtml.includes('h
 check(!indexHtml.includes("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23e50914'"), 'index.html must not contain legacy red M favicon');
 
 check(indexHtml.includes('<title>Marvel Multiverse Roadmap | MCU Watch Order &amp; Tracker</title>'), 'index.html missing targeted consistent SEO <title>');
-check(indexHtml.includes('href="style/style.css?v=13"'), 'index.html must use style/style.css?v=13');
+check(indexHtml.includes('href="style/style.css?v=14"'), 'index.html must use style/style.css?v=14');
 check(indexHtml.includes('src="data/data.js?v=14"'), 'index.html must use data/data.js?v=14');
-check(indexHtml.includes('src="scripts/app.js?v=18"'), 'index.html must use scripts/app.js?v=18');
-check(indexHtml.includes('id="upcomingCountdownShell"') && indexHtml.includes('id="upcomingStatusBadge"') && indexHtml.includes('id="upcomingCardProgressFill"'), 'index.html missing top-center upcoming countdown overlay card markup');
+check(indexHtml.includes('src="scripts/app.js?v=19"'), 'index.html must use scripts/app.js?v=19');
+check(indexHtml.includes('id="upcomingCountdownShell"') && indexHtml.includes('id="upcomingStatusBadge"') && !indexHtml.includes('upcoming-card-progress-track'), 'index.html top-center upcoming countdown card must not contain a countdown progress bar');
 const ciWorkflowPath = path.resolve(__dirname, '../.github/workflows/ci-cd.yml');
 const ciWorkflow = fs.readFileSync(ciWorkflowPath, 'utf8');
 check(ciWorkflow.includes('Marvel Multiverse Roadmap | MCU Watch Order &amp; Tracker'), 'CI production smoke test title must match the generated homepage title');
@@ -478,7 +478,7 @@ if (fs.existsSync(supportPath)) {
   const supportUpdateDates = [...supportHtml.matchAll(/class="last-updated-date">([^<]+)</g)].map(match => match[1]);
   check(supportUpdateDates.length === 2, 'support.html must show Last Updated in both header and footer');
   check(supportUpdateDates.every(date => date === homepageUpdateDates[0]), 'support.html Last Updated dates must match the homepage');
-  check(supportHtml.includes('href="/style/style.css?v=13"'), 'support.html must use /style/style.css?v=13');
+  check(supportHtml.includes('href="/style/style.css?v=14"'), 'support.html must use /style/style.css?v=14');
   check(supportHtml.includes('"@type": "BreadcrumbList"') || supportHtml.includes('"@type":"BreadcrumbList"'), 'support.html missing BreadcrumbList JSON-LD');
 }
 
@@ -503,7 +503,7 @@ if (fs.existsSync(supportersPath)) {
   const supportersUpdateDates = [...supportersHtml.matchAll(/class="last-updated-date">([^<]+)</g)].map(match => match[1]);
   check(supportersUpdateDates.length === 2, 'supporters.html must show Last Updated in both header and footer');
   check(supportersUpdateDates.every(date => date === homepageUpdateDates[0]), 'supporters.html Last Updated dates must match the homepage');
-  check(supportersHtml.includes('href="/style/style.css?v=13"'), 'supporters.html must use /style/style.css?v=13');
+  check(supportersHtml.includes('href="/style/style.css?v=14"'), 'supporters.html must use /style/style.css?v=14');
   check(supportersHtml.includes('"@type": "BreadcrumbList"') || supportersHtml.includes('"@type":"BreadcrumbList"'), 'supporters.html missing BreadcrumbList JSON-LD');
 }
 
@@ -519,7 +519,7 @@ if (fs.existsSync(privacyPolicyPath)) {
   const privacyUpdateDates = [...privacyHtml.matchAll(/class="last-updated-date">([^<]+)</g)].map(match => match[1]);
   check(privacyUpdateDates.length === 2, 'privacy-policy.html must show Last Updated in both header and footer');
   check(privacyUpdateDates.every(date => date === homepageUpdateDates[0]), 'privacy-policy.html Last Updated dates must match the homepage');
-  check(privacyHtml.includes('href="/style/style.css?v=13"'), 'privacy-policy.html must use /style/style.css?v=13');
+  check(privacyHtml.includes('href="/style/style.css?v=14"'), 'privacy-policy.html must use /style/style.css?v=14');
   check(privacyHtml.includes('marvel_roadmap_migrated_v2_284'), 'privacy-policy.html must document marvel_roadmap_migrated_v2_284 storage key');
   check(privacyHtml.includes('separated by website origin') && privacyHtml.includes('Export Progress') && privacyHtml.includes('Import Progress'), 'privacy-policy.html must explain origin-specific storage and progress transfer');
   check(privacyHtml.includes('"@type": "BreadcrumbList"') || privacyHtml.includes('"@type":"BreadcrumbList"'), 'privacy-policy.html missing BreadcrumbList JSON-LD');

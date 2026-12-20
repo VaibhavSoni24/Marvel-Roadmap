@@ -125,7 +125,6 @@
   const upcomingCardTitle = document.getElementById('upcomingCardTitle');
   const upcomingCardDesc = document.getElementById('upcomingCardDesc');
   const upcomingCardActionSlot = document.getElementById('upcomingCardActionSlot');
-  const upcomingCardProgressFill = document.getElementById('upcomingCardProgressFill');
   const cdDays = document.getElementById('cdDays');
   const cdHours = document.getElementById('cdHours');
   const cdMins = document.getElementById('cdMins');
@@ -1490,14 +1489,7 @@ function getWatchProvidersHtml(item) {
     if (!targetItem) return null;
 
     const targetMs = new Date(`${targetItem.release_date}T00:00:00`).getTime();
-    const prevItem = scope
-      .filter(it => /^\d{4}-\d{2}-\d{2}$/.test(it.release_date) && it.release_date <= today)
-      .sort((a, b) => b.release_date.localeCompare(a.release_date))[0];
-    const startMs = prevItem
-      ? new Date(`${prevItem.release_date}T00:00:00`).getTime()
-      : (targetMs - 365 * 86400000);
-
-    return { item: targetItem, targetMs, startMs };
+    return { item: targetItem, targetMs };
   }
 
   function tickUpcomingCountdown() {
@@ -1524,12 +1516,6 @@ function getWatchProvidersHtml(item) {
     if (cdSecs) cdSecs.textContent = pad2(secs);
     if (upcomingCompactTimer) {
       upcomingCompactTimer.textContent = `${days}d ${pad2(hours)}h ${pad2(mins)}m ${pad2(secs)}s`;
-    }
-
-    if (upcomingCardProgressFill) {
-      const spanMs = Math.max(1, activeCountdownData.targetMs - activeCountdownData.startMs);
-      const elapsedPct = Math.max(2, Math.min(100, ((now - activeCountdownData.startMs) / spanMs) * 100));
-      upcomingCardProgressFill.style.width = `${elapsedPct.toFixed(2)}%`;
     }
   }
 

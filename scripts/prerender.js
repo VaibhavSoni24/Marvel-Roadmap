@@ -415,9 +415,9 @@ html = html.replace(
 );
 
 // Style & Script cache busters
-html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=13');
+html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=14');
 html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=14');
-html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=18');
+html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=19');
 
 // Structured data replacement
 const structuredDataJson = JSON.stringify(structuredData, null, 2);
@@ -475,10 +475,6 @@ const upcomingCountdownItem = activeInitialItems.reduce((nextItem, it) => {
 
 if (upcomingCountdownItem) {
   const escapeHtml = str => String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const prevDatedItem = activeInitialItems
-    .filter(it => /^\d{4}-\d{2}-\d{2}$/.test(it.release_date) && it.release_date <= LAST_UPDATED_ISO)
-    .sort((a, b) => b.release_date.localeCompare(a.release_date))[0];
-  const prevMs = prevDatedItem ? new Date(`${prevDatedItem.release_date}T00:00:00`).getTime() : refDate.getTime() - 180 * 86400000;
   const targetMs = new Date(`${upcomingCountdownItem.release_date}T00:00:00`).getTime();
   const remMs = Math.max(0, targetMs - refDate.getTime());
   const d = Math.floor(remMs / 86400000);
@@ -486,7 +482,6 @@ if (upcomingCountdownItem) {
   const m = Math.floor((remMs % 3600000) / 60000);
   const s = Math.floor((remMs % 60000) / 1000);
   const pad2 = n => String(n).padStart(2, '0');
-  const pct = targetMs > prevMs ? Math.max(2, Math.min(100, ((refDate.getTime() - prevMs) / (targetMs - prevMs)) * 100)) : 2;
   const typeLabel = upcomingCountdownItem.type === 'series' ? 'NEXT UPCOMING SERIES' : 'NEXT UPCOMING MOVIE';
   const safeTitle = escapeHtml(upcomingCountdownItem.title);
   const safeDesc = escapeHtml(upcomingCountdownItem.description);
@@ -531,9 +526,6 @@ if (upcomingCountdownItem) {
                   ${ctaHtml}
                 </div>
               </div>
-            </div>
-            <div class="upcoming-card-progress-track" aria-hidden="true">
-              <div class="upcoming-card-progress-fill" id="upcomingCardProgressFill" style="width: ${pct.toFixed(2)}%;"></div>
             </div>
           </div>
         </div>
