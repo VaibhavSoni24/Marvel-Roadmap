@@ -38,8 +38,8 @@ const totalHours = Math.floor(totalRuntimeMins / 60);
 const totalMins = totalRuntimeMins % 60;
 const hudHoursFormatted = `${totalHours}h ${totalMins.toString().padStart(2, '0')}m`;
 
-const LAST_UPDATED_ISO = '2026-12-18';
-const LAST_UPDATED_DISPLAY = '18|12|2026';
+const LAST_UPDATED_ISO = '2026-12-20';
+const LAST_UPDATED_DISPLAY = '20|12|2026';
 const ASSET_VERSION = 'v=20261218_5';
 
 const nextUpcomingMovieDate = activeInitialItems.reduce((nextDate, item) => {
@@ -415,9 +415,9 @@ html = html.replace(
 );
 
 // Style & Script cache busters
-html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=11');
+html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=12');
 html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=14');
-html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=17');
+html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=18');
 
 // Structured data replacement
 const structuredDataJson = JSON.stringify(structuredData, null, 2);
@@ -464,6 +464,82 @@ sectionCountReplacements.forEach(([secKey, cnt]) => {
     `$1(${cnt})$2`
   );
 });
+
+// Update top-center live upcoming countdown overlay card from dataset
+const upcomingCountdownItem = activeInitialItems.reduce((nextItem, it) => {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(it.release_date) && it.release_date > LAST_UPDATED_ISO) {
+    if (!nextItem || it.release_date < nextItem.release_date) return it;
+  }
+  return nextItem;
+}, null) || items.find(it => /^\d{4}-\d{2}-\d{2}$/.test(it.release_date) && it.release_date > LAST_UPDATED_ISO);
+
+if (upcomingCountdownItem) {
+  const escapeHtml = str => String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const prevDatedItem = activeInitialItems
+    .filter(it => /^\d{4}-\d{2}-\d{2}$/.test(it.release_date) && it.release_date <= LAST_UPDATED_ISO)
+    .sort((a, b) => b.release_date.localeCompare(a.release_date))[0];
+  const prevMs = prevDatedItem ? new Date(`${prevDatedItem.release_date}T00:00:00`).getTime() : refDate.getTime() - 180 * 86400000;
+  const targetMs = new Date(`${upcomingCountdownItem.release_date}T00:00:00`).getTime();
+  const remMs = Math.max(0, targetMs - refDate.getTime());
+  const d = Math.floor(remMs / 86400000);
+  const h = Math.floor((remMs % 86400000) / 3600000);
+  const m = Math.floor((remMs % 3600000) / 60000);
+  const s = Math.floor((remMs % 60000) / 1000);
+  const pad2 = n => String(n).padStart(2, '0');
+  const pct = targetMs > prevMs ? Math.max(2, Math.min(100, ((refDate.getTime() - prevMs) / (targetMs - prevMs)) * 100)) : 2;
+  const typeLabel = upcomingCountdownItem.type === 'series' ? 'NEXT UPCOMING SERIES' : 'NEXT UPCOMING MOVIE';
+  const safeTitle = escapeHtml(upcomingCountdownItem.title);
+  const safeDesc = escapeHtml(upcomingCountdownItem.description);
+  const bgUrl = `${upcomingCountdownItem.poster_landscape}?${ASSET_VERSION}`;
+  const ctaHtml = upcomingCountdownItem.trailer
+    ? `<button type="button" class="upcoming-card-cta is-trailer" id="upcomingCardTrailerBtn" data-trailer="${escapeHtml(upcomingCountdownItem.trailer)}" data-title="${safeTitle}">&#9654; Trailer</button>`
+    : `<a href="${escapeHtml(upcomingCountdownItem.official_url || 'https://www.marvel.com/')}" target="_blank" rel="noopener noreferrer" class="upcoming-card-cta is-official">Official Website &#8599;</a>`;
+
+  html = html.replace(
+    /<div class="header-countdown-anchor" id="headerCountdownAnchor">[\s\S]*?<div class="header-actions-group">/,
+    `<div class="header-countdown-anchor" id="headerCountdownAnchor">
+          <div class="upcoming-countdown-shell" id="upcomingCountdownShell" tabindex="0" role="region" aria-label="Next upcoming release countdown">
+            <div class="upcoming-card-bg" aria-hidden="true">
+              <img class="upcoming-card-bg-img" id="upcomingCardBgImg" src="${bgUrl}" alt="${safeTitle} backdrop" />
+              <div class="upcoming-card-scrim"></div>
+            </div>
+            <div class="upcoming-compact-bar">
+              <span class="upcoming-compact-left">
+                <span class="upcoming-pulse-dot" aria-hidden="true"></span>
+                <span class="upcoming-compact-title" id="upcomingCompactTitle">${safeTitle}</span>
+              </span>
+              <span class="upcoming-compact-sep" aria-hidden="true">|</span>
+              <span class="upcoming-compact-timer" id="upcomingCompactTimer">${d}d ${pad2(h)}h ${pad2(m)}m ${pad2(s)}s</span>
+            </div>
+            <div class="upcoming-expanded-body">
+              <div class="upcoming-card-top">
+                <div class="upcoming-card-heading">
+                  <span class="upcoming-card-eyebrow" id="upcomingCardEyebrow">${typeLabel} · ${upcomingCountdownItem.release_date}</span>
+                  <h2 class="upcoming-card-title" id="upcomingCardTitle">${safeTitle}</h2>
+                </div>
+                <span class="upcoming-status-badge" id="upcomingStatusBadge">UPCOMING</span>
+              </div>
+              <div class="upcoming-big-timer" aria-label="Live release countdown">
+                <div class="upcoming-timer-unit"><span class="upcoming-timer-num" id="cdDays">${d}</span><span class="upcoming-timer-label">DAYS</span></div>
+                <div class="upcoming-timer-unit"><span class="upcoming-timer-num" id="cdHours">${pad2(h)}</span><span class="upcoming-timer-label">HRS</span></div>
+                <div class="upcoming-timer-unit"><span class="upcoming-timer-num" id="cdMins">${pad2(m)}</span><span class="upcoming-timer-label">MIN</span></div>
+                <div class="upcoming-timer-unit"><span class="upcoming-timer-num" id="cdSecs">${pad2(s)}</span><span class="upcoming-timer-label">SEC</span></div>
+              </div>
+              <div class="upcoming-card-bottom">
+                <p class="upcoming-card-desc" id="upcomingCardDesc">${safeDesc}</p>
+                <div class="upcoming-card-action-slot" id="upcomingCardActionSlot">
+                  ${ctaHtml}
+                </div>
+              </div>
+            </div>
+            <div class="upcoming-card-progress-track" aria-hidden="true">
+              <div class="upcoming-card-progress-fill" id="upcomingCardProgressFill" style="width: ${pct.toFixed(2)}%;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="header-actions-group">`
+  );
+}
 
 const firstItem = activeInitialItems[0];
 const lastItem = activeInitialItems[activeInitialItems.length - 1];

@@ -70,6 +70,8 @@
   let activeHeroLayer = 'A';
   let currentActiveId = 1;
   let presenceInterval = null;
+  let countdownInterval = null;
+  let activeCountdownData = null;
 
   function getSectionItems() {
     if (activeSection === 'all') return items;
@@ -114,6 +116,21 @@
   const resetProgressBtn = document.getElementById('resetProgressBtn');
   const toastContainer = document.getElementById('toastContainer');
 
+  // Top Header Live Countdown Elements
+  const upcomingCountdownShell = document.getElementById('upcomingCountdownShell');
+  const upcomingCardBgImg = document.getElementById('upcomingCardBgImg');
+  const upcomingCompactTitle = document.getElementById('upcomingCompactTitle');
+  const upcomingCompactTimer = document.getElementById('upcomingCompactTimer');
+  const upcomingCardEyebrow = document.getElementById('upcomingCardEyebrow');
+  const upcomingCardTitle = document.getElementById('upcomingCardTitle');
+  const upcomingCardDesc = document.getElementById('upcomingCardDesc');
+  const upcomingCardActionSlot = document.getElementById('upcomingCardActionSlot');
+  const upcomingCardProgressFill = document.getElementById('upcomingCardProgressFill');
+  const cdDays = document.getElementById('cdDays');
+  const cdHours = document.getElementById('cdHours');
+  const cdMins = document.getElementById('cdMins');
+  const cdSecs = document.getElementById('cdSecs');
+
   // Floating Action Navigation
   const backToTopBtn = document.getElementById('backToTopBtn');
   const floatingContinueBtn = document.getElementById('floatingContinueBtn');
@@ -136,6 +153,7 @@
     updateStats();
     updateContinueButton();
     updateBottomButton();
+    startUpcomingCountdown();
     startOnlinePresence();
 
     // Set initial background to active section's first item
@@ -1039,6 +1057,7 @@ function getWatchProvidersHtml(item) {
           updateStats();
           updateContinueButton();
           updateBottomButton();
+          updateUpcomingCountdownTarget();
           renderTimeline();
           const secItems = getSectionItems();
           if (secItems.length > 0) {
@@ -1151,9 +1170,24 @@ function getWatchProvidersHtml(item) {
       }
     });
 
+    // Toggle expandable upcoming countdown card on mobile/touch & close on outside click
+    if (upcomingCountdownShell) {
+      upcomingCountdownShell.addEventListener('click', (e) => {
+        if (e.target.closest('.upcoming-card-cta')) return;
+        upcomingCountdownShell.classList.toggle('is-expanded');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!upcomingCountdownShell.contains(e.target)) {
+          upcomingCountdownShell.classList.remove('is-expanded');
+        }
+      });
+    }
+
     // Keyboard navigation (ESC + Arrow keys for rating popovers)
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if (upcomingCountdownShell) upcomingCountdownShell.classList.remove('is-expanded');
         closeTrailer();
         closeAllRatingPopovers();
         return;
@@ -1427,6 +1461,141 @@ function getWatchProvidersHtml(item) {
     fetchOnlinePresence();
     if (presenceInterval) clearInterval(presenceInterval);
     presenceInterval = setInterval(fetchOnlinePresence, 15000);
+  }
+
+  // -------------------------------------------------------------------------
+  // Header Top-Center Live Upcoming Release Countdown Capsule & Morph Card
+  // -------------------------------------------------------------------------
+  function getCountdownTargetData() {
+    const today = getLocalTodayIso();
+    const useSectionScope = activeSection === 'Animation' ? getSectionItems() : items.filter(it => it.category === 'Core Timeline');
+    let scope = useSectionScope;
+    let targetItem = scope.reduce((nextItem, item) => {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(item.release_date) && item.release_date > today) {
+        if (!nextItem || item.release_date < nextItem.release_date) return item;
+      }
+      return nextItem;
+    }, null);
+
+    if (!targetItem) {
+      scope = items;
+      targetItem = items.reduce((nextItem, item) => {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(item.release_date) && item.release_date > today) {
+          if (!nextItem || item.release_date < nextItem.release_date) return item;
+        }
+        return nextItem;
+      }, null);
+    }
+
+    if (!targetItem) return null;
+
+    const targetMs = new Date(`${targetItem.release_date}T00:00:00`).getTime();
+    const prevItem = scope
+      .filter(it => /^\d{4}-\d{2}-\d{2}$/.test(it.release_date) && it.release_date <= today)
+      .sort((a, b) => b.release_date.localeCompare(a.release_date))[0];
+    const startMs = prevItem
+      ? new Date(`${prevItem.release_date}T00:00:00`).getTime()
+      : (targetMs - 365 * 86400000);
+
+    return { item: targetItem, targetMs, startMs };
+  }
+
+  function tickUpcomingCountdown() {
+    if (!activeCountdownData || !upcomingCountdownShell) return;
+    const now = Date.now();
+    let remainingMs = activeCountdownData.targetMs - now;
+
+    if (remainingMs <= 0) {
+      updateUpcomingCountdownTarget();
+      if (!activeCountdownData) return;
+      remainingMs = Math.max(0, activeCountdownData.targetMs - now);
+    }
+
+    const totalSecs = Math.floor(remainingMs / 1000);
+    const days = Math.floor(totalSecs / 86400);
+    const hours = Math.floor((totalSecs % 86400) / 3600);
+    const mins = Math.floor((totalSecs % 3600) / 60);
+    const secs = totalSecs % 60;
+    const pad2 = n => String(n).padStart(2, '0');
+
+    if (cdDays) cdDays.textContent = String(days);
+    if (cdHours) cdHours.textContent = pad2(hours);
+    if (cdMins) cdMins.textContent = pad2(mins);
+    if (cdSecs) cdSecs.textContent = pad2(secs);
+    if (upcomingCompactTimer) {
+      upcomingCompactTimer.textContent = `${days}d ${pad2(hours)}h ${pad2(mins)}m ${pad2(secs)}s`;
+    }
+
+    if (upcomingCardProgressFill) {
+      const spanMs = Math.max(1, activeCountdownData.targetMs - activeCountdownData.startMs);
+      const elapsedPct = Math.max(2, Math.min(100, ((now - activeCountdownData.startMs) / spanMs) * 100));
+      upcomingCardProgressFill.style.width = `${elapsedPct.toFixed(2)}%`;
+    }
+  }
+
+  function updateUpcomingCountdownTarget() {
+    if (!upcomingCountdownShell) return;
+    const data = getCountdownTargetData();
+    if (!data) {
+      upcomingCountdownShell.style.display = 'none';
+      return;
+    }
+
+    upcomingCountdownShell.style.display = '';
+    activeCountdownData = data;
+    const item = data.item;
+
+    if (upcomingCompactTitle) upcomingCompactTitle.textContent = item.title;
+    if (upcomingCardTitle) upcomingCardTitle.textContent = item.title;
+    if (upcomingCardDesc) upcomingCardDesc.textContent = item.description || '';
+    if (upcomingCardEyebrow) {
+      const kindLabel = item.type === 'series' ? 'NEXT UPCOMING SERIES' : 'NEXT UPCOMING MOVIE';
+      upcomingCardEyebrow.textContent = `${kindLabel} · ${item.release_date}`;
+    }
+    if (upcomingCardBgImg) {
+      const landscapeFallback = item.poster_landscape_fallback || `poster/landscape/${item.id}.jpg`;
+      upcomingCardBgImg.onerror = () => {
+        upcomingCardBgImg.onerror = null;
+        upcomingCardBgImg.src = `${landscapeFallback}?${ASSET_VERSION}`;
+      };
+      upcomingCardBgImg.src = `${item.poster_landscape}?${ASSET_VERSION}`;
+      upcomingCardBgImg.alt = `${item.title} backdrop`;
+    }
+
+    if (upcomingCardActionSlot) {
+      upcomingCardActionSlot.innerHTML = '';
+      if (item.trailer) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'upcoming-card-cta is-trailer';
+        btn.id = 'upcomingCardTrailerBtn';
+        btn.title = 'Watch official trailer';
+        btn.textContent = '\u25B6 Trailer';
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          upcomingCountdownShell.classList.remove('is-expanded');
+          openTrailerModal(item.trailer, item.title);
+        });
+        upcomingCardActionSlot.appendChild(btn);
+      } else {
+        const link = document.createElement('a');
+        link.href = item.official_url || 'https://www.marvel.com/';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.className = 'upcoming-card-cta is-official';
+        link.title = 'Open official page';
+        link.textContent = 'Official Website \u2197';
+        upcomingCardActionSlot.appendChild(link);
+      }
+    }
+
+    tickUpcomingCountdown();
+  }
+
+  function startUpcomingCountdown() {
+    updateUpcomingCountdownTarget();
+    if (countdownInterval) clearInterval(countdownInterval);
+    countdownInterval = setInterval(tickUpcomingCountdown, 1000);
   }
 
   // -------------------------------------------------------------------------
