@@ -47,6 +47,7 @@ To ensure search engines (Googlebot, Bing) and non-JavaScript clients can immedi
 * **Output**:
   * Injects all 303 fully formed `<li class="timeline-item">` elements directly into `index.html` for search crawlability while `Core Timeline` (125 titles) loads as the active default view in client JavaScript.
   * Computes initial `Core Timeline` HUD values (`LEFT`, `PACE`) for instant first-paint display (targeting the section's next upcoming dated movie or December 31 of the current year when none exist).
+  * Pre-renders the top-center upcoming release countdown capsule & morphing overlay card (`#upcomingCountdownShell`).
   * Injects 303-item Schema.org `ItemList`, `WebApplication`, and `FAQPage` JSON-LD structured data.
 
 ---
