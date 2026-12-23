@@ -3,6 +3,28 @@
   "cleanUrls": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "marvel-roadmap-omega.vercel.app"
+        }
+      ],
+      "destination": "https://marvelroadmap.gravitontva.dev/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "marvel-roadmap.vercel.app"
+        }
+      ],
+      "destination": "https://marvelroadmap.gravitontva.dev/:path*",
+      "permanent": true
+    },
+    {
       "source": "/support.html",
       "destination": "/support",
       "permanent": true
