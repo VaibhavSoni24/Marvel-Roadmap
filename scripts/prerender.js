@@ -425,9 +425,9 @@ html = html.replace(
 );
 
 // Style & Script cache busters
-html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=16');
+html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=17');
 html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=16');
-html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=21');
+html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=22');
 
 // Structured data replacement
 const structuredDataJson = JSON.stringify(structuredData, null, 2);

@@ -55,7 +55,7 @@
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;0,800;0,900;1,700&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="style/style.css?v=16" />
+  <link rel="stylesheet" href="style/style.css?v=17" />
 
   <!-- Structured Data: JSON-LD for Google Rich Results & Carousel -->
   <script type="application/ld+json">
@@ -2773,25 +2773,43 @@
             <span class="quick-filter-sep" aria-hidden="true"></span>
             <button type="button" class="chip-btn" data-quick="phase-1-3">Infinity Saga (Ph 1-3)</button>
             <button type="button" class="chip-btn" data-quick="phase-4-6">Multiverse Saga (Ph 4-6)</button>
-            <select id="eraSelect" class="quick-era-select" aria-label="Filter by MCU phase or decade">
-              <option value="all">Phase / Decade: All</option>
-              <optgroup label="MCU Phases">
-                <option value="phase-1">Phase 1 (2008-2012)</option>
-                <option value="phase-2">Phase 2 (2013-2015)</option>
-                <option value="phase-3">Phase 3 (2016-2019)</option>
-                <option value="phase-4">Phase 4 (2021-2022)</option>
-                <option value="phase-5">Phase 5 (2023-2025)</option>
-                <option value="phase-6">Phase 6 (2025-2027)</option>
-              </optgroup>
-              <optgroup label="Release Eras">
-                <option value="decade-classic">1940s-1980s Classics</option>
-                <option value="decade-1990s">1990s</option>
-                <option value="decade-2000s">2000s</option>
-                <option value="decade-2010s">2010s</option>
-                <option value="decade-2020s">2020s</option>
-                <option value="decade-upcoming">Upcoming (2027-TBA)</option>
-              </optgroup>
-            </select>
+            <div class="era-dropdown" id="eraDropdown">
+              <button type="button" class="era-dropdown-trigger" id="eraDropdownBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="eraDropdownMenu">
+                <svg class="era-trigger-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span class="era-trigger-label" id="eraDropdownLabel">Phase / Decade: All</span>
+                <svg class="era-trigger-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="era-dropdown-menu" id="eraDropdownMenu" role="listbox" aria-label="Filter by MCU phase or release decade" hidden>
+                <button type="button" class="era-option era-option-reset is-selected" role="option" aria-selected="true" data-era="all">All Phases &amp; Decades</button>
+                <div class="era-menu-section">
+                  <span class="era-menu-heading">MCU Phases</span>
+                  <div class="era-menu-grid">
+                    <button type="button" class="era-option" role="option" aria-selected="false" data-era="phase-1"><span>Phase 1</span><small>2008-2012</small></button>
+                    <button type="button" class="era-option" role="option" aria-selected="false" data-era="phase-2"><span>Phase 2</span><small>2013-2015</small></button>
+                    <button type="button" class="era-option" role="option" aria-selected="false" data-era="phase-3"><span>Phase 3</span><small>2016-2019</small></button>
+                    <button type="button" class="era-option" role="option" aria-selected="false" data-era="phase-4"><span>Phase 4</span><small>2021-2022</small></button>
+                    <button type="button" class="era-option" role="option" aria-selected="false" data-era="phase-5"><span>Phase 5</span><small>2023-2025</small></button>
+                    <button type="button" class="era-option" role="option" aria-selected="false" data-era="phase-6"><span>Phase 6</span><small>2025-2027</small></button>
+                  </div>
+                </div>
+                <div class="era-menu-section">
+                  <span class="era-menu-heading">Release Eras</span>
+                  <div class="era-menu-grid">
+                    <button type="button" class="era-option" role="option" aria-selected="false" data-era="decade-classic"><span>1940s-1980s</span><small>Classics</small></button>
+                    <button type="button" class="era-option" role="option" aria-selected="false" data-era="decade-1990s"><span>1990s</span><small>Retro Era</small></button>
+                    <button type="button" class="era-option" role="option" aria-selected="false" data-era="decade-2000s"><span>2000s</span><small>Early 2000s</small></button>
+                    <button type="button" class="era-option" role="option" aria-selected="false" data-era="decade-2010s"><span>2010s</span><small>2010-2019</small></button>
+                    <button type="button" class="era-option" role="option" aria-selected="false" data-era="decade-2020s"><span>2020s</span><small>2020-2026</small></button>
+                    <button type="button" class="era-option" role="option" aria-selected="false" data-era="decade-upcoming"><span>Upcoming</span><small>2027-TBA</small></button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="filter-secondary-row">
@@ -26732,7 +26750,7 @@
 
   <!-- Scripts -->
   <script src="data/data.js?v=16"></script>
-  <script src="scripts/app.js?v=21"></script>
+  <script src="scripts/app.js?v=22"></script>
 </body>
 
 </html>

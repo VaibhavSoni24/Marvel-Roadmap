@@ -162,10 +162,71 @@
     return items.filter(item => item.category === activeSection);
   }
 
+  function matchesSearchQuery(item, query) {
+    if (!query) return true;
+    const q = query.toLowerCase();
+    const matchTitle = item.title.toLowerCase().includes(q);
+    const matchYear = item.year.toString().includes(q);
+    const matchUniv = item.universe ? item.universe.toLowerCase().includes(q) : false;
+    const matchCat = item.category.toLowerCase().includes(q);
+    const matchDesc = item.description ? item.description.toLowerCase().includes(q) : false;
+    return matchTitle || matchYear || matchUniv || matchCat || matchDesc;
+  }
+
+  function getScopedItems(includeSearch = false) {
+    return items.filter(item => {
+      if (activeSection !== 'all' && item.category !== activeSection) return false;
+      if (!matchesQuickFilter(item, activeQuick)) return false;
+      if (!matchesEraFilter(item, activeEra)) return false;
+      if (includeSearch && !matchesSearchQuery(item, searchQuery)) return false;
+      return true;
+    });
+  }
+
+  function getEraOptionLabel(eraKey) {
+    const optBtn = eraDropdownMenu ? eraDropdownMenu.querySelector(`.era-option[data-era="${eraKey}"]`) : null;
+    if (!optBtn) return 'Phase / Decade: All';
+    if (eraKey === 'all') return 'Phase / Decade: All';
+    const titleSpan = optBtn.querySelector('span');
+    return titleSpan ? `Era: ${titleSpan.textContent}` : optBtn.textContent.trim();
+  }
+
+  function setEraSelection(eraKey) {
+    activeEra = eraKey || 'all';
+    if (eraDropdownLabel) {
+      eraDropdownLabel.textContent = getEraOptionLabel(activeEra);
+    }
+    if (eraDropdownBtn) {
+      eraDropdownBtn.classList.toggle('is-filtered', activeEra !== 'all');
+    }
+    if (eraDropdownMenu) {
+      eraDropdownMenu.querySelectorAll('.era-option').forEach(opt => {
+        const isSelected = opt.dataset.era === activeEra;
+        opt.classList.toggle('is-selected', isSelected);
+        opt.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      });
+    }
+  }
+
+  function toggleEraDropdown(forceOpen) {
+    if (!eraDropdown || !eraDropdownBtn || !eraDropdownMenu) return;
+    const willOpen = typeof forceOpen === 'boolean' ? forceOpen : !eraDropdown.classList.contains('is-open');
+    eraDropdown.classList.toggle('is-open', willOpen);
+    eraDropdownBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    eraDropdownMenu.hidden = !willOpen;
+    if (roadmapControls) {
+      roadmapControls.classList.toggle('has-open-dropdown', willOpen);
+    }
+  }
+
   // DOM Elements
   const timelineContainer = document.getElementById('timelineContainer');
   const timelineList = document.getElementById('timelineList');
-  const eraSelect = document.getElementById('eraSelect');
+  const roadmapControls = document.querySelector('.roadmap-controls');
+  const eraDropdown = document.getElementById('eraDropdown');
+  const eraDropdownBtn = document.getElementById('eraDropdownBtn');
+  const eraDropdownLabel = document.getElementById('eraDropdownLabel');
+  const eraDropdownMenu = document.getElementById('eraDropdownMenu');
   const noResultsMsg = document.getElementById('noResultsMsg');
   const heroBgA = document.getElementById('heroBgA');
   const heroBgB = document.getElementById('heroBgB');
@@ -434,17 +495,17 @@
   }
 
   // -------------------------------------------------------------------------
-  // Statistics & Pace Calculation (Scoped Dynamically to Active Section)
+  // Statistics & Pace Calculation (Scoped Dynamically to Active View Filters)
   // -------------------------------------------------------------------------
   function updateStats() {
-    const sectionItems = getSectionItems();
-    const totalItems = sectionItems.length;
+    const scopedItems = getScopedItems(false);
+    const totalItems = scopedItems.length;
     let watchedCount = 0;
     let skippedCount = 0;
     let skippedMinutes = 0;
     let remainingMinutes = 0;
 
-    sectionItems.forEach(item => {
+    scopedItems.forEach(item => {
       const isWatched = watchedSet.has(item.id);
       const isSkipped = skippedSet.has(item.id);
       const runtime = (item.runtime_mins || 120);
@@ -459,16 +520,16 @@
       }
     });
 
-    // Watch Time Left (unwatched & unskipped only within active section)
+    // Watch Time Left (unwatched & unskipped only within active scope)
     const hours = Math.floor(remainingMinutes / 60);
     const mins = remainingMinutes % 60;
     if (hudHoursLeft) {
       hudHoursLeft.textContent = `${hours}h ${mins.toString().padStart(2, '0')}m`;
     }
 
-    // Pace targets the latest scheduled upcoming release within the active section,
-    // or December 31 of the current year if the section has no upcoming titles
-    const targetReleaseDate = getSectionPaceTargetDate(sectionItems);
+    // Pace targets the latest scheduled upcoming release within the active scope,
+    // or December 31 of the current year if no upcoming dated movies are scheduled
+    const targetReleaseDate = getSectionPaceTargetDate(scopedItems);
     const targetYear = parseInt(targetReleaseDate.slice(0, 4), 10);
     const todayIso = getLocalTodayIso();
     const diffDays = targetReleaseDate > todayIso
@@ -498,15 +559,25 @@
   }
 
   // -------------------------------------------------------------------------
-  // Next Unwatched "Continue" & Section "Go to Bottom" Navigation
+  // Next Unwatched "Continue" & Filtered "Go to Bottom" Navigation
   // -------------------------------------------------------------------------
+  function getActiveScopeEmptyLabel() {
+    if (activeSection === 'all' && activeQuick === 'all' && activeEra === 'all' && !searchQuery) {
+      return 'All Completed! Up to Date';
+    }
+    return 'Active Filter Completed!';
+  }
+
   function updateContinueButton() {
-    const sectionItems = getSectionItems();
-    const nextIndex = sectionItems.findIndex(it => !watchedSet.has(it.id) && !skippedSet.has(it.id));
-    const nextItem = nextIndex >= 0 ? sectionItems[nextIndex] : null;
+    const baseScoped = getScopedItems(false);
+    const basePosMap = new Map();
+    baseScoped.forEach((it, idx) => basePosMap.set(it.id, idx + 1));
+
+    const visibleScoped = getScopedItems(true);
+    const nextItem = visibleScoped.find(it => !watchedSet.has(it.id) && !skippedSet.has(it.id)) || null;
     if (nextItem) {
       currentContinueId = nextItem.id;
-      currentContinueLabelIndex = nextIndex + 1;
+      currentContinueLabelIndex = basePosMap.get(nextItem.id) || nextItem.id;
       if (continueTitle) continueTitle.textContent = formatTitleWithYear(nextItem);
       if (continueBtn) {
         continueBtn.style.display = 'inline-flex';
@@ -516,13 +587,15 @@
       currentContinueId = null;
       currentContinueLabelIndex = null;
       if (continueTitle) {
-        continueTitle.textContent = activeSection === 'all' ? 'All Completed! Up to Date' : `${activeSection} Completed!`;
+        continueTitle.textContent = visibleScoped.length === 0 ? 'No matching titles' : getActiveScopeEmptyLabel();
       }
       if (continueBtn) {
         continueBtn.onclick = () => showToast(
-          activeSection === 'all'
-            ? '🎉 You have completed the entire Multiverse Roadmap!'
-            : `🎉 You have completed all titles in ${activeSection}!`
+          visibleScoped.length === 0
+            ? 'No titles match the current filters'
+            : (activeSection === 'all' && activeQuick === 'all' && activeEra === 'all'
+              ? '🎉 You have completed the entire Multiverse Roadmap!'
+              : '🎉 You have completed every title matching these filters!')
         );
       }
     }
@@ -531,13 +604,31 @@
 
   function updateBottomButton() {
     if (!bottomBtn) return;
-    const sectionItems = getSectionItems();
-    const lastItem = sectionItems.length > 0 ? sectionItems[sectionItems.length - 1] : null;
+    const scopedItems = getScopedItems(true);
+    const lastItem = scopedItems.length > 0 ? scopedItems[scopedItems.length - 1] : null;
     if (lastItem) {
       if (bottomTitle) {
         bottomTitle.textContent = formatTitleWithYear(lastItem);
       }
       bottomBtn.onclick = () => scrollToItem(lastItem.id);
+    } else {
+      if (bottomTitle) {
+        bottomTitle.textContent = 'No matching titles';
+      }
+      bottomBtn.onclick = () => showToast('No titles match the current filters');
+    }
+  }
+
+  function refreshScopedTimeline(updateAmbientBg = false) {
+    updateStats();
+    updateContinueButton();
+    updateBottomButton();
+    renderTimeline();
+    if (updateAmbientBg) {
+      const scoped = getScopedItems(true);
+      if (scoped.length > 0) {
+        setBackground(scoped[0].id);
+      }
     }
   }
 
@@ -550,8 +641,8 @@
       }
       activeStatus = 'all';
       activeQuick = 'all';
-      activeEra = 'all';
-      if (eraSelect) eraSelect.value = 'all';
+      setEraSelection('all');
+      toggleEraDropdown(false);
       searchQuery = '';
       if (searchInput) searchInput.value = '';
       if (clearSearchBtn) clearSearchBtn.style.display = 'none';
@@ -803,12 +894,12 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
   function renderTimeline() {
     timelineList.innerHTML = '';
 
-    const sectionItems = getSectionItems();
-    const sectionTotal = sectionItems.length;
+    const scopedBaseItems = getScopedItems(false);
+    const sectionTotal = scopedBaseItems.length;
     const sectionPosMap = new Map();
-    sectionItems.forEach((it, idx) => sectionPosMap.set(it.id, idx + 1));
+    scopedBaseItems.forEach((it, idx) => sectionPosMap.set(it.id, idx + 1));
 
-    const filteredItems = sectionItems.filter(item => {
+    const filteredItems = scopedBaseItems.filter(item => {
       // Status filter
       const isWatched = watchedSet.has(item.id);
       const isSkipped = skippedSet.has(item.id);
@@ -821,23 +912,9 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       if (activeStatus === 'skipped' && !isSkipped) {
         return false;
       }
-      if (!matchesQuickFilter(item, activeQuick)) {
-        return false;
-      }
-      if (!matchesEraFilter(item, activeEra)) {
-        return false;
-      }
       // Search query
-      if (searchQuery) {
-        const q = searchQuery.toLowerCase();
-        const matchTitle = item.title.toLowerCase().includes(q);
-        const matchYear = item.year.toString().includes(q);
-        const matchUniv = item.universe ? item.universe.toLowerCase().includes(q) : false;
-        const matchCat = item.category.toLowerCase().includes(q);
-        const matchDesc = item.description ? item.description.toLowerCase().includes(q) : false;
-        if (!matchTitle && !matchYear && !matchUniv && !matchCat && !matchDesc) {
-          return false;
-        }
+      if (!matchesSearchQuery(item, searchQuery)) {
+        return false;
       }
       return true;
     });
@@ -1116,15 +1193,8 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
           document.querySelectorAll('#sectionFilters .chip-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           activeSection = btn.dataset.section;
-          updateStats();
-          updateContinueButton();
-          updateBottomButton();
           updateUpcomingCountdownTarget();
-          renderTimeline();
-          const secItems = getSectionItems();
-          if (secItems.length > 0) {
-            setBackground(secItems[0].id);
-          }
+          refreshScopedTimeline(true);
         }
       });
     }
@@ -1133,20 +1203,35 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
     const quickFiltersEl = document.getElementById('quickFilters');
     if (quickFiltersEl) {
       quickFiltersEl.addEventListener('click', (e) => {
-        const btn = e.target.closest('.chip-btn');
+        const btn = e.target.closest('.chip-btn[data-quick]');
         if (btn && btn.dataset.quick) {
-          document.querySelectorAll('#quickFilters .chip-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('#quickFilters .chip-btn[data-quick]').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           activeQuick = btn.dataset.quick;
-          renderTimeline();
+          refreshScopedTimeline(true);
         }
       });
     }
 
-    if (eraSelect) {
-      eraSelect.addEventListener('change', () => {
-        activeEra = eraSelect.value || 'all';
-        renderTimeline();
+    // Custom Phase & Decade Dropdown
+    if (eraDropdownBtn && eraDropdownMenu) {
+      eraDropdownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleEraDropdown();
+      });
+
+      eraDropdownMenu.addEventListener('click', (e) => {
+        const option = e.target.closest('.era-option');
+        if (!option) return;
+        setEraSelection(option.dataset.era || 'all');
+        toggleEraDropdown(false);
+        refreshScopedTimeline(true);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (eraDropdown && !eraDropdown.contains(e.target)) {
+          toggleEraDropdown(false);
+        }
       });
     }
 
@@ -1192,6 +1277,8 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       clearSearchBtn.style.display = searchQuery ? 'block' : 'none';
       if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
       searchDebounceTimer = setTimeout(() => {
+        updateContinueButton();
+        updateBottomButton();
         renderTimeline();
       }, 150);
     });
@@ -1201,6 +1288,8 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       searchInput.value = '';
       searchQuery = '';
       clearSearchBtn.style.display = 'none';
+      updateContinueButton();
+      updateBottomButton();
       renderTimeline();
       searchInput.focus();
     });
@@ -1212,8 +1301,8 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       activeSection = 'Core Timeline';
       activeStatus = 'all';
       activeQuick = 'all';
-      activeEra = 'all';
-      if (eraSelect) eraSelect.value = 'all';
+      setEraSelection('all');
+      toggleEraDropdown(false);
       document.querySelectorAll('.chip-btn').forEach(b => {
         if (b.dataset.section === 'Core Timeline' || b.dataset.status === 'all' || b.dataset.quick === 'all' || b.dataset.view === activeViewMode) {
           b.classList.add('active');
@@ -1221,10 +1310,7 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
           b.classList.remove('active');
         }
       });
-      updateStats();
-      updateContinueButton();
-      updateBottomButton();
-      renderTimeline();
+      refreshScopedTimeline(true);
     });
 
     // Trailer Modal Close
@@ -1331,6 +1417,7 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (upcomingCountdownShell) upcomingCountdownShell.classList.remove('is-expanded');
+        toggleEraDropdown(false);
         closeTrailer();
         closeAllRatingPopovers();
         return;
