@@ -76,19 +76,20 @@
   - Powered by our Amazon Associates program partner integration (`vaibhavson083-21`).
 - **⭐ Official & Personal Ratings**:
   - Displays the available reference score for each title, or an anticipated label when no rating is available.
-  - Clean single-button **Rate / Your Rating** trigger opening a shared **1-10 Star Rating Modal** with hover previews and instant local persistence.
+  - Sleek single-button trigger opening the shared **1-10 Star Rating Modal** featuring title poster preview, progressive golden star fills, live rating tier labels (`Good Watch`, `Must-Watch`, `Masterpiece`), keyboard navigation, and instant local persistence.
 - **💾 100% LocalStorage Persistence**:
-  - Tracks **Mark as Watched**, **Skip**, and **Personal Ratings** directly on your device with instant feedback.
+  - Tracks **Mark as Watched**, **Skip**, **Personal Ratings**, and preferred **View Density** (`Detailed` vs `Compact Grid`) directly on your device.
   - One-click **Reset All Progress** in footer.
 - **👥 Real-Time Online Presence Pulse**:
   - Dynamic live counter (`● 1 online`) powered by a lightweight Vercel Serverless heartbeat endpoint (`/api/presence`) reflecting active concurrent browser sessions on the instance.
   - *Note on Analytics*: This counter provides a lightweight real-time pulse of active users. For persistent, comprehensive visitor telemetry and traffic source breakdown, integrate a dedicated analytics service such as Vercel Web Analytics or Google Analytics.
 - **🎬 Official Trailers & Title Pages**:
   - Available official trailers open in a responsive modal; upcoming titles without a released trailer link to the official studio page.
-- **⚡ Real-Time Search & 7 Primary Sections**:
+- **⚡ Real-Time Search, Quick Focus, Era & View Density**:
   - Instant search across title, release year, character, section, continuity tags, and descriptions.
   - Section navigation with live counts: **All (303)**, **Core Timeline (125)**, **Animation (90)**, **Shorts & Specials (34)**, **LEGO & Crossovers (8)**, **Documentaries & Extras (9)**, and **Legacy & Archive (37)**.
-  - Status filters: **All**, **Remaining**, **Watched**, and **Skipped**.
+  - Quick **Focus** & **Phase / Decade** filters: one-click franchise pills (**Spider-Man**, **X-Men**, **Avengers**, **Defenders**, **Infinity Saga Ph 1-3**, **Multiverse Saga Ph 4-6**) paired with a **Phase 1-6 / Release Decade (1940s-TBA)** dropdown.
+  - **Detailed vs. Compact Grid View** toggle for high-density multi-column scanning and batch progress tracking, alongside Status filters (**All**, **Remaining**, **Watched**, **Skipped**).
 - **🚀 Section-Aware "Continue" & "Go to Bottom" Navigation**:
   - Instant navigation to either your next unwatched milestone or the final title inside the active section.
 - **📱 Responsive Multi-Device Architecture**:

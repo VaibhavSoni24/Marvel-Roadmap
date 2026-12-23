@@ -18,8 +18,8 @@ The **Marvel Multiverse Roadmap** is engineered using pure Vanilla Web technolog
 │          ▼                                    ▼      │ │
 │   LocalStorage                        DOM Updates    │ │
 │   - Watched IDs                       - Sticky HUD   │ │
-│   - Skipped IDs                       - Filters      │ │
-│   - Star Ratings                      - Modal        │ │
+│   - Skipped IDs                       - Focus/View   │ │
+│   - Star Ratings & View Mode          - Rating Modal │ │
 └───────────────────────────────────────────────┼────────┘
                                                 │ fetch()
                                                 ▼
