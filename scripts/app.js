@@ -10,6 +10,7 @@
   const STORAGE_KEY_WATCHED = 'marvel_roadmap_watched_v1';
   const STORAGE_KEY_SKIPPED = 'marvel_roadmap_skipped_v1';
   const STORAGE_KEY_RATINGS = 'marvel_roadmap_ratings_v1';
+  const STORAGE_KEY_VIEW_MODE = 'marvel_roadmap_view_mode_v1';
   const STORAGE_KEY_MIGRATED_V2 = 'marvel_roadmap_migrated_v2_284';
   const ASSET_VERSION = 'v=20261218_5';
 
@@ -17,6 +18,86 @@
   const LEGACY_ID_MAP = {1:37,2:40,3:43,4:44,5:45,6:46,7:47,8:49,9:50,10:51,11:52,12:54,13:56,14:61,15:62,16:63,17:66,18:67,19:70,20:74,21:80,22:86,23:88,24:91,25:94,26:98,27:99,28:105,29:108,30:115,31:122,32:123,33:125,34:127,35:133,36:134,37:135,38:136,39:139,40:141,41:142,42:143,43:144,44:146,45:148,46:153,47:155,48:157,49:159,50:161,51:166,52:167,53:172,54:174,55:175,56:176,57:180,58:181,59:183,60:186,61:187,62:189,63:191,64:194,65:196,66:198,67:199,68:200,69:210,70:215,71:217,72:219,73:220,74:223,75:224,76:225,77:226,78:228,79:229,80:230,81:231,82:232,83:233,84:235,85:236,86:237,87:238,88:239,89:240,90:242,91:245,92:246,93:247,94:248,95:249,96:250,97:252,98:253,99:254,100:255,101:257,102:258,103:259,104:260,105:261,106:262,107:264,108:265,109:266,110:267,111:268,112:269,113:271,114:273,115:274,116:275,117:277,118:279,119:281,120:282,121:283,122:284};
 
   const LOCK_ICON_SVG = `<svg class="watched-lock-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
+  const STAR_OUTLINE_SVG = `<svg class="rating-btn-star" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`;
+  const STAR_FILLED_SVG = `<svg class="rating-btn-star is-filled" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`;
+  const MODAL_STAR_SVG = `<svg class="num-star-svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`;
+  const RATING_TIER_LABELS = {
+    1: '1/10 · Hard Pass',
+    2: '2/10 · Weak',
+    3: '3/10 · Below Par',
+    4: '4/10 · Flawed',
+    5: '5/10 · Mixed',
+    6: '6/10 · Decent',
+    7: '7/10 · Good Watch',
+    8: '8/10 · Great',
+    9: '9/10 · Must-Watch',
+    10: '10/10 · Masterpiece'
+  };
+
+  function formatTitleWithYear(item) {
+    if (!item) return '';
+    const yr = item.year != null ? String(item.year) : '';
+    if (!yr || (yr !== 'TBA' && new RegExp(`\\b${yr}\\b`).test(item.title))) {
+      return item.title;
+    }
+    return `${item.title} (${yr})`;
+  }
+
+  function isMcuCanonicalItem(item) {
+    if (!item || item.category !== 'Core Timeline') return false;
+    const univ = item.universe || '';
+    return /\bMCU\b|Major multiverse crossover/i.test(univ) && !/Defenders|S\.H\.I\.E\.L\.D\.|Agent Carter|Inhumans|Runaways|Cloak/i.test(item.title);
+  }
+
+  function matchesEraFilter(item, eraKey) {
+    if (!eraKey || eraKey === 'all') return true;
+    const d = item.release_date || '';
+    const yr = typeof item.year === 'number' ? item.year : null;
+
+    if (eraKey.startsWith('phase-')) {
+      if (!isMcuCanonicalItem(item) || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
+      if (eraKey === 'phase-1') return d >= '2008-05-02' && d <= '2012-05-04';
+      if (eraKey === 'phase-2') return d >= '2013-05-03' && d <= '2015-07-17';
+      if (eraKey === 'phase-3') return d >= '2016-05-06' && d <= '2019-07-02';
+      if (eraKey === 'phase-4') return d >= '2021-01-15' && d <= '2022-12-31';
+      if (eraKey === 'phase-5') return d >= '2023-01-01' && d <= '2025-07-01';
+      if (eraKey === 'phase-6') return d >= '2025-07-25' && d <= '2027-12-31';
+      return false;
+    }
+
+    if (eraKey === 'decade-upcoming') return item.year === 'TBA' || (yr !== null && yr >= 2027);
+    if (yr === null) return false;
+    if (eraKey === 'decade-classic') return yr >= 1940 && yr <= 1989;
+    if (eraKey === 'decade-1990s') return yr >= 1990 && yr <= 1999;
+    if (eraKey === 'decade-2000s') return yr >= 2000 && yr <= 2009;
+    if (eraKey === 'decade-2010s') return yr >= 2010 && yr <= 2019;
+    if (eraKey === 'decade-2020s') return yr >= 2020 && yr <= 2026;
+    return true;
+  }
+
+  function matchesQuickFilter(item, quickKey) {
+    if (!quickKey || quickKey === 'all') return true;
+    const hay = `${item.title} ${item.universe || ''} ${item.description || ''}`.toLowerCase();
+    if (quickKey === 'spider-man') {
+      return /spider-man|spider-woman|spider-ham|spider-noir|spider-verse|venom|morbius|madame web|kraven|peter's to-do|spidey and his/.test(hay);
+    }
+    if (quickKey === 'x-men') {
+      return /x-men|wolverine|logan|deadpool|new mutants|legion|the gifted|generation x|mutant x|dark phoenix/.test(hay);
+    }
+    if (quickKey === 'avengers') {
+      return /avengers|iron man|captain america|thor\b|the incredible hulk|\bhulk\b|black widow|hawkeye|wandavision|falcon and the winter|loki|visionquest|ultron|endgame|doomsday|secret wars/.test(hay);
+    }
+    if (quickKey === 'defenders') {
+      return /daredevil|jessica jones|luke cage|iron fist|defenders|punisher|echo|born again/.test(hay);
+    }
+    if (quickKey === 'phase-1-3') {
+      return matchesEraFilter(item, 'phase-1') || matchesEraFilter(item, 'phase-2') || matchesEraFilter(item, 'phase-3');
+    }
+    if (quickKey === 'phase-4-6') {
+      return matchesEraFilter(item, 'phase-4') || matchesEraFilter(item, 'phase-5') || matchesEraFilter(item, 'phase-6');
+    }
+    return true;
+  }
 
   function getLocalTodayIso() {
     const now = new Date();
@@ -66,6 +147,9 @@
   let ratingsMap = {}; // { [id]: number }
   let activeSection = 'Core Timeline';
   let activeStatus = 'all';
+  let activeQuick = 'all';
+  let activeEra = 'all';
+  let activeViewMode = 'detailed';
   let searchQuery = '';
   let activeHeroLayer = 'A';
   let currentActiveId = 1;
@@ -79,7 +163,9 @@
   }
 
   // DOM Elements
+  const timelineContainer = document.getElementById('timelineContainer');
   const timelineList = document.getElementById('timelineList');
+  const eraSelect = document.getElementById('eraSelect');
   const noResultsMsg = document.getElementById('noResultsMsg');
   const heroBgA = document.getElementById('heroBgA');
   const heroBgB = document.getElementById('heroBgB');
@@ -111,8 +197,10 @@
   const shareBtn = document.getElementById('shareBtn');
   const copyLinkBtn = document.getElementById('copyLinkBtn');
   const ratingModal = document.getElementById('ratingModal');
+  const ratingModalPoster = document.getElementById('ratingModalPoster');
   const ratingModalTitle = document.getElementById('ratingModalTitle');
   const ratingModalSub = document.getElementById('ratingModalSub');
+  const ratingModalTier = document.getElementById('ratingModalTier');
   const ratingModalGrid = document.getElementById('ratingModalGrid');
   const closeRatingBtn = document.getElementById('closeRatingBtn');
   const clearRatingModalBtn = document.getElementById('clearRatingModalBtn');
@@ -148,10 +236,25 @@
   // -------------------------------------------------------------------------
   // Initialization
   // -------------------------------------------------------------------------
+  function applyViewMode(mode) {
+    const resolved = mode === 'compact' ? 'compact' : 'detailed';
+    activeViewMode = resolved;
+    if (timelineList) {
+      timelineList.classList.toggle('is-compact-grid', resolved === 'compact');
+    }
+    if (timelineContainer) {
+      timelineContainer.classList.toggle('is-compact-mode', resolved === 'compact');
+    }
+    document.querySelectorAll('#viewModeFilters .view-chip-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.view === resolved);
+    });
+  }
+
   function init() {
     loadStorage();
+    applyViewMode(activeViewMode);
     setupEventListeners();
-    if (activeSection === 'all' && activeStatus === 'all' && !searchQuery) {
+    if (activeSection === 'all' && activeStatus === 'all' && activeQuick === 'all' && activeEra === 'all' && !searchQuery) {
       hydrateInitialTimeline();
     } else {
       renderTimeline();
@@ -188,6 +291,10 @@
       const ratings = localStorage.getItem(STORAGE_KEY_RATINGS);
       if (ratings) {
         ratingsMap = JSON.parse(ratings);
+      }
+      const savedView = localStorage.getItem(STORAGE_KEY_VIEW_MODE);
+      if (savedView === 'compact' || savedView === 'detailed') {
+        activeViewMode = savedView;
       }
 
       // One-time migration of legacy v1 IDs (1-122) to v2 chronological IDs (1-284)
@@ -400,7 +507,7 @@
     if (nextItem) {
       currentContinueId = nextItem.id;
       currentContinueLabelIndex = nextIndex + 1;
-      if (continueTitle) continueTitle.textContent = `${nextItem.title} (${nextItem.year})`;
+      if (continueTitle) continueTitle.textContent = formatTitleWithYear(nextItem);
       if (continueBtn) {
         continueBtn.style.display = 'inline-flex';
         continueBtn.onclick = () => scrollToItem(nextItem.id);
@@ -428,7 +535,7 @@
     const lastItem = sectionItems.length > 0 ? sectionItems[sectionItems.length - 1] : null;
     if (lastItem) {
       if (bottomTitle) {
-        bottomTitle.textContent = `${lastItem.title} (${lastItem.year})`;
+        bottomTitle.textContent = formatTitleWithYear(lastItem);
       }
       bottomBtn.onclick = () => scrollToItem(lastItem.id);
     }
@@ -442,11 +549,14 @@
         activeSection = 'all';
       }
       activeStatus = 'all';
+      activeQuick = 'all';
+      activeEra = 'all';
+      if (eraSelect) eraSelect.value = 'all';
       searchQuery = '';
       if (searchInput) searchInput.value = '';
       if (clearSearchBtn) clearSearchBtn.style.display = 'none';
       document.querySelectorAll('.chip-btn').forEach(b => {
-        if (b.dataset.section === activeSection || b.dataset.status === 'all') {
+        if (b.dataset.section === activeSection || b.dataset.status === 'all' || b.dataset.quick === 'all' || b.dataset.view === activeViewMode) {
           b.classList.add('active');
         } else {
           b.classList.remove('active');
@@ -551,12 +661,14 @@
       `;
     }
 
-    const ratingLabel = userRating ? `★ ${userRating}/10` : '☆ Rate';
+    const ratingIcon = userRating ? STAR_FILLED_SVG : STAR_OUTLINE_SVG;
+    const ratingLabel = userRating ? `${userRating}/10` : 'Rate';
     const hasRatingClass = userRating ? 'has-rating' : '';
 
     return `
       <div class="user-rating-widget" data-id="${itemId}">
         <button type="button" class="user-rating-btn ${hasRatingClass}" data-id="${itemId}" aria-haspopup="dialog" title="${userRating ? `Change rating for ${title} (${userRating}/10)` : `Rate ${title} (1-10)`}">
+          ${ratingIcon}
           <span class="user-rating-value">${ratingLabel}</span>
         </button>
       </div>
@@ -709,6 +821,12 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       if (activeStatus === 'skipped' && !isSkipped) {
         return false;
       }
+      if (!matchesQuickFilter(item, activeQuick)) {
+        return false;
+      }
+      if (!matchesEraFilter(item, activeEra)) {
+        return false;
+      }
       // Search query
       if (searchQuery) {
         const q = searchQuery.toLowerCase();
@@ -796,7 +914,7 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
               class="card-poster-img"
               src="${item.poster_portrait}?${ASSET_VERSION}" 
               onerror="this.onerror=null; this.src='${item.poster_portrait_fallback || 'poster/portrait/' + item.id + '.jpg'}?${ASSET_VERSION}'"
-              alt="${item.title} (${item.year}) poster" 
+              alt="${formatTitleWithYear(item)} poster" 
               loading="lazy" 
               width="145" 
               height="215"
@@ -1011,6 +1129,43 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       });
     }
 
+    // Quick Focus Filters
+    const quickFiltersEl = document.getElementById('quickFilters');
+    if (quickFiltersEl) {
+      quickFiltersEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip-btn');
+        if (btn && btn.dataset.quick) {
+          document.querySelectorAll('#quickFilters .chip-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeQuick = btn.dataset.quick;
+          renderTimeline();
+        }
+      });
+    }
+
+    if (eraSelect) {
+      eraSelect.addEventListener('change', () => {
+        activeEra = eraSelect.value || 'all';
+        renderTimeline();
+      });
+    }
+
+    // Layout Density View Mode Toggle
+    const viewModeFiltersEl = document.getElementById('viewModeFilters');
+    if (viewModeFiltersEl) {
+      viewModeFiltersEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.view-chip-btn');
+        if (btn && btn.dataset.view) {
+          applyViewMode(btn.dataset.view);
+          try {
+            localStorage.setItem(STORAGE_KEY_VIEW_MODE, activeViewMode);
+          } catch (_) {
+            // Ignore storage quota errors
+          }
+        }
+      });
+    }
+
     // Status Filters
     document.getElementById('statusFilters').addEventListener('click', (e) => {
       const btn = e.target.closest('.chip-btn');
@@ -1056,8 +1211,11 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       clearSearchBtn.style.display = 'none';
       activeSection = 'Core Timeline';
       activeStatus = 'all';
+      activeQuick = 'all';
+      activeEra = 'all';
+      if (eraSelect) eraSelect.value = 'all';
       document.querySelectorAll('.chip-btn').forEach(b => {
-        if (b.dataset.section === 'Core Timeline' || b.dataset.status === 'all') {
+        if (b.dataset.section === 'Core Timeline' || b.dataset.status === 'all' || b.dataset.quick === 'all' || b.dataset.view === activeViewMode) {
           b.classList.add('active');
         } else {
           b.classList.remove('active');
@@ -1090,9 +1248,18 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
         ratingModalGrid.querySelectorAll('.rating-num-btn').forEach(b => {
           b.classList.toggle('is-preview', parseInt(b.dataset.rating, 10) <= hoverVal);
         });
+        if (ratingModalTier) {
+          ratingModalTier.textContent = RATING_TIER_LABELS[hoverVal] || `${hoverVal}/10`;
+          ratingModalTier.classList.add('is-active');
+        }
       });
       ratingModalGrid.addEventListener('mouseleave', () => {
         ratingModalGrid.querySelectorAll('.rating-num-btn.is-preview').forEach(b => b.classList.remove('is-preview'));
+        if (ratingModalTier && activeRatingItemId) {
+          const cur = ratingsMap[activeRatingItemId] || 0;
+          ratingModalTier.textContent = cur ? (RATING_TIER_LABELS[cur] || `${cur}/10`) : 'Hover or tap a score from 1 to 10';
+          ratingModalTier.classList.toggle('is-active', Boolean(cur));
+        }
       });
       ratingModalGrid.addEventListener('click', (e) => {
         const btn = e.target.closest('.rating-num-btn');
@@ -1229,18 +1396,30 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
     activeRatingItemId = id;
     const currentRating = ratingsMap[id] || 0;
 
+    if (ratingModalPoster) {
+      ratingModalPoster.src = `${item.poster_portrait}?${ASSET_VERSION}`;
+      ratingModalPoster.onerror = function () {
+        this.onerror = null;
+        this.src = `${item.poster_portrait_fallback || `poster/portrait/${item.id}.jpg`}?${ASSET_VERSION}`;
+      };
+      ratingModalPoster.alt = `${formatTitleWithYear(item)} poster`;
+    }
     if (ratingModalTitle) ratingModalTitle.textContent = item.title;
     if (ratingModalSub) {
-      ratingModalSub.textContent = currentRating
-        ? `Your rating: ${currentRating}/10 - Click any star to update`
-        : `${item.year} · ${item.category} · Select 1 to 10 stars`;
+      ratingModalSub.textContent = `${item.release_date} · ${item.category}`;
+    }
+    if (ratingModalTier) {
+      ratingModalTier.textContent = currentRating
+        ? (RATING_TIER_LABELS[currentRating] || `${currentRating}/10`)
+        : 'Hover or tap a score from 1 to 10';
+      ratingModalTier.classList.toggle('is-active', Boolean(currentRating));
     }
 
     let html = '';
     for (let r = 1; r <= 10; r++) {
       const isSelected = currentRating === r ? ' is-selected' : '';
       const isFilled = currentRating > 0 && r <= currentRating ? ' is-filled' : '';
-      html += `<button type="button" class="rating-num-btn${isSelected}${isFilled}" data-rating="${r}" title="Rate ${r} out of 10"><span class="num-star">★</span><span>${r}</span></button>`;
+      html += `<button type="button" class="rating-num-btn${isSelected}${isFilled}" data-rating="${r}" title="Rate ${r} out of 10 (${RATING_TIER_LABELS[r]})">${MODAL_STAR_SVG}<span class="num-val">${r}</span></button>`;
     }
     ratingModalGrid.innerHTML = html;
 

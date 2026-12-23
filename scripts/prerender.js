@@ -62,6 +62,15 @@ const LOCK_ICON_SVG = `<svg class="watched-lock-icon" width="12" height="12" vie
 
 console.log(`📊 Initial HUD (${DEFAULT_SECTION}): ${hudHoursFormatted} left, ${paceFormatted} pace (target ${targetPaceDate}), ${initialTotalCount} section titles / ${items.length} total`);
 
+function formatTitleWithYear(item) {
+  if (!item) return '';
+  const yr = item.year != null ? String(item.year) : '';
+  if (!yr || (yr !== 'TBA' && new RegExp(`\\b${yr}\\b`).test(item.title))) {
+    return item.title;
+  }
+  return `${item.title} (${yr})`;
+}
+
 // 2. Generate Compact Card Rating Trigger HTML (shared modal picker avoids 3,000+ inline buttons)
 function getRatingWidgetHtml(itemId, title) {
   return `
@@ -188,7 +197,7 @@ const cardsHtml = items.map((item, index) => {
                 class="card-poster-img"
                 src="${item.poster_portrait}?${ASSET_VERSION}" 
                 onerror="this.onerror=null; this.src='${item.poster_portrait_fallback || 'poster/portrait/' + item.id + '.jpg'}?${ASSET_VERSION}'"
-                alt="${item.title} (${item.year}) poster" 
+                alt="${formatTitleWithYear(item)} poster" 
                 loading="lazy" 
                 width="145" 
                 height="215"
@@ -239,7 +248,7 @@ ${getWatchProvidersHtml(item, isUnreleased)}
 const jsonLdItemListElements = items.map(item => ({
   '@type': 'ListItem',
   position: item.id,
-  name: `${item.title} (${item.year})`,
+  name: formatTitleWithYear(item),
   url: `https://marvelroadmap.gravitontva.dev/#title-card-${item.id}`,
   image: `https://marvelroadmap.gravitontva.dev/${item.poster_portrait}`,
   description: item.description || `${item.title} released in ${item.year} part of ${item.universe}.`
@@ -416,9 +425,9 @@ html = html.replace(
 );
 
 // Style & Script cache busters
-html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=15');
-html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=15');
-html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=20');
+html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=16');
+html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=16');
+html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=21');
 
 // Structured data replacement
 const structuredDataJson = JSON.stringify(structuredData, null, 2);
@@ -539,13 +548,13 @@ const lastItem = activeInitialItems[activeInitialItems.length - 1];
 if (firstItem) {
   html = html.replace(
     /<span class="continue-title" id="continueTitle">[\s\S]*?<\/span>/,
-    `<span class="continue-title" id="continueTitle">${firstItem.title} (${firstItem.year})</span>`
+    `<span class="continue-title" id="continueTitle">${formatTitleWithYear(firstItem)}</span>`
   );
 }
 if (lastItem) {
   html = html.replace(
     /<span class="bottom-title" id="bottomTitle">[\s\S]*?<\/span>/,
-    `<span class="bottom-title" id="bottomTitle">${lastItem.title} (${lastItem.year})</span>`
+    `<span class="bottom-title" id="bottomTitle">${formatTitleWithYear(lastItem)}</span>`
   );
 }
 
