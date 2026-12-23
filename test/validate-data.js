@@ -67,7 +67,9 @@ data.forEach((item, index) => {
   check(typeof item.runtime_mins === 'number' && item.runtime_mins > 0, `Item #${expectedId} invalid runtime_mins: ${item.runtime_mins}`);
   check(Boolean((item.trailer && item.trailer.startsWith('https://')) || (item.official_url && item.official_url.startsWith('https://'))), `Item #${expectedId} missing an official trailer or title page URL`);
   check(Boolean(item.description && item.description.length > 10), `Item #${expectedId} missing or too short description`);
-  check(Array.isArray(item.watch_providers) && item.watch_providers.length > 0, `Item #${expectedId} missing or empty watch_providers`);
+  const allowedProviders = new Set(['hotstar', 'vi', 'prime']);
+  check(Array.isArray(item.watch_providers) && item.watch_providers.every(p => allowedProviders.has(p)), `Item #${expectedId} invalid watch_providers`);
+  check(!/\bis an? (?:American|20\d{2}|19\d{2}|upcoming)\b.*?(?:television series|animated|web series|superhero film|feature film|short film)/i.test(item.description), `Item #${expectedId} contains generic boilerplate description`);
 
   // Check that media exists on disk
   const portraitPath = path.resolve(__dirname, '..', item.poster_portrait);
@@ -163,9 +165,11 @@ check(indexHtml.includes('href="/assets/icon.svg?v=2"') && indexHtml.includes('h
 check(!indexHtml.includes("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23e50914'"), 'index.html must not contain legacy red M favicon');
 
 check(indexHtml.includes('<title>Marvel Multiverse Roadmap | MCU Watch Order &amp; Tracker</title>'), 'index.html missing targeted consistent SEO <title>');
-check(indexHtml.includes('href="style/style.css?v=14"'), 'index.html must use style/style.css?v=14');
-check(indexHtml.includes('src="data/data.js?v=14"'), 'index.html must use data/data.js?v=14');
-check(indexHtml.includes('src="scripts/app.js?v=19"'), 'index.html must use scripts/app.js?v=19');
+check(indexHtml.includes('href="style/style.css?v=15"'), 'index.html must use style/style.css?v=15');
+check(indexHtml.includes('src="data/data.js?v=15"'), 'index.html must use data/data.js?v=15');
+check(indexHtml.includes('src="scripts/app.js?v=20"'), 'index.html must use scripts/app.js?v=20');
+check(indexHtml.includes('id="ratingModal"') && !indexHtml.includes('class="rating-popover"'), 'index.html must use the shared #ratingModal instead of inline .rating-popover trees');
+check(indexHtml.includes('Not on major OTT / Archive') && indexHtml.includes('Upcoming / Not Released Yet'), 'index.html must render honest Archive and Upcoming watch status badges instead of fallback OTT links');
 check(indexHtml.includes('id="upcomingCountdownShell"') && indexHtml.includes('id="upcomingStatusBadge"') && !indexHtml.includes('upcoming-card-progress-track'), 'index.html top-center upcoming countdown card must not contain a countdown progress bar');
 const ciWorkflowPath = path.resolve(__dirname, '../.github/workflows/ci-cd.yml');
 const ciWorkflow = fs.readFileSync(ciWorkflowPath, 'utf8');
@@ -397,7 +401,8 @@ if (fs.existsSync(appJsPath)) {
   check(appJs.includes('getSectionItems'), 'app.js must support section-scoped calculations and filtering');
   check(appJs.includes('updateBottomButton'), 'app.js must support section-scoped Go to Bottom navigation');
   check(appJs.includes('delete ratingsMap[id]'), 'app.js missing rating cleanup on unmark/skip');
-  check(appJs.includes("card.classList.remove('has-open-popover')"), 'app.js missing popover cleanup in updateSingleRatingWidget');
+  check(appJs.includes('openRatingModal') && appJs.includes('ratingModalGrid'), 'app.js must implement the shared #ratingModal star picker');
+  check(appJs.includes('Not on major OTT / Archive') && appJs.includes('Upcoming / Not Released Yet'), 'app.js must render honest Archive and Upcoming badges when watch_providers is empty');
   check(appJs.includes("let activeSection = 'Core Timeline';"), 'app.js must default activeSection to Core Timeline');
   check(!appJs.includes('hudScopeLabel'), 'app.js must remove obsolete hudScopeLabel references');
   check(appJs.includes('getSectionPaceTargetDate') && appJs.includes("item.type === 'movie'") && appJs.includes('item.release_date < nextDate') && appJs.includes('-12-31'), 'app.js must target the next upcoming dated movie per section or December 31 of the current year');
@@ -478,7 +483,7 @@ if (fs.existsSync(supportPath)) {
   const supportUpdateDates = [...supportHtml.matchAll(/class="last-updated-date">([^<]+)</g)].map(match => match[1]);
   check(supportUpdateDates.length === 2, 'support.html must show Last Updated in both header and footer');
   check(supportUpdateDates.every(date => date === homepageUpdateDates[0]), 'support.html Last Updated dates must match the homepage');
-  check(supportHtml.includes('href="/style/style.css?v=14"'), 'support.html must use /style/style.css?v=14');
+  check(supportHtml.includes('href="/style/style.css?v=15"'), 'support.html must use /style/style.css?v=15');
   check(supportHtml.includes('"@type": "BreadcrumbList"') || supportHtml.includes('"@type":"BreadcrumbList"'), 'support.html missing BreadcrumbList JSON-LD');
 }
 
@@ -503,7 +508,7 @@ if (fs.existsSync(supportersPath)) {
   const supportersUpdateDates = [...supportersHtml.matchAll(/class="last-updated-date">([^<]+)</g)].map(match => match[1]);
   check(supportersUpdateDates.length === 2, 'supporters.html must show Last Updated in both header and footer');
   check(supportersUpdateDates.every(date => date === homepageUpdateDates[0]), 'supporters.html Last Updated dates must match the homepage');
-  check(supportersHtml.includes('href="/style/style.css?v=14"'), 'supporters.html must use /style/style.css?v=14');
+  check(supportersHtml.includes('href="/style/style.css?v=15"'), 'supporters.html must use /style/style.css?v=15');
   check(supportersHtml.includes('"@type": "BreadcrumbList"') || supportersHtml.includes('"@type":"BreadcrumbList"'), 'supporters.html missing BreadcrumbList JSON-LD');
 }
 
@@ -519,7 +524,7 @@ if (fs.existsSync(privacyPolicyPath)) {
   const privacyUpdateDates = [...privacyHtml.matchAll(/class="last-updated-date">([^<]+)</g)].map(match => match[1]);
   check(privacyUpdateDates.length === 2, 'privacy-policy.html must show Last Updated in both header and footer');
   check(privacyUpdateDates.every(date => date === homepageUpdateDates[0]), 'privacy-policy.html Last Updated dates must match the homepage');
-  check(privacyHtml.includes('href="/style/style.css?v=14"'), 'privacy-policy.html must use /style/style.css?v=14');
+  check(privacyHtml.includes('href="/style/style.css?v=15"'), 'privacy-policy.html must use /style/style.css?v=15');
   check(privacyHtml.includes('marvel_roadmap_migrated_v2_284'), 'privacy-policy.html must document marvel_roadmap_migrated_v2_284 storage key');
   check(privacyHtml.includes('separated by website origin') && privacyHtml.includes('Export Progress') && privacyHtml.includes('Import Progress'), 'privacy-policy.html must explain origin-specific storage and progress transfer');
   check(privacyHtml.includes('"@type": "BreadcrumbList"') || privacyHtml.includes('"@type":"BreadcrumbList"'), 'privacy-policy.html missing BreadcrumbList JSON-LD');
