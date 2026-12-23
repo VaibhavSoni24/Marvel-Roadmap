@@ -71,11 +71,10 @@ The application maintains a strict z-index stacking model to prevent card overla
 | Layer | CSS Class / Selector | `z-index` | Purpose |
 | :--- | :--- | :---: | :--- |
 | **Toast Notifications** | `.toast-container` | `1100` | Always on top of all modals and menus |
-| **Trailer Modal Overlay** | `.modal-overlay` | `1000` | Fullscreen backdrop dialog |
+| **Shared Dialog Overlays** | `.modal-overlay` (`#trailerModal`, `#ratingModal`) | `1000` | Fullscreen backdrop dialogs for trailers & 1-10 star rating |
 | **Online Presence Badge** | `.online-presence` | `100` | Fixed top-right live visitor indicator |
 | **Floating Navigation** | `.floating-fab` | `95` | Bottom-left & bottom-right jump FABs |
 | **Sticky HUD Rail** | `.sticky-hud-rail` | `90` | Floats cleanly above all scrolling cards |
-| **Active Popovers** | `.has-open-popover` | `60` | Elevates card above adjacent siblings |
 | **Timeline Nodes** | `.timeline-node` | `10` | Central numbered milestone circles |
 | **Central Rail Line** | `.timeline-central-rail` | `1` | Alternating gradient timeline spine |
 | **Dynamic Hero Canvas** | `.hero-bg` | `0` | Crossfading ambient poster background |

@@ -113,7 +113,7 @@ When updating entries in `data/data.json`:
 }
 ```
 
-*Note: Whenever `data/data.json` is modified, make sure `data/data.js` matches its content identically, and update `LAST_UPDATED_ISO` / `LAST_UPDATED_DISPLAY` in `scripts/prerender.js`.*
+*Note: Use verified `watch_providers` entries (`"hotstar"`, `"vi"`, `"prime"`) or `[]` for archival/upcoming titles with no major OTT stream. Whenever `data/data.json` is modified, make sure `data/data.js` matches its content identically, and update `LAST_UPDATED_ISO` / `LAST_UPDATED_DISPLAY` in `scripts/prerender.js`.*
 
 ### Re-release / Extended Cut Movie Card Rule
 If adding or updating a theatrical re-release or extended cut of a film already in the roadmap (such as *Avengers: Endgame Encore* or *Spider-Man: (Brand New) Brand New Day*):

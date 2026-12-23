@@ -70,13 +70,13 @@
 - **📺 Series vs. Movie Specific Metrics**:
   - **Movies**: Displays total watch time (e.g. `2h 00m`).
   - **Series**: Displays **Total Time**, **Average Time per Episode**, and **Total Episodes** (e.g. `11h 42m | 54m/ep | 13 eps`).
-- **📺 "Where to Watch" Streaming Affiliates**:
-  - Direct deep-links with official high-resolution badges for **Disney+ Hotstar, Amazon Prime Video, and Vi Movies & TV**.
-  - One-click redirection to official stream, buy, or rent pages.
+- **📺 Audited "Where to Watch" Availability Badges**:
+  - Direct deep-links with official high-resolution badges for **Disney+ Hotstar, Amazon Prime Video, and Vi Movies & TV** on verified streaming titles.
+  - Honest non-clickable status badges (**Not on major OTT / Archive** and **Upcoming / Not Released Yet**) for obscure vintage entries and unreleased projects instead of generic fallback links.
   - Powered by our Amazon Associates program partner integration (`vaibhavson083-21`).
 - **⭐ Official & Personal Ratings**:
   - Displays the available reference score for each title, or an anticipated label when no rating is available.
-  - Interactive **Your Rating** popover widget (1-10 stars) with smooth micro-animations and instant local persistence.
+  - Clean single-button **Rate / Your Rating** trigger opening a shared **1-10 Star Rating Modal** with hover previews and instant local persistence.
 - **💾 100% LocalStorage Persistence**:
   - Tracks **Mark as Watched**, **Skip**, and **Personal Ratings** directly on your device with instant feedback.
   - One-click **Reset All Progress** in footer.
