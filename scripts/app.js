@@ -110,6 +110,13 @@
 
   const shareBtn = document.getElementById('shareBtn');
   const copyLinkBtn = document.getElementById('copyLinkBtn');
+  const ratingModal = document.getElementById('ratingModal');
+  const ratingModalTitle = document.getElementById('ratingModalTitle');
+  const ratingModalSub = document.getElementById('ratingModalSub');
+  const ratingModalGrid = document.getElementById('ratingModalGrid');
+  const closeRatingBtn = document.getElementById('closeRatingBtn');
+  const clearRatingModalBtn = document.getElementById('clearRatingModalBtn');
+  let activeRatingItemId = null;
   const exportProgressBtn = document.getElementById('exportProgressBtn');
   const importProgressBtn = document.getElementById('importProgressBtn');
   const importProgressFile = document.getElementById('importProgressFile');
@@ -523,69 +530,35 @@
   }
 
   // -------------------------------------------------------------------------
-  // Render Custom Rating Popover Widget
+  // Render Compact Card Rating Trigger (uses shared #ratingModal picker)
   // -------------------------------------------------------------------------
   function getRatingWidgetHtml(itemId, userRating, title, isWatched) {
     if (typeof isWatched === 'undefined') {
       isWatched = watchedSet.has(itemId) && !skippedSet.has(itemId);
     }
 
-    let buttonsHtml = '';
-    for (let r = 1; r <= 10; r++) {
-      const isSelected = (userRating == r) ? 'is-selected' : '';
-      buttonsHtml += `
-        <button type="button" class="rating-num-btn ${isSelected}" data-id="${itemId}" data-rating="${r}" title="Rate ${r} out of 10">
-          <span class="num-star">★</span>
-          <span>${r}</span>
-        </button>
-      `;
-    }
-
     if (!isWatched) {
       return `
         <div class="user-rating-widget" data-id="${itemId}">
-          <button type="button" class="user-rating-btn is-locked" data-id="${itemId}" aria-disabled="true" aria-expanded="false" title="Mark as watched to rate">
+          <button type="button" class="user-rating-btn is-locked" data-id="${itemId}" aria-disabled="true" title="Mark as watched to rate">
             <svg class="rating-lock-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
               <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
             </svg>
-            <span class="user-rating-prefix">YOUR RATING:</span>
-            <span class="user-rating-value">_ / 10</span>
+            <span class="user-rating-value">Rate</span>
           </button>
-          <div class="rating-popover" role="dialog" aria-hidden="true">
-            <div class="rating-popover-header">
-              <span class="popover-title">Your Rating</span>
-            </div>
-            <div class="rating-grid">
-              ${buttonsHtml}
-            </div>
-          </div>
         </div>
       `;
     }
 
-    const ratingLabel = userRating ? `${userRating} / 10` : '_ / 10';
+    const ratingLabel = userRating ? `★ ${userRating}/10` : '☆ Rate';
     const hasRatingClass = userRating ? 'has-rating' : '';
-    const clearBtn = userRating ? `<button type="button" class="btn-clear-rating" data-id="${itemId}" title="Clear your rating">Clear</button>` : '';
 
     return `
       <div class="user-rating-widget" data-id="${itemId}">
-        <button type="button" class="user-rating-btn ${hasRatingClass}" data-id="${itemId}" aria-expanded="false" aria-haspopup="dialog" title="${userRating ? `Change rating for ${title} (${userRating}/10)` : `Rate ${title} (1-10)`}">
-          <span class="user-rating-prefix">YOUR RATING:</span>
+        <button type="button" class="user-rating-btn ${hasRatingClass}" data-id="${itemId}" aria-haspopup="dialog" title="${userRating ? `Change rating for ${title} (${userRating}/10)` : `Rate ${title} (1-10)`}">
           <span class="user-rating-value">${ratingLabel}</span>
-          <svg class="rating-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
         </button>
-        <div class="rating-popover" role="dialog" aria-hidden="true">
-          <div class="rating-popover-header">
-            <span class="popover-title">Your Rating</span>
-            ${clearBtn}
-          </div>
-          <div class="rating-grid">
-            ${buttonsHtml}
-          </div>
-        </div>
       </div>
     `;
   }
@@ -659,10 +632,21 @@
   // -------------------------------------------------------------------------
 const AMAZON_ASSOCIATE_TAG = 'vaibhavson083-21';
 
-function getWatchProvidersHtml(item) {
-  const providers = Array.isArray(item.watch_providers) && item.watch_providers.length > 0 
-    ? item.watch_providers 
-    : ['hotstar', 'prime'];
+function getWatchProvidersHtml(item, isUnreleased = false) {
+  if (isUnreleased) {
+    return `              <div class="card-watch-on">
+                <span class="watch-on-label">WATCH ON</span>
+                <div class="watch-provider-icons"><span class="watch-on-pill is-upcoming">Upcoming / Not Released Yet</span></div>
+              </div>`;
+  }
+
+  const providers = Array.isArray(item.watch_providers) ? item.watch_providers : [];
+  if (providers.length === 0) {
+    return `              <div class="card-watch-on">
+                <span class="watch-on-label">WATCH ON</span>
+                <div class="watch-provider-icons"><span class="watch-on-pill is-archive">Not on major OTT / Archive</span></div>
+              </div>`;
+  }
 
   const providerMeta = {
     hotstar: {
@@ -690,6 +674,13 @@ function getWatchProvidersHtml(item) {
     if (!meta) return '';
     return `<a href="${meta.url}" target="_blank" rel="noopener noreferrer" class="provider-badge" title="${meta.title}"><img src="${meta.icon}" alt="${meta.name}" width="34" height="34" loading="lazy" /></a>`;
   }).filter(Boolean).join('');
+
+  if (!badges) {
+    return `              <div class="card-watch-on">
+                <span class="watch-on-label">WATCH ON</span>
+                <div class="watch-provider-icons"><span class="watch-on-pill is-archive">Not on major OTT / Archive</span></div>
+              </div>`;
+  }
 
   return `              <div class="card-watch-on">
                 <span class="watch-on-label">WATCH ON</span>
@@ -834,7 +825,7 @@ function getWatchProvidersHtml(item) {
               ${ratingWidgetMarkup}
             </div>
 
-            ${getWatchProvidersHtml(item)}
+            ${getWatchProvidersHtml(item, isUnreleased)}
 
             <div class="card-actions">
               <button type="button" class="btn-card btn-watched ${isWatched ? 'is-active' : ''} ${isUnreleased ? 'is-unreleased' : ''}" data-id="${item.id}" ${isUnreleased ? `disabled aria-disabled="true" title="Releases on ${item.release_date} - cannot mark as watched yet"` : 'title="Toggle watched status"'}>
@@ -976,7 +967,7 @@ function getWatchProvidersHtml(item) {
         return;
       }
 
-      // 4. Rating Trigger Button
+      // 4. Rating Trigger Button -> Opens Shared Compact Star Picker Modal
       const ratingBtn = e.target.closest('.user-rating-btn');
       if (ratingBtn) {
         e.stopPropagation();
@@ -985,46 +976,7 @@ function getWatchProvidersHtml(item) {
           showToast('Mark as watched first to rate');
           return;
         }
-
-        const widget = ratingBtn.closest('.user-rating-widget');
-        if (!widget) return;
-        const isOpen = widget.classList.contains('is-open');
-
-        // Close all open rating popovers
-        closeAllRatingPopovers();
-
-        // Toggle clicked
-        if (!isOpen) {
-          widget.classList.add('is-open');
-          const tItem = widget.closest('.timeline-item');
-          if (tItem) tItem.classList.add('has-open-popover');
-          ratingBtn.setAttribute('aria-expanded', 'true');
-          const pop = widget.querySelector('.rating-popover');
-          if (pop) pop.setAttribute('aria-hidden', 'false');
-        }
-        return;
-      }
-
-      // 5. Rating Number Selection
-      const numBtn = e.target.closest('.rating-num-btn');
-      if (numBtn) {
-        e.stopPropagation();
-        const id = parseInt(numBtn.dataset.id, 10);
-        const rating = parseInt(numBtn.dataset.rating, 10);
-        if (id && rating) {
-          setPersonalRating(id, rating);
-        }
-        return;
-      }
-
-      // 6. Rating Clear Button
-      const clearBtn = e.target.closest('.btn-clear-rating');
-      if (clearBtn) {
-        e.stopPropagation();
-        const id = parseInt(clearBtn.dataset.id, 10);
-        if (id) {
-          clearPersonalRating(id);
-        }
+        openRatingModal(id);
         return;
       }
     });
@@ -1034,13 +986,6 @@ function getWatchProvidersHtml(item) {
       const itemEl = e.target.closest('.timeline-item');
       if (itemEl && itemEl.dataset.id) {
         setBackground(parseInt(itemEl.dataset.id, 10));
-      }
-    });
-
-    // Close rating popovers when clicking outside
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('.user-rating-widget')) {
-        closeAllRatingPopovers();
       }
     });
 
@@ -1129,6 +1074,38 @@ function getWatchProvidersHtml(item) {
     trailerModal.addEventListener('click', (e) => {
       if (e.target === trailerModal) closeTrailer();
     });
+
+    // Shared Compact Star Rating Modal Events
+    if (closeRatingBtn) closeRatingBtn.addEventListener('click', closeAllRatingPopovers);
+    if (ratingModal) {
+      ratingModal.addEventListener('click', (e) => {
+        if (e.target === ratingModal) closeAllRatingPopovers();
+      });
+    }
+    if (ratingModalGrid) {
+      ratingModalGrid.addEventListener('mouseover', (e) => {
+        const btn = e.target.closest('.rating-num-btn');
+        if (!btn) return;
+        const hoverVal = parseInt(btn.dataset.rating, 10);
+        ratingModalGrid.querySelectorAll('.rating-num-btn').forEach(b => {
+          b.classList.toggle('is-preview', parseInt(b.dataset.rating, 10) <= hoverVal);
+        });
+      });
+      ratingModalGrid.addEventListener('mouseleave', () => {
+        ratingModalGrid.querySelectorAll('.rating-num-btn.is-preview').forEach(b => b.classList.remove('is-preview'));
+      });
+      ratingModalGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('.rating-num-btn');
+        if (!btn || !activeRatingItemId) return;
+        const rating = parseInt(btn.dataset.rating, 10);
+        if (rating) setPersonalRating(activeRatingItemId, rating);
+      });
+    }
+    if (clearRatingModalBtn) {
+      clearRatingModalBtn.addEventListener('click', () => {
+        if (activeRatingItemId) clearPersonalRating(activeRatingItemId);
+      });
+    }
 
     // Share, copy, and private progress backup
     shareBtn.addEventListener('click', handleShare);
@@ -1241,19 +1218,54 @@ function getWatchProvidersHtml(item) {
   }
 
   // -------------------------------------------------------------------------
-  // Rating Actions
+  // Shared Compact Star Rating Modal Actions
   // -------------------------------------------------------------------------
+  function openRatingModal(id) {
+    if (!ratingModal || !ratingModalGrid) return;
+    const item = items.find(it => it.id === id);
+    if (!item) return;
+
+    lastActiveElement = document.activeElement;
+    activeRatingItemId = id;
+    const currentRating = ratingsMap[id] || 0;
+
+    if (ratingModalTitle) ratingModalTitle.textContent = item.title;
+    if (ratingModalSub) {
+      ratingModalSub.textContent = currentRating
+        ? `Your rating: ${currentRating}/10 - Click any star to update`
+        : `${item.year} · ${item.category} · Select 1 to 10 stars`;
+    }
+
+    let html = '';
+    for (let r = 1; r <= 10; r++) {
+      const isSelected = currentRating === r ? ' is-selected' : '';
+      const isFilled = currentRating > 0 && r <= currentRating ? ' is-filled' : '';
+      html += `<button type="button" class="rating-num-btn${isSelected}${isFilled}" data-rating="${r}" title="Rate ${r} out of 10"><span class="num-star">★</span><span>${r}</span></button>`;
+    }
+    ratingModalGrid.innerHTML = html;
+
+    if (clearRatingModalBtn) {
+      clearRatingModalBtn.hidden = !currentRating;
+    }
+
+    ratingModal.classList.add('open');
+    ratingModal.setAttribute('aria-hidden', 'false');
+    setTimeout(() => {
+      const targetBtn = ratingModalGrid.querySelector('.rating-num-btn.is-selected') || ratingModalGrid.querySelector('.rating-num-btn');
+      if (targetBtn) targetBtn.focus();
+    }, 40);
+  }
+
   function closeAllRatingPopovers() {
-    document.querySelectorAll('.timeline-item.has-open-popover').forEach(item => {
-      item.classList.remove('has-open-popover');
-    });
-    document.querySelectorAll('.user-rating-widget.is-open').forEach(w => {
-      w.classList.remove('is-open');
-      const btn = w.querySelector('.user-rating-btn');
-      if (btn) btn.setAttribute('aria-expanded', 'false');
-      const pop = w.querySelector('.rating-popover');
-      if (pop) pop.setAttribute('aria-hidden', 'true');
-    });
+    if (!ratingModal) return;
+    const wasOpen = ratingModal.classList.contains('open');
+    ratingModal.classList.remove('open');
+    ratingModal.setAttribute('aria-hidden', 'true');
+    activeRatingItemId = null;
+    if (wasOpen && lastActiveElement && typeof lastActiveElement.focus === 'function') {
+      lastActiveElement.focus();
+      lastActiveElement = null;
+    }
   }
 
   function setPersonalRating(id, rating) {
@@ -1280,7 +1292,6 @@ function getWatchProvidersHtml(item) {
   function updateSingleRatingWidget(id) {
     const card = document.getElementById(`title-card-${id}`);
     if (!card) return;
-    card.classList.remove('has-open-popover');
     const widget = card.querySelector('.user-rating-widget');
     if (!widget) return;
 

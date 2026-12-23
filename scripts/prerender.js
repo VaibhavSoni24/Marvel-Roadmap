@@ -38,8 +38,8 @@ const totalHours = Math.floor(totalRuntimeMins / 60);
 const totalMins = totalRuntimeMins % 60;
 const hudHoursFormatted = `${totalHours}h ${totalMins.toString().padStart(2, '0')}m`;
 
-const LAST_UPDATED_ISO = '2026-12-20';
-const LAST_UPDATED_DISPLAY = '20|12|2026';
+const LAST_UPDATED_ISO = '2026-12-23';
+const LAST_UPDATED_DISPLAY = '23|12|2026';
 const ASSET_VERSION = 'v=20261218_5';
 
 const nextUpcomingMovieDate = activeInitialItems.reduce((nextDate, item) => {
@@ -62,43 +62,37 @@ const LOCK_ICON_SVG = `<svg class="watched-lock-icon" width="12" height="12" vie
 
 console.log(`📊 Initial HUD (${DEFAULT_SECTION}): ${hudHoursFormatted} left, ${paceFormatted} pace (target ${targetPaceDate}), ${initialTotalCount} section titles / ${items.length} total`);
 
-// 2. Generate HTML for rating widget
+// 2. Generate Compact Card Rating Trigger HTML (shared modal picker avoids 3,000+ inline buttons)
 function getRatingWidgetHtml(itemId, title) {
-  let buttonsHtml = '';
-  for (let r = 1; r <= 10; r++) {
-    buttonsHtml += `
-            <button type="button" class="rating-num-btn" data-id="${itemId}" data-rating="${r}" title="Rate ${r} out of 10">
-              <span class="num-star">★</span>
-              <span>${r}</span>
-            </button>`;
-  }
-
   return `
                   <div class="user-rating-widget" data-id="${itemId}">
-                    <button type="button" class="user-rating-btn is-locked" data-id="${itemId}" aria-disabled="true" aria-expanded="false" title="Mark as watched to rate">
+                    <button type="button" class="user-rating-btn is-locked" data-id="${itemId}" aria-disabled="true" title="Mark as watched to rate">
                       <svg class="rating-lock-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                         <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                       </svg>
-                      <span class="user-rating-prefix">YOUR RATING:</span>
-                      <span class="user-rating-value">_ / 10</span>
+                      <span class="user-rating-value">Rate</span>
                     </button>
-                    <div class="rating-popover" role="dialog" aria-hidden="true">
-                      <div class="rating-popover-header">
-                        <span class="popover-title">Your Rating</span>
-                      </div>
-                      <div class="rating-grid">${buttonsHtml}
-                      </div>
-                    </div>
                   </div>`;
 }
 
 const AMAZON_ASSOCIATE_TAG = 'vaibhavson083-21';
 
-function getWatchProvidersHtml(item) {
-  const providers = Array.isArray(item.watch_providers) && item.watch_providers.length > 0 
-    ? item.watch_providers 
-    : ['hotstar', 'prime'];
+function getWatchProvidersHtml(item, isUnreleased = false) {
+  if (isUnreleased) {
+    return `              <div class="card-watch-on">
+                <span class="watch-on-label">WATCH ON</span>
+                <div class="watch-provider-icons"><span class="watch-on-pill is-upcoming">Upcoming / Not Released Yet</span></div>
+              </div>`;
+  }
+
+  const providers = Array.isArray(item.watch_providers) ? item.watch_providers : [];
+  if (providers.length === 0) {
+    return `              <div class="card-watch-on">
+                <span class="watch-on-label">WATCH ON</span>
+                <div class="watch-provider-icons"><span class="watch-on-pill is-archive">Not on major OTT / Archive</span></div>
+              </div>`;
+  }
 
   const providerMeta = {
     hotstar: {
@@ -126,6 +120,13 @@ function getWatchProvidersHtml(item) {
     if (!meta) return '';
     return `<a href="${meta.url}" target="_blank" rel="noopener noreferrer" class="provider-badge" title="${meta.title}"><img src="${meta.icon}" alt="${meta.name}" width="34" height="34" loading="lazy" /></a>`;
   }).filter(Boolean).join('');
+
+  if (!badges) {
+    return `              <div class="card-watch-on">
+                <span class="watch-on-label">WATCH ON</span>
+                <div class="watch-provider-icons"><span class="watch-on-pill is-archive">Not on major OTT / Archive</span></div>
+              </div>`;
+  }
 
   return `              <div class="card-watch-on">
                 <span class="watch-on-label">WATCH ON</span>
@@ -215,7 +216,7 @@ const cardsHtml = items.map((item, index) => {
 ${ratingWidget}
               </div>
 
-${getWatchProvidersHtml(item)}
+${getWatchProvidersHtml(item, isUnreleased)}
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched${isUnreleased ? ' is-unreleased' : ''}" data-id="${item.id}" ${isUnreleased ? `disabled aria-disabled="true" title="Releases on ${item.release_date} - cannot mark as watched yet"` : 'title="Toggle watched status"'}>
@@ -271,7 +272,7 @@ const faqs = [
   },
   {
     q: 'Can I track my watch progress, calculate daily pace, and rate Marvel titles privately?',
-    a: 'Yes. The roadmap includes interactive "Mark Watched" and "Skip" toggles, a section-aware daily watch pace calculator HUD, and a 1-10 star personal rating widget unlocked after watching a title. Progress and ratings stay in this browser. Use Export Progress and Import Progress to move a backup between site addresses or browsers, because browser storage is isolated by origin.'
+    a: 'Yes. The roadmap includes interactive "Mark Watched" and "Skip" toggles, a section-aware daily watch pace calculator HUD, and a compact 1-10 star personal rating modal unlocked after watching a title. Progress and ratings stay in this browser. Use Export Progress and Import Progress to move a backup between site addresses or browsers, because browser storage is isolated by origin.'
   }
 ];
 
@@ -415,9 +416,9 @@ html = html.replace(
 );
 
 // Style & Script cache busters
-html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=14');
-html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=14');
-html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=19');
+html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=15');
+html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=15');
+html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=20');
 
 // Structured data replacement
 const structuredDataJson = JSON.stringify(structuredData, null, 2);

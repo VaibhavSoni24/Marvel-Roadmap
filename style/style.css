@@ -1466,87 +1466,56 @@ body {
   transform: rotate(180deg);
 }
 
-.rating-popover {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  width: 240px;
-  background: rgba(14, 17, 24, 0.97);
-  border: 1px solid rgba(250, 204, 21, 0.3);
-  backdrop-filter: blur(20px);
-  border-radius: var(--radius-md);
-  padding: 10px 12px;
-  z-index: 250;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.88), 0 0 20px rgba(250, 204, 21, 0.12);
-  display: none;
-  flex-direction: column;
+.rating-modal-dialog {
+  max-width: 400px;
+}
+
+.rating-modal-sub {
+  margin-top: 3px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.rating-modal-body {
+  padding: 18px 20px;
+}
+
+.rating-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
   gap: 8px;
-  animation: popoverFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.user-rating-widget.is-open .rating-popover {
-  display: flex;
-}
-
-@keyframes popoverFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.97);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.rating-popover-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding-bottom: 6px;
-}
-
-.popover-title {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+.rating-modal-footer {
+  justify-content: flex-end;
+  min-height: 20px;
 }
 
 .btn-clear-rating {
-  background: none;
-  border: none;
-  color: #ef4444;
-  font-size: 0.72rem;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
+  font-size: 0.76rem;
   font-weight: 700;
   cursor: pointer;
-  padding: 2px 6px;
-  border-radius: 4px;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
   transition: all 0.15s;
 }
 
 .btn-clear-rating:hover {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
-}
-
-.rating-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
+  background: rgba(239, 68, 68, 0.25);
+  color: #fecaca;
 }
 
 .rating-num-btn {
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
   color: #e2e8f0;
-  padding: 6px 0;
+  padding: 10px 0;
   font-family: var(--font-brand);
-  font-size: 0.96rem;
+  font-size: 1.05rem;
   font-weight: 800;
   cursor: pointer;
   display: flex;
@@ -1554,38 +1523,67 @@ body {
   align-items: center;
   justify-content: center;
   line-height: 1;
-  gap: 2px;
+  gap: 3px;
   transition: all 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .rating-num-btn .num-star {
-  font-size: 0.62rem;
-  color: rgba(250, 204, 21, 0.5);
+  font-size: 0.78rem;
+  color: rgba(250, 204, 21, 0.4);
   transition: color 0.15s;
 }
 
-.rating-num-btn:hover {
-  background: rgba(250, 204, 21, 0.18);
-  border-color: var(--accent-gold);
+.rating-num-btn:hover,
+.rating-num-btn.is-preview {
+  background: rgba(250, 204, 21, 0.16);
+  border-color: rgba(250, 204, 21, 0.7);
   color: #fff;
-  transform: translateY(-2px) scale(1.08);
-  box-shadow: 0 4px 12px rgba(250, 204, 21, 0.3);
+  transform: translateY(-2px);
 }
 
-.rating-num-btn:hover .num-star {
+.rating-num-btn:hover .num-star,
+.rating-num-btn.is-preview .num-star,
+.rating-num-btn.is-filled .num-star {
   color: var(--accent-gold);
+}
+
+.rating-num-btn.is-filled {
+  background: rgba(250, 204, 21, 0.12);
+  border-color: rgba(250, 204, 21, 0.4);
 }
 
 .rating-num-btn.is-selected {
   background: var(--accent-gold);
   border-color: #fef08a;
   color: #0b0d13;
-  box-shadow: 0 0 12px rgba(250, 204, 21, 0.5);
-  transform: scale(1.04);
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
 }
 
 .rating-num-btn.is-selected .num-star {
   color: #0b0d13;
+}
+
+.watch-on-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  line-height: 1.25;
+}
+
+.watch-on-pill.is-archive {
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: var(--text-muted);
+}
+
+.watch-on-pill.is-upcoming {
+  background: rgba(132, 204, 22, 0.1);
+  border: 1px solid rgba(132, 204, 22, 0.28);
+  color: #bef264;
 }
 
 /* Watch Providers / Where to Watch */
@@ -2532,12 +2530,6 @@ body {
     width: 30px;
     height: 30px;
     border-radius: 6px;
-  }
-
-  .rating-popover {
-    width: 220px;
-    max-width: calc(100vw - 36px);
-    right: 0;
   }
 
   .chips-group {
