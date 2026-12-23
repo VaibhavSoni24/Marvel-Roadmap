@@ -1,7 +1,7 @@
 const MARVEL_DATA = [
   {
     "id": 1,
-    "title": "Captain America (1944 Serial)",
+    "title": "Captain America (Serial)",
     "release_date": "1944-02-05",
     "year": 1944,
     "type": "series",
@@ -24,7 +24,7 @@ const MARVEL_DATA = [
   },
   {
     "id": 2,
-    "title": "The Marvel Super Heroes (1966)",
+    "title": "The Marvel Super Heroes",
     "release_date": "1966-09-07",
     "year": 1966,
     "type": "series",
@@ -47,7 +47,7 @@ const MARVEL_DATA = [
   },
   {
     "id": 3,
-    "title": "Spider-Man (1967)",
+    "title": "Spider-Man",
     "release_date": "1967-09-09",
     "year": 1967,
     "type": "series",
@@ -65,12 +65,12 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/3.webp",
     "poster_portrait_fallback": "poster/portrait/3.jpg",
     "poster_landscape_fallback": "poster/landscape/3.jpg",
-    "description": "Classic 1967-1970 animated series debuting Peter Parker's animated adventures and the iconic theme song.",
+    "description": "Swinging 1967 Grantray-Lawrence series that swung Spider-Man into animation alongside his unforgettable theme song.",
     "watch_providers": []
   },
   {
     "id": 4,
-    "title": "The Fantastic Four (1967)",
+    "title": "The Fantastic Four",
     "release_date": "1967-09-09",
     "year": 1967,
     "type": "series",
@@ -93,7 +93,7 @@ const MARVEL_DATA = [
   },
   {
     "id": 5,
-    "title": "The Amazing Spider-Man (1977-1979)",
+    "title": "The Amazing Spider-Man",
     "release_date": "1977-09-14",
     "year": 1977,
     "type": "series",
@@ -111,12 +111,12 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/5.webp",
     "poster_portrait_fallback": "poster/portrait/5.jpg",
     "poster_landscape_fallback": "poster/landscape/5.jpg",
-    "description": "1977 CBS live-action series starring Nicholas Hammond as Peter Parker fighting crime across New York.",
+    "description": "1977 CBS live-action series sending Nicholas Hammond's Peter Parker onto Manhattan rooftops with practical stunt web-slinging.",
     "watch_providers": []
   },
   {
     "id": 6,
-    "title": "The Incredible Hulk (1977-1982)",
+    "title": "The Incredible Hulk",
     "release_date": "1977-11-04",
     "year": 1977,
     "type": "series",
@@ -134,7 +134,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/6.webp",
     "poster_portrait_fallback": "poster/portrait/6.jpg",
     "poster_landscape_fallback": "poster/landscape/6.jpg",
-    "description": "Follows Dr. David Banner roaming across America while transforming into the Hulk whenever provoked, pursued by reporter Jack McGee.",
+    "description": "David Banner wanders from town to town dodging relentless tabloid reporter Jack McGee while trying to tame the Hulk within.",
     "watch_providers": []
   },
   {
@@ -160,7 +160,7 @@ const MARVEL_DATA = [
   },
   {
     "id": 8,
-    "title": "Spider-Man (1978-1979 Toei Series)",
+    "title": "Spider-Man (Toei Series)",
     "release_date": "1978-05-17",
     "year": 1978,
     "type": "series",
@@ -183,7 +183,7 @@ const MARVEL_DATA = [
   },
   {
     "id": 9,
-    "title": "Spider-Man (1978 Toei Film)",
+    "title": "Spider-Man (Toei Film)",
     "release_date": "1978-07-22",
     "year": 1978,
     "type": "movie",
@@ -204,7 +204,7 @@ const MARVEL_DATA = [
   },
   {
     "id": 10,
-    "title": "Dr. Strange (1978)",
+    "title": "Dr. Strange",
     "release_date": "1978-09-06",
     "year": 1978,
     "type": "movie",
@@ -227,7 +227,7 @@ const MARVEL_DATA = [
   },
   {
     "id": 11,
-    "title": "The New Fantastic Four (1978)",
+    "title": "The New Fantastic Four",
     "release_date": "1978-09-09",
     "year": 1978,
     "type": "series",
@@ -250,7 +250,7 @@ const MARVEL_DATA = [
   },
   {
     "id": 12,
-    "title": "Captain America (1979 TV Film)",
+    "title": "Captain America (TV Film)",
     "release_date": "1979-01-19",
     "year": 1979,
     "type": "movie",
@@ -266,7 +266,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/12.webp",
     "poster_portrait_fallback": "poster/portrait/12.jpg",
     "poster_landscape_fallback": "poster/landscape/12.jpg",
-    "description": "1979 CBS television film starring Reb Brown as Steve Rogers receiving an experimental strength serum.",
+    "description": "1979 CBS television movie putting Reb Brown's stunt-driving Steve Rogers on the highway with a translucent shield.",
     "watch_providers": []
   },
   {
@@ -294,7 +294,7 @@ const MARVEL_DATA = [
   },
   {
     "id": 14,
-    "title": "Spider-Woman (1979)",
+    "title": "Spider-Woman",
     "release_date": "1979-09-22",
     "year": 1979,
     "type": "series",
@@ -312,7 +312,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/14.webp",
     "poster_portrait_fallback": "poster/portrait/14.jpg",
     "poster_landscape_fallback": "poster/landscape/14.jpg",
-    "description": "Follows magazine editor Jessica Drew using bio-electric venom blasts and gliding flight to stop ancient monsters and supervillains.",
+    "description": "Jessica Drew juggles Justice Magazine deadlines with venom-blast heroism against ancient curses, aliens, and the Kingpin.",
     "watch_providers": []
   },
   {
@@ -399,7 +399,7 @@ const MARVEL_DATA = [
   },
   {
     "id": 19,
-    "title": "Spider-Man (1981)",
+    "title": "Spider-Man",
     "release_date": "1981-09-12",
     "year": 1981,
     "type": "series",
@@ -417,7 +417,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/19.webp",
     "poster_portrait_fallback": "poster/portrait/19.jpg",
     "poster_landscape_fallback": "poster/landscape/19.jpg",
-    "description": "Follows Peter Parker balancing photography work for the Daily Bugle with solo battles against Doctor Octopus, Magneto, and Doom.",
+    "description": "Solo 1981 syndicated adventures balancing Daily Bugle photo shifts against Doctor Octopus, Magneto, and Doctor Doom.",
     "watch_providers": []
   },
   {
@@ -447,7 +447,7 @@ const MARVEL_DATA = [
   },
   {
     "id": 21,
-    "title": "The Incredible Hulk (1982)",
+    "title": "The Incredible Hulk",
     "release_date": "1982-09-18",
     "year": 1982,
     "type": "series",
@@ -465,7 +465,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/21.webp",
     "poster_portrait_fallback": "poster/portrait/21.jpg",
     "poster_landscape_fallback": "poster/landscape/21.jpg",
-    "description": "Pairs a gentle-voiced Bruce Banner with loyal friends in NBC's Saturday-morning animated battle against gamma monsters.",
+    "description": "1982 NBC Saturday-morning series tracking Bruce Banner's desert fugitive trek as Rick Jones keeps his Hulk secret safe.",
     "watch_providers": []
   },
   {
@@ -535,7 +535,7 @@ const MARVEL_DATA = [
   },
   {
     "id": 25,
-    "title": "The Punisher (1989)",
+    "title": "The Punisher",
     "release_date": "1989-10-05",
     "year": 1989,
     "type": "movie",
@@ -551,7 +551,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/25.webp",
     "poster_portrait_fallback": "poster/portrait/25.jpg",
     "poster_landscape_fallback": "poster/landscape/25.jpg",
-    "description": "1989 action thriller starring Dolph Lundgren as Frank Castle waging a gritty war against organized crime.",
+    "description": "Unrelenting 1989 cult actioner unleashing Dolph Lundgren's ex-cop Frank Castle on Yakuza mobs from New York sewers.",
     "watch_providers": []
   },
   {
@@ -577,7 +577,7 @@ const MARVEL_DATA = [
   },
   {
     "id": 27,
-    "title": "Captain America (1990)",
+    "title": "Captain America",
     "release_date": "1990-12-14",
     "year": 1990,
     "type": "movie",
@@ -593,12 +593,12 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/27.webp",
     "poster_portrait_fallback": "poster/portrait/27.jpg",
     "poster_landscape_fallback": "poster/landscape/27.jpg",
-    "description": "Reimagines Steve Rogers from WWII frozen hibernation to modern-day Italy to thwart the Red Skull's global blackmail plot.",
+    "description": "1990 WWII-to-modern action film thawing Matt Salinger's Captain America for a race against an Italian Red Skull.",
     "watch_providers": []
   },
   {
     "id": 28,
-    "title": "Power Pack (1991 Pilot)",
+    "title": "Power Pack (Pilot)",
     "release_date": "1991-09-28",
     "year": 1991,
     "type": "movie",
@@ -613,7 +613,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/28.webp",
     "poster_portrait_fallback": "poster/portrait/28.jpg",
     "poster_landscape_fallback": "poster/landscape/28.jpg",
-    "description": "Rare 1991 live-action NBC television pilot adapting Marvel's sibling superhero team the Power Pack.",
+    "description": "Unaired 1991 NBC live-action pilot granting four suburban siblings starship-forged gravity, energy, and cloud powers.",
     "watch_providers": []
   },
   {
@@ -643,7 +643,7 @@ const MARVEL_DATA = [
   },
   {
     "id": 30,
-    "title": "Iron Man (1994 Animated Series)",
+    "title": "Iron Man (Animated Series)",
     "release_date": "1994-09-24",
     "year": 1994,
     "type": "series",
@@ -668,7 +668,7 @@ const MARVEL_DATA = [
   },
   {
     "id": 31,
-    "title": "Fantastic Four (1994 Animated Series)",
+    "title": "Fantastic Four (Animated Series)",
     "release_date": "1994-09-24",
     "year": 1994,
     "type": "series",
@@ -718,7 +718,7 @@ const MARVEL_DATA = [
   },
   {
     "id": 33,
-    "title": "Generation X (1996)",
+    "title": "Generation X",
     "release_date": "1996-02-20",
     "year": 1996,
     "type": "movie",
@@ -734,12 +734,12 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/33.webp",
     "poster_portrait_fallback": "poster/portrait/33.jpg",
     "poster_landscape_fallback": "poster/landscape/33.jpg",
-    "description": "Follows young mutants Banshee and White Queen training misfit teens at Xavier's school before confronting a sinister dream scientist.",
+    "description": "At Xavier's Academy, Banshee and Emma Frost rally misfit young mutants against a sinister dream-manipulating scientist.",
     "watch_providers": []
   },
   {
     "id": 34,
-    "title": "The Incredible Hulk (1996 Animated Series)",
+    "title": "The Incredible Hulk (Animated Series)",
     "release_date": "1996-09-08",
     "year": 1996,
     "type": "series",
@@ -757,14 +757,14 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/34.webp",
     "poster_portrait_fallback": "poster/portrait/34.jpg",
     "poster_landscape_fallback": "poster/landscape/34.jpg",
-    "description": "Follows a haunted Bruce Banner fighting the Leader and Abomination alongside She-Hulk across two darker UPN animated seasons.",
+    "description": "Darker two-season UPN animated run pitting a hunted Bruce Banner and She-Hulk against the Leader and Abomination.",
     "watch_providers": [
       "hotstar"
     ]
   },
   {
     "id": 35,
-    "title": "Silver Surfer (1998)",
+    "title": "Silver Surfer",
     "release_date": "1998-02-07",
     "year": 1998,
     "type": "series",
@@ -805,7 +805,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/36.webp",
     "poster_portrait_fallback": "poster/portrait/36.jpg",
     "poster_landscape_fallback": "poster/landscape/36.jpg",
-    "description": "1998 Fox television movie starring David Hasselhoff as veteran S.H.I.E.L.D. agent Nick Fury battling HYDRA.",
+    "description": "Campy 1998 Fox television movie arming David Hasselhoff's cigar-chomping Nick Fury against Viper's Manhattan toxin plot.",
     "watch_providers": []
   },
   {
@@ -1098,7 +1098,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/48.webp",
     "poster_portrait_fallback": "poster/portrait/48.jpg",
     "poster_landscape_fallback": "poster/landscape/48.jpg",
-    "description": "2003 cel-shaded MTV animated series starring Neil Patrick Harris as a college-age Spider-Man.",
+    "description": "Stylish 2003 MTV cel-shaded series following Neil Patrick Harris's college-age Peter Parker against darker urban threats.",
     "watch_providers": []
   },
   {
@@ -1572,7 +1572,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/68.webp",
     "poster_portrait_fallback": "poster/portrait/68.jpg",
     "poster_landscape_fallback": "poster/landscape/68.jpg",
-    "description": "2008 animated feature starring the teenage children of fallen Avengers uniting to defeat Ultron.",
+    "description": "Tomorrow's hidden children of fallen Avengers step out of hiding in 2008 to dismantle an unstoppable Ultron.",
     "watch_providers": []
   },
   {
@@ -1595,7 +1595,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/69.webp",
     "poster_portrait_fallback": "poster/portrait/69.jpg",
     "poster_landscape_fallback": "poster/landscape/69.jpg",
-    "description": "Reunites scattered mutants under reluctant leader Wolverine after a mysterious blast leaves Professor X and Jean Grey missing.",
+    "description": "Scattered mutants regroup under reluctant leader Wolverine after a mysterious psychic blast erases Professor X and Jean Grey.",
     "watch_providers": []
   },
   {
@@ -1736,7 +1736,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/75.webp",
     "poster_portrait_fallback": "poster/portrait/75.jpg",
     "poster_landscape_fallback": "poster/landscape/75.jpg",
-    "description": "Shrunk-down comedic adventures pairing chibi Avengers, X-Men, and Fantastic Four against Doctor Doom for fallen Infinity Fractals.",
+    "description": "Chibi Avengers, X-Men, and Fantastic Four race Doctor Doom across Super Hero City for shattered Infinity Fractals.",
     "watch_providers": [
       "hotstar"
     ]
@@ -1760,7 +1760,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/76.webp",
     "poster_portrait_fallback": "poster/portrait/76.jpg",
     "poster_landscape_fallback": "poster/landscape/76.jpg",
-    "description": "Marvel Knights Animation motion comic adapting Joss Whedon and John Cassaday's Gifted X-Men arc.",
+    "description": "Joss Whedon and John Cassaday's Gifted X-Men storyline told through layered motion-comic animation.",
     "watch_providers": []
   },
   {
@@ -1782,7 +1782,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/77.webp",
     "poster_portrait_fallback": "poster/portrait/77.jpg",
     "poster_landscape_fallback": "poster/landscape/77.jpg",
-    "description": "Animated motion-comic adaptation of Reginald Hudlin's Who is the Black Panther arc, starring Djimon Hounsou.",
+    "description": "Reginald Hudlin's Who Is the Black Panther arc in motion comics as Djimon Hounsou voices T'Challa against Klaw.",
     "watch_providers": []
   },
   {
@@ -1824,7 +1824,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/79.webp",
     "poster_portrait_fallback": "poster/portrait/79.jpg",
     "poster_landscape_fallback": "poster/landscape/79.jpg",
-    "description": "Marvel Knights motion comic adapting Warren Ellis and Adi Granov's Extremis techno-thriller Iron Man arc.",
+    "description": "Warren Ellis and Adi Granov's nanotech Extremis Iron Man thriller brought to life in motion comics.",
     "watch_providers": []
   },
   {
@@ -1945,7 +1945,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/84.webp",
     "poster_portrait_fallback": "poster/portrait/84.jpg",
     "poster_landscape_fallback": "poster/landscape/84.jpg",
-    "description": "Marvel Knights motion comic adapting Robert Rodi and Esad Ribic's psychological Asgardian drama.",
+    "description": "Robert Rodi and Esad Ribic's dark Asgardian psychodrama exploring Loki's treacherous coup over Thor.",
     "watch_providers": []
   },
   {
@@ -2013,7 +2013,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/87.webp",
     "poster_portrait_fallback": "poster/portrait/87.jpg",
     "poster_landscape_fallback": "poster/landscape/87.jpg",
-    "description": "Animated adventure starring a teenage Thor and Loki sneaking into Jotunheim in search of the Lost Sword of Surtur.",
+    "description": "Asgardian prequel sending reckless young Thor and Loki into Jotunheim in pursuit of Surtur's fabled Lost Sword.",
     "watch_providers": []
   },
   {
@@ -2061,7 +2061,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/89.webp",
     "poster_portrait_fallback": "poster/portrait/89.jpg",
     "poster_landscape_fallback": "poster/landscape/89.jpg",
-    "description": "Marvel Knights motion comic adapting Brian Michael Bendis and Alex Maleev's Jessica Drew espionage arc.",
+    "description": "Brian Michael Bendis and Alex Maleev's espionage thriller sending S.W.O.R.D. agent Jessica Drew after Skrull infiltrators.",
     "watch_providers": []
   },
   {
@@ -2249,7 +2249,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/97.webp",
     "poster_portrait_fallback": "poster/portrait/97.jpg",
     "poster_landscape_fallback": "poster/landscape/97.jpg",
-    "description": "Second Astonishing X-Men motion-comic chapter plunging the Danger Room into sentient rebellion.",
+    "description": "Danger Room protocols achieve vengeful sentience, forcing Xavier's team into a deadly Second Gifted chapter.",
     "watch_providers": []
   },
   {
@@ -2321,7 +2321,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/100.webp",
     "poster_portrait_fallback": "poster/portrait/100.jpg",
     "poster_landscape_fallback": "poster/landscape/100.jpg",
-    "description": "Third Astonishing X-Men motion-comic installment pitting Emma Frost and the Hellfire Club against the X-Men.",
+    "description": "Emma Frost's Inner Circle tears open psychic fractures inside Xavier's Mansion in this third Astonishing chapter.",
     "watch_providers": []
   },
   {
@@ -2367,7 +2367,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/102.webp",
     "poster_portrait_fallback": "poster/portrait/102.jpg",
     "poster_landscape_fallback": "poster/landscape/102.jpg",
-    "description": "Climactic fourth Astonishing X-Men motion-comic chapter launching the team to Breakworld.",
+    "description": "Ord launches the X-Men toward distant Breakworld to prevent a prophecy foretelling Colossus destroying a planet.",
     "watch_providers": []
   },
   {
@@ -2389,7 +2389,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/103.webp",
     "poster_portrait_fallback": "poster/portrait/103.jpg",
     "poster_landscape_fallback": "poster/landscape/103.jpg",
-    "description": "Marvel Knights Animation motion comic adapting Paul Jenkins and Jae Lee's acclaimed Attilan epic.",
+    "description": "Paul Jenkins and Jae Lee's acclaimed Attilan saga pitting Black Bolt's royal family against ancient terrestrial betrayal.",
     "watch_providers": []
   },
   {
@@ -2484,7 +2484,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/107.webp",
     "poster_portrait_fallback": "poster/portrait/107.jpg",
     "poster_landscape_fallback": "poster/landscape/107.jpg",
-    "description": "Marvel Knights motion comic adapting Paul Jenkins and Andy Kubert's 19th-century James Howlett origin tale.",
+    "description": "Paul Jenkins and Andy Kubert's 19th-century epic revealing young James Howlett's tragic Canadian frontier origins.",
     "watch_providers": []
   },
   {
@@ -2605,7 +2605,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/112.webp",
     "poster_portrait_fallback": "poster/portrait/112.jpg",
     "poster_landscape_fallback": "poster/landscape/112.jpg",
-    "description": "Marvel Knights motion comic adapting Damon Lindelof's brutal showdown between Ultimate Hulk and Wolverine.",
+    "description": "Damon Lindelof's brutal Ultimate-universe collision sending Wolverine after a rampaging Hulk in Tibet.",
     "watch_providers": []
   },
   {
@@ -2653,7 +2653,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/114.webp",
     "poster_portrait_fallback": "poster/portrait/114.jpg",
     "poster_landscape_fallback": "poster/landscape/114.jpg",
-    "description": "Five-part LEGO animated miniseries starring Spider-Man and the Avengers battling Loki's overloaded villain army.",
+    "description": "Five-part LEGO special pitting Spider-Man and the Avengers against Loki's supercharged Brick-villain alliance.",
     "watch_providers": [
       "hotstar",
       "prime"
@@ -2723,7 +2723,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/117.webp",
     "poster_portrait_fallback": "poster/portrait/117.jpg",
     "poster_landscape_fallback": "poster/landscape/117.jpg",
-    "description": "Marvel Knights motion comic adapting Jeph Loeb and Simone Bianchi's bloody rivalry between Logan and Victor Creed.",
+    "description": "Jeph Loeb and Simone Bianchi's savage motion-comic clash charting decades of hatred between Logan and Sabretooth.",
     "watch_providers": []
   },
   {
@@ -2888,7 +2888,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/124.webp",
     "poster_portrait_fallback": "poster/portrait/124.jpg",
     "poster_landscape_fallback": "poster/landscape/124.jpg",
-    "description": "Marvel Knights motion comic adapting Larry Hama's cybernetic Weapon X confrontation with Sabretooth.",
+    "description": "Larry Hama's cybernetic Weapon X thriller tossing Wolverine into a lethal timeline ambush by Sabretooth.",
     "watch_providers": []
   },
   {
@@ -2981,7 +2981,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/128.webp",
     "poster_portrait_fallback": "poster/portrait/128.jpg",
     "poster_landscape_fallback": "poster/landscape/128.jpg",
-    "description": "Marvel Knights motion comic adapting Neil Gaiman and John Romita Jr.'s cosmic Eternals miniseries.",
+    "description": "Neil Gaiman and John Romita Jr.'s cosmic Eternals mystery awakening amnesiac immortals on modern Earth.",
     "watch_providers": []
   },
   {
@@ -3025,7 +3025,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/130.webp",
     "poster_portrait_fallback": "poster/portrait/130.jpg",
     "poster_landscape_fallback": "poster/landscape/130.jpg",
-    "description": "Emily VanCamp hosts ABC's historical special tracing Marvel Comics from 1939 Timely Publications to modern cinema.",
+    "description": "Hosted by Emily VanCamp, ABC's 75th-anniversary special traces Marvel's rise from 1939 Timely ink to cinema giants.",
     "watch_providers": []
   },
   {
@@ -3073,7 +3073,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/132.webp",
     "poster_portrait_fallback": "poster/portrait/132.jpg",
     "poster_landscape_fallback": "poster/landscape/132.jpg",
-    "description": "Sequel motion comic pitting Wolverine against Romulus and Sabretooth in a struggle over their feral past.",
+    "description": "Wolverine tangles with Romulus and Sabretooth in a feral battle over engineered memories and bone claws.",
     "watch_providers": []
   },
   {
@@ -3791,7 +3791,7 @@ const MARVEL_DATA = [
   },
   {
     "id": 162,
-    "title": "Marvel's Spider-Man (2017)",
+    "title": "Marvel's Spider-Man",
     "release_date": "2017-08-19",
     "year": 2017,
     "type": "series",
@@ -3809,7 +3809,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/162.webp",
     "poster_portrait_fallback": "poster/portrait/162.jpg",
     "poster_landscape_fallback": "poster/landscape/162.jpg",
-    "description": "Follows science prodigy Peter Parker navigating Horizon High while confronting Doc Ock, Venom, and the Sinister Six.",
+    "description": "Horizon High science prodigy Peter Parker applies physics and grit to outsmart Doc Ock, Venom, and the Sinister Six.",
     "watch_providers": [
       "hotstar"
     ]
@@ -3834,7 +3834,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/163.webp",
     "poster_portrait_fallback": "poster/portrait/163.jpg",
     "poster_landscape_fallback": "poster/landscape/163.jpg",
-    "description": "Royal family of Attilan escapes a military coup on the Moon and crashes in Hawaii, starring Anson Mount as Black Bolt.",
+    "description": "A Lunar military coup drives Black Bolt and the Inhuman Royal Family into exile across Oahu's streets and jungles.",
     "watch_providers": [
       "hotstar",
       "prime"
@@ -3860,7 +3860,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/164.webp",
     "poster_portrait_fallback": "poster/portrait/164.jpg",
     "poster_landscape_fallback": "poster/landscape/164.jpg",
-    "description": "Follows two suburban parents going on the run with their mutant children, joining an underground resistance hunted by Sentinel Services.",
+    "description": "Two suburban parents flee with their newly manifested mutant teens, joining an underground network hunted by Sentinel Services.",
     "watch_providers": [
       "hotstar",
       "prime"
@@ -4305,7 +4305,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/182.webp",
     "poster_portrait_fallback": "poster/portrait/182.jpg",
     "poster_landscape_fallback": "poster/landscape/182.jpg",
-    "description": "Launches Ghost-Spider and Ms. Marvel into fast-paced short adventures uniting a new generation of powered Marvel teens.",
+    "description": "Kickstarts Marvel Rising with Ghost-Spider on the run while Ms. Marvel and Squirrel Girl rally Earth's next heroes.",
     "watch_providers": [
       "hotstar"
     ]
@@ -4764,7 +4764,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/201.webp",
     "poster_portrait_fallback": "poster/portrait/201.jpg",
     "poster_landscape_fallback": "poster/landscape/201.jpg",
-    "description": "LEGO animated special starring Spider-Man and Ghost-Spider thwarting Venom and Green Goblin's tech theft.",
+    "description": "Brick-built mayhem teams Spider-Man and Ghost-Spider against Venom and Green Goblin's high-tech heist.",
     "watch_providers": [
       "hotstar",
       "prime"
@@ -5050,7 +5050,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/213.webp",
     "poster_portrait_fallback": "poster/portrait/213.jpg",
     "poster_landscape_fallback": "poster/landscape/213.jpg",
-    "description": "Eight-part Disney+ anthology documentary examining Marvel Comics creators, fandom, cosplay, and global history.",
+    "description": "Eight-part Disney+ documentary anthology profiling Japanese Spider-Man, cosplay artisans, and Marvel's unsung creators.",
     "watch_providers": [
       "hotstar"
     ]
@@ -5179,7 +5179,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/218.webp",
     "poster_portrait_fallback": "poster/portrait/218.jpg",
     "poster_landscape_fallback": "poster/landscape/218.jpg",
-    "description": "Stop-motion Hulu adult comedy starring Patton Oswalt as AIM supervillain M.O.D.O.K. juggling family and villainy.",
+    "description": "Irreverent stop-motion comedy with Patton Oswalt's big-headed A.I.M. tyrant juggling bankruptcy and a rocky marriage.",
     "watch_providers": [
       "hotstar",
       "prime"
@@ -5759,7 +5759,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/241.webp",
     "poster_portrait_fallback": "poster/portrait/241.jpg",
     "poster_landscape_fallback": "poster/landscape/241.jpg",
-    "description": "Emmy-winning Disney animated series starring teenage genius Lunella Lafayette and her red T-Rex Devil Dinosaur.",
+    "description": "Emmy-winning Lower East Side caper teaming 13-year-old super-genius Lunella Lafayette with her portal-hopping red T-Rex.",
     "watch_providers": [
       "hotstar",
       "prime"
@@ -6312,7 +6312,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/263.webp",
     "poster_portrait_fallback": "poster/portrait/263.jpg",
     "poster_landscape_fallback": "poster/landscape/263.jpg",
-    "description": "Digital animated series hosted by Miss Minutes spotlighting landmark anniversaries across Marvel Comics history.",
+    "description": "TVA mascot Miss Minutes pops across animated shorts to unpack key anniversaries and deep-cut Marvel comic milestones.",
     "watch_providers": [
       "hotstar"
     ]
@@ -6492,7 +6492,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/270.webp",
     "poster_portrait_fallback": "poster/portrait/270.jpg",
     "poster_landscape_fallback": "poster/landscape/270.jpg",
-    "description": "Disney Jr. animated adventure series starring young Tony Stark, Riri Williams, and Amadeus Cho teaming up to save the day.",
+    "description": "Pint-sized armored adventures teaming young Tony Stark, Riri Williams, and Amadeus Cho for backyard superheroics.",
     "watch_providers": [
       "hotstar",
       "prime"
@@ -6644,7 +6644,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/276.webp",
     "poster_portrait_fallback": "poster/portrait/276.jpg",
     "poster_landscape_fallback": "poster/landscape/276.jpg",
-    "description": "Live-action series starring Nicolas Cage as an aging 1930s New York private investigator grappling with his superhero past.",
+    "description": "Moody 1930s noir pitting Nicolas Cage's hard-boiled, aging private eye against Depression-era New York's underworld.",
     "watch_providers": [
       "prime"
     ]
@@ -6744,7 +6744,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/280.webp",
     "poster_portrait_fallback": "poster/portrait/280.jpg",
     "poster_landscape_fallback": "poster/landscape/280.jpg",
-    "description": "All-ages animated shorts starring Reed, Sue, Johnny, Ben, and robot sidekick H.E.R.B.I.E. facing classic foes.",
+    "description": "All-ages Baxter Building capers spotlighting loyal robot aide H.E.R.B.I.E. keeping the Fantastic Four out of trouble.",
     "watch_providers": [
       "hotstar"
     ]
@@ -6894,7 +6894,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/286.webp",
     "poster_portrait_fallback": "poster/portrait/286.jpg",
     "poster_landscape_fallback": "poster/landscape/286.jpg",
-    "description": "Brings Charlie Cox's Matt Murdock back for an eight-episode third season confronting Hell's Kitchen's darkest reckoning in March 2027.",
+    "description": "Charlie Cox's Matt Murdock returns in March 2027 for an eight-episode third chapter of Hell's Kitchen street warfare.",
     "watch_providers": []
   },
   {
@@ -7007,7 +7007,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/291.webp",
     "poster_portrait_fallback": "poster/portrait/291.jpg",
     "poster_landscape_fallback": "poster/landscape/291.jpg",
-    "description": "Renewed third season of Marvel Animation's X-Men '97 slated for Disney+ in 2027.",
+    "description": "X-Men '97 returns in 2027 for a third Disney+ season expanding classic mutant sagas after Operation Zero Tolerance.",
     "watch_providers": []
   },
   {
@@ -7142,7 +7142,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/297.webp",
     "poster_portrait_fallback": "poster/portrait/297.jpg",
     "poster_landscape_fallback": "poster/landscape/297.jpg",
-    "description": "Confirmed third season of Marvel Animation's Your Friendly Neighborhood Spider-Man planned for 2028.",
+    "description": "Marvel Animation's third season of Your Friendly Neighborhood Spider-Man arrives in 2028 to deepen Peter's web.",
     "watch_providers": []
   },
   {
@@ -7165,7 +7165,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/298.webp",
     "poster_portrait_fallback": "poster/portrait/298.jpg",
     "poster_landscape_fallback": "poster/landscape/298.jpg",
-    "description": "Confirmed fourth season of X-Men '97 in development for an expected 2028 premiere on Disney+.",
+    "description": "Fourth season of X-Men '97 already in development at Marvel Animation toward an expected 2028 Disney+ run.",
     "watch_providers": []
   },
   {
@@ -7211,7 +7211,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/300.webp",
     "poster_portrait_fallback": "poster/portrait/300.jpg",
     "poster_landscape_fallback": "poster/landscape/300.jpg",
-    "description": "Confirmed fourth season of Your Friendly Neighborhood Spider-Man in active work by showrunner Jeff Trammell.",
+    "description": "Showrunner Jeff Trammell continues building the fourth season of Your Friendly Neighborhood Spider-Man for 2029.",
     "watch_providers": []
   },
   {
@@ -7233,7 +7233,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/301.webp",
     "poster_portrait_fallback": "poster/portrait/301.jpg",
     "poster_landscape_fallback": "poster/landscape/301.jpg",
-    "description": "Confirmed Shang-Chi sequel in development with Destin Daniel Cretton returning to write and direct.",
+    "description": "Destin Daniel Cretton returns to write and direct Shang-Chi's theatrical sequel exploring the Ten Rings' cosmic signal.",
     "watch_providers": []
   },
   {
@@ -7255,7 +7255,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/302.webp",
     "poster_portrait_fallback": "poster/portrait/302.jpg",
     "poster_landscape_fallback": "poster/landscape/302.jpg",
-    "description": "Confirmed Marvel Studios feature film following Don Cheadle as James Rhodes when Tony Stark's tech falls into the wrong hands.",
+    "description": "James Rhodes fights to contain Tony Stark's deadliest stolen armor designs in Marvel Studios' upcoming feature film.",
     "watch_providers": []
   },
   {
@@ -7277,7 +7277,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/303.webp",
     "poster_portrait_fallback": "poster/portrait/303.jpg",
     "poster_landscape_fallback": "poster/landscape/303.jpg",
-    "description": "Cosmic Richard Rider Nova feature film confirmed in early development with Michael Waldron writing and set to direct.",
+    "description": "Michael Waldron writes and directs Nova's cosmic debut introducing Xandarian centurion Richard Rider to the screen.",
     "watch_providers": []
   }
 ];
