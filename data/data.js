@@ -20,9 +20,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/1.jpg",
     "poster_landscape_fallback": "poster/landscape/1.jpg",
     "description": "First live-action Marvel theatrical serial, a 15-chapter Republic Pictures adventure featuring District Attorney Grant Gardner.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 2,
@@ -45,10 +43,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/2.jpg",
     "poster_landscape_fallback": "poster/landscape/2.jpg",
     "description": "Pioneering 1966 limited-animation series showcasing Captain America, Iron Man, Hulk, Thor, and Sub-Mariner.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 3,
@@ -71,10 +66,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/3.jpg",
     "poster_landscape_fallback": "poster/landscape/3.jpg",
     "description": "Classic 1967-1970 animated series debuting Peter Parker's animated adventures and the iconic theme song.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 4,
@@ -97,10 +89,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/4.jpg",
     "poster_landscape_fallback": "poster/landscape/4.jpg",
     "description": "Hanna-Barbera 1967 animated adaptation chronicling Reed Richards' cosmic-powered quartet fighting Doctor Doom and Galactus.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 5,
@@ -123,9 +112,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/5.jpg",
     "poster_landscape_fallback": "poster/landscape/5.jpg",
     "description": "1977 CBS live-action series starring Nicholas Hammond as Peter Parker fighting crime across New York.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 6,
@@ -147,10 +134,8 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/6.webp",
     "poster_portrait_fallback": "poster/portrait/6.jpg",
     "poster_landscape_fallback": "poster/landscape/6.jpg",
-    "description": "The Incredible Hulk is an American television series based on the Marvel Comics character the Hulk.",
-    "watch_providers": [
-      "prime"
-    ]
+    "description": "Follows Dr. David Banner roaming across America while transforming into the Hulk whenever provoked, pursued by reporter Jack McGee.",
+    "watch_providers": []
   },
   {
     "id": 7,
@@ -171,9 +156,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/7.jpg",
     "poster_landscape_fallback": "poster/landscape/7.jpg",
     "description": "1978 theatrical composite feature edited from the two-part CBS Amazing Spider-Man episode Deadly Dust.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 8,
@@ -196,9 +179,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/8.jpg",
     "poster_landscape_fallback": "poster/landscape/8.jpg",
     "description": "Toei's cult 1978 Japanese tokusatsu series equipping motorcyclist Takuya Yamashiro with giant robot Leopardon.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 9,
@@ -219,9 +200,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/9.jpg",
     "poster_landscape_fallback": "poster/landscape/9.jpg",
     "description": "1978 Toei theatrical short feature pitting Japanese Spider-Man and Leopardon against Professor Monster's Iron Cross Army.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 10,
@@ -267,10 +246,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/11.jpg",
     "poster_landscape_fallback": "poster/landscape/11.jpg",
     "description": "1978 DePatie-Freleng animated series pairing Reed, Sue, and Ben with teenage robot sidekick H.E.R.B.I.E.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 12,
@@ -291,9 +267,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/12.jpg",
     "poster_landscape_fallback": "poster/landscape/12.jpg",
     "description": "1979 CBS television film starring Reb Brown as Steve Rogers receiving an experimental strength serum.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 13,
@@ -316,9 +290,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/13.jpg",
     "poster_landscape_fallback": "poster/landscape/13.jpg",
     "description": "Saturday morning Hanna-Barbera block featuring teenage Benjy Grimm transforming into the Thing via his Power Rings.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 14,
@@ -340,11 +312,8 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/14.webp",
     "poster_portrait_fallback": "poster/portrait/14.jpg",
     "poster_landscape_fallback": "poster/landscape/14.jpg",
-    "description": "Spider-Woman is an American animated television series, based on the Marvel Comics character Spider-Woman.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "description": "Follows magazine editor Jessica Drew using bio-electric venom blasts and gliding flight to stop ancient monsters and supervillains.",
+    "watch_providers": []
   },
   {
     "id": 15,
@@ -365,9 +334,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/15.jpg",
     "poster_landscape_fallback": "poster/landscape/15.jpg",
     "description": "1979 sequel TV film pairing Reb Brown's Captain America against Christopher Lee's General Miguel.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 16,
@@ -387,9 +354,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/16.jpg",
     "poster_landscape_fallback": "poster/landscape/16.jpg",
     "description": "Rare 1980 Toei anime television film loosely adapting Marvel's Tomb of Dracula comics.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 17,
@@ -410,9 +375,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/17.jpg",
     "poster_landscape_fallback": "poster/landscape/17.jpg",
     "description": "1981 overseas theatrical composite edited from two CBS Amazing Spider-Man episodes in Hong Kong.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 18,
@@ -432,9 +395,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/18.jpg",
     "poster_landscape_fallback": "poster/landscape/18.jpg",
     "description": "Rare 1981 Toei anime feature inspired by Marvel's Monster of Frankenstein horror comic series.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 19,
@@ -456,11 +417,8 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/19.webp",
     "poster_portrait_fallback": "poster/portrait/19.jpg",
     "poster_landscape_fallback": "poster/landscape/19.jpg",
-    "description": "Spider-Man is a 1981-82 American animated TV series based on the Marvel Comics character of the same name.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "description": "Follows Peter Parker balancing photography work for the Daily Bugle with solo battles against Doctor Octopus, Magneto, and Doom.",
+    "watch_providers": []
   },
   {
     "id": 20,
@@ -484,8 +442,7 @@ const MARVEL_DATA = [
     "poster_landscape_fallback": "poster/landscape/20.jpg",
     "description": "1981 NBC Saturday-morning classic uniting Spider-Man, Iceman, and Firestar against iconic Marvel foes.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -508,11 +465,8 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/21.webp",
     "poster_portrait_fallback": "poster/portrait/21.jpg",
     "poster_landscape_fallback": "poster/landscape/21.jpg",
-    "description": "The Incredible Hulk is an American animated television series based on the Marvel Comics character of the same name.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "description": "Pairs a gentle-voiced Bruce Banner with loyal friends in NBC's Saturday-morning animated battle against gamma monsters.",
+    "watch_providers": []
   },
   {
     "id": 22,
@@ -556,9 +510,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/23.jpg",
     "poster_landscape_fallback": "poster/landscape/23.jpg",
     "description": "1988 NBC television film reuniting Bill Bixby and Lou Ferrigno's Hulk alongside Eric Allan Kramer's Thor.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 24,
@@ -579,9 +531,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/24.jpg",
     "poster_landscape_fallback": "poster/landscape/24.jpg",
     "description": "1989 NBC television movie teaming David Banner's Hulk with Rex Smith's blind vigilante Daredevil.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 25,
@@ -602,9 +552,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/25.jpg",
     "poster_landscape_fallback": "poster/landscape/25.jpg",
     "description": "1989 action thriller starring Dolph Lundgren as Frank Castle waging a gritty war against organized crime.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 26,
@@ -625,9 +573,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/26.jpg",
     "poster_landscape_fallback": "poster/landscape/26.jpg",
     "description": "1990 TV movie finale concluding Bill Bixby and Lou Ferrigno's decade-spanning Incredible Hulk saga.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 27,
@@ -647,10 +593,8 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/27.webp",
     "poster_portrait_fallback": "poster/portrait/27.jpg",
     "poster_landscape_fallback": "poster/landscape/27.jpg",
-    "description": "Captain America is a 1990 American superhero film based on the Marvel Comics superhero of the same name.",
-    "watch_providers": [
-      "prime"
-    ]
+    "description": "Reimagines Steve Rogers from WWII frozen hibernation to modern-day Italy to thwart the Red Skull's global blackmail plot.",
+    "watch_providers": []
   },
   {
     "id": 28,
@@ -670,9 +614,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/28.jpg",
     "poster_landscape_fallback": "poster/landscape/28.jpg",
     "description": "Rare 1991 live-action NBC television pilot adapting Marvel's sibling superhero team the Power Pack.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 29,
@@ -696,8 +638,7 @@ const MARVEL_DATA = [
     "poster_landscape_fallback": "poster/landscape/29.jpg",
     "description": "Iconic 1990s Fox Kids series adapting major X-Men comic sagas including Days of Future Past and the Phoenix Saga.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -722,8 +663,7 @@ const MARVEL_DATA = [
     "poster_landscape_fallback": "poster/landscape/30.jpg",
     "description": "1994 animated series uniting Iron Man and Force Works against the Mandarin's quest for the ten rings.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -748,8 +688,7 @@ const MARVEL_DATA = [
     "poster_landscape_fallback": "poster/landscape/31.jpg",
     "description": "1994 animated Fantastic Four adaptation bringing Doctor Doom, Silver Surfer, and Galactus to Saturday mornings.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -774,8 +713,7 @@ const MARVEL_DATA = [
     "poster_landscape_fallback": "poster/landscape/32.jpg",
     "description": "Beloved 1994 animated series blending college life, serialized villain arcs, and the original Spider-Verse crossover.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -796,10 +734,8 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/33.webp",
     "poster_portrait_fallback": "poster/portrait/33.jpg",
     "poster_landscape_fallback": "poster/landscape/33.jpg",
-    "description": "Generation X is a 1996 American television pilot directed by Jack Sholder that aired on Fox on February 20, 1996.",
-    "watch_providers": [
-      "prime"
-    ]
+    "description": "Follows young mutants Banshee and White Queen training misfit teens at Xavier's school before confronting a sinister dream scientist.",
+    "watch_providers": []
   },
   {
     "id": 34,
@@ -821,10 +757,9 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/34.webp",
     "poster_portrait_fallback": "poster/portrait/34.jpg",
     "poster_landscape_fallback": "poster/landscape/34.jpg",
-    "description": "The Incredible Hulk is an American animated television series starring the Marvel Comics character the Hulk.",
+    "description": "Follows a haunted Bruce Banner fighting the Leader and Abomination alongside She-Hulk across two darker UPN animated seasons.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -849,8 +784,7 @@ const MARVEL_DATA = [
     "poster_landscape_fallback": "poster/landscape/35.jpg",
     "description": "1998 cel-and-CGI animated space opera tracing Norrin Radd's quest across the cosmos after defying Galactus.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -872,9 +806,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/36.jpg",
     "poster_landscape_fallback": "poster/landscape/36.jpg",
     "description": "1998 Fox television movie starring David Hasselhoff as veteran S.H.I.E.L.D. agent Nick Fury battling HYDRA.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 37,
@@ -922,10 +854,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/38.jpg",
     "poster_landscape_fallback": "poster/landscape/38.jpg",
     "description": "1999 Saban animated series sending Peter Parker to Counter-Earth in a nanotechnology stealth suit.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 39,
@@ -948,10 +877,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/39.jpg",
     "poster_landscape_fallback": "poster/landscape/39.jpg",
     "description": "1999 animated series led by Ant-Man and Wasp uniting Hawkeye, Scarlet Witch, Vision, and Falcon.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 40,
@@ -1000,10 +926,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/41.jpg",
     "poster_landscape_fallback": "poster/landscape/41.jpg",
     "description": "Reimagined 2000 animated series casting the X-Men as high-school teens discovering Xavier's Institute.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 42,
@@ -1176,10 +1099,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/48.jpg",
     "poster_landscape_fallback": "poster/landscape/48.jpg",
     "description": "2003 cel-shaded MTV animated series starring Neil Patrick Harris as a college-age Spider-Man.",
-    "watch_providers": [
-      "prime",
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 49,
@@ -1298,7 +1218,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/53.webp",
     "poster_portrait_fallback": "poster/portrait/53.jpg",
     "poster_landscape_fallback": "poster/landscape/53.jpg",
-    "description": "Man-Thing is a 2005 monster film loosely based on the Marvel Comics superhero of the same name.",
+    "description": "Transforms a Louisiana swamp into a blood-soaked battleground as a sinister oil baron awakens a mythical shambling guardian.",
     "watch_providers": [
       "prime"
     ]
@@ -1348,10 +1268,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/55.jpg",
     "poster_landscape_fallback": "poster/landscape/55.jpg",
     "description": "2006 animated feature reimagining Nick Fury assembling Earth's Mightiest Heroes to fight the Chitauri.",
-    "watch_providers": [
-      "prime",
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 56,
@@ -1399,10 +1316,8 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/57.webp",
     "poster_portrait_fallback": "poster/portrait/57.jpg",
     "poster_landscape_fallback": "poster/landscape/57.jpg",
-    "description": "Blade: The Series is an American television series created by David S.",
-    "watch_providers": [
-      "prime"
-    ]
+    "description": "Continues the Daywalker's nocturnal war in Detroit as Blade infiltrates the rival House of Chthon vampire syndicate.",
+    "watch_providers": []
   },
   {
     "id": 58,
@@ -1422,10 +1337,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/58.jpg",
     "poster_landscape_fallback": "poster/landscape/58.jpg",
     "description": "Sequel to Ultimate Avengers pitting Earth's Mightiest Heroes against Kleiser and Chitauri invaders in Wakanda.",
-    "watch_providers": [
-      "prime",
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 59,
@@ -1449,8 +1361,7 @@ const MARVEL_DATA = [
     "poster_landscape_fallback": "poster/landscape/59.jpg",
     "description": "2006 MoonScoop animated series blending anime action and humor for the Fantastic Four's cosmic missions.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -1471,10 +1382,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/60.jpg",
     "poster_landscape_fallback": "poster/landscape/60.jpg",
     "description": "Animated origin feature exploring Tony Stark's armored awakening against the Mandarin and four ancient elemental spirits.",
-    "watch_providers": [
-      "prime",
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 61,
@@ -1569,10 +1477,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/64.jpg",
     "poster_landscape_fallback": "poster/landscape/64.jpg",
     "description": "Animated origin story following surgeon Stephen Strange seeking mystical training in Tibet to defeat Dormammu.",
-    "watch_providers": [
-      "prime",
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 65,
@@ -1596,8 +1501,7 @@ const MARVEL_DATA = [
     "poster_landscape_fallback": "poster/landscape/65.jpg",
     "description": "Acclaimed 2008 animated series balancing high-school Peter Parker with Greg Weisman's serialized villain arcs.",
     "watch_providers": [
-      "prime",
-      "hotstar"
+      "prime"
     ]
   },
   {
@@ -1669,10 +1573,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/68.jpg",
     "poster_landscape_fallback": "poster/landscape/68.jpg",
     "description": "2008 animated feature starring the teenage children of fallen Avengers uniting to defeat Ultron.",
-    "watch_providers": [
-      "prime",
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 69,
@@ -1694,11 +1595,8 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/69.webp",
     "poster_portrait_fallback": "poster/portrait/69.jpg",
     "poster_landscape_fallback": "poster/landscape/69.jpg",
-    "description": "Wolverine and the X-Men is an American superhero animated series produced by Marvel Studios.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "description": "Reunites scattered mutants under reluctant leader Wolverine after a mysterious blast leaves Professor X and Jean Grey missing.",
+    "watch_providers": []
   },
   {
     "id": 70,
@@ -1742,10 +1640,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/71.jpg",
     "poster_landscape_fallback": "poster/landscape/71.jpg",
     "description": "Double-feature animated anthology matching the Hulk against Wolverine and Thor in Weapon X and Asgard clashes.",
-    "watch_providers": [
-      "prime",
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 72,
@@ -1768,9 +1663,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/72.jpg",
     "poster_landscape_fallback": "poster/landscape/72.jpg",
     "description": "Long-running Marvel stop-motion comedy action-figure series lampooning Marvel heroes and villains.",
-    "watch_providers": [
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 73,
@@ -1794,8 +1687,7 @@ const MARVEL_DATA = [
     "poster_landscape_fallback": "poster/landscape/73.jpg",
     "description": "2009 CGI animated series following teenage inventor Tony Stark perfecting early Iron Man armor.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -1844,10 +1736,9 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/75.webp",
     "poster_portrait_fallback": "poster/portrait/75.jpg",
     "poster_landscape_fallback": "poster/landscape/75.jpg",
-    "description": "The Super Hero Squad Show is an American superhero animated series produced by Marvel Animation that aired from 2009 to 2011.",
+    "description": "Shrunk-down comedic adventures pairing chibi Avengers, X-Men, and Fantastic Four against Doctor Doom for fallen Infinity Fractals.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -1870,10 +1761,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/76.jpg",
     "poster_landscape_fallback": "poster/landscape/76.jpg",
     "description": "Marvel Knights Animation motion comic adapting Joss Whedon and John Cassaday's Gifted X-Men arc.",
-    "watch_providers": [
-      "prime",
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 77,
@@ -1895,10 +1783,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/77.jpg",
     "poster_landscape_fallback": "poster/landscape/77.jpg",
     "description": "Animated motion-comic adaptation of Reginald Hudlin's Who is the Black Panther arc, starring Djimon Hounsou.",
-    "watch_providers": [
-      "prime",
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 78,
@@ -1918,10 +1803,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/78.jpg",
     "poster_landscape_fallback": "poster/landscape/78.jpg",
     "description": "Banished to Sakaar, the Hulk rises from gladiator slave to overthrow the tyrannical Red King.",
-    "watch_providers": [
-      "prime",
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 79,
@@ -1943,9 +1825,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/79.jpg",
     "poster_landscape_fallback": "poster/landscape/79.jpg",
     "description": "Marvel Knights motion comic adapting Warren Ellis and Adi Granov's Extremis techno-thriller Iron Man arc.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 80,
@@ -2020,8 +1900,7 @@ const MARVEL_DATA = [
     "poster_landscape_fallback": "poster/landscape/82.jpg",
     "description": "Madhouse anime series sending Tony Stark to Japan to confront the Zodiac terrorist syndicate and Arc Station sabotage.",
     "watch_providers": [
-      "prime",
-      "hotstar"
+      "prime"
     ]
   },
   {
@@ -2045,10 +1924,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/83.jpg",
     "poster_landscape_fallback": "poster/landscape/83.jpg",
     "description": "Madhouse anime following Logan across Japan as he battles Shingen Yashida's crime syndicate to rescue Mariko.",
-    "watch_providers": [
-      "prime",
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 84,
@@ -2070,9 +1946,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/84.jpg",
     "poster_landscape_fallback": "poster/landscape/84.jpg",
     "description": "Marvel Knights motion comic adapting Robert Rodi and Esad Ribic's psychological Asgardian drama.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 85,
@@ -2095,10 +1969,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/85.jpg",
     "poster_landscape_fallback": "poster/landscape/85.jpg",
     "description": "Madhouse anime reuniting the X-Men in northern Japan to investigate missing young mutants and the U-Men.",
-    "watch_providers": [
-      "prime",
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 86,
@@ -2143,10 +2014,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/87.jpg",
     "poster_landscape_fallback": "poster/landscape/87.jpg",
     "description": "Animated adventure starring a teenage Thor and Loki sneaking into Jotunheim in search of the Lost Sword of Surtur.",
-    "watch_providers": [
-      "prime",
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 88,
@@ -2194,9 +2062,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/89.jpg",
     "poster_landscape_fallback": "poster/landscape/89.jpg",
     "description": "Marvel Knights motion comic adapting Brian Michael Bendis and Alex Maleev's Jessica Drew espionage arc.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 90,
@@ -2219,10 +2085,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/90.jpg",
     "poster_landscape_fallback": "poster/landscape/90.jpg",
     "description": "Madhouse anime following Blade across Southeast Asia on the trail of vampire lord Deacon Frost and the Existence sect.",
-    "watch_providers": [
-      "prime",
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 91,
@@ -2339,10 +2202,9 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/95.webp",
     "poster_portrait_fallback": "poster/portrait/95.jpg",
     "poster_landscape_fallback": "poster/landscape/95.jpg",
-    "description": "Ultimate Spider-Man (titled Ultimate Spider-Man: Web Warriors for the third season and Ultimate Spider-Man vs.",
+    "description": "Trains teenage Peter Parker alongside S.H.I.E.L.D. recruits Nova, Power Man, Iron Fist, and White Tiger before spinning through Spider-Verse realms.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -2366,9 +2228,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/96.jpg",
     "poster_landscape_fallback": "poster/landscape/96.jpg",
     "description": "Animated Disney XD web shorts framed as Nick Fury's classified S.H.I.E.L.D. video dossiers on heroes and villains.",
-    "watch_providers": [
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 97,
@@ -2390,9 +2250,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/97.jpg",
     "poster_landscape_fallback": "poster/landscape/97.jpg",
     "description": "Second Astonishing X-Men motion-comic chapter plunging the Danger Room into sentient rebellion.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 98,
@@ -2464,9 +2322,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/100.jpg",
     "poster_landscape_fallback": "poster/landscape/100.jpg",
     "description": "Third Astonishing X-Men motion-comic installment pitting Emma Frost and the Hellfire Club against the X-Men.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 101,
@@ -2512,9 +2368,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/102.jpg",
     "poster_landscape_fallback": "poster/landscape/102.jpg",
     "description": "Climactic fourth Astonishing X-Men motion-comic chapter launching the team to Breakworld.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 103,
@@ -2536,9 +2390,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/103.jpg",
     "poster_landscape_fallback": "poster/landscape/103.jpg",
     "description": "Marvel Knights Animation motion comic adapting Paul Jenkins and Jae Lee's acclaimed Attilan epic.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 104,
@@ -2558,10 +2410,9 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/104.webp",
     "poster_portrait_fallback": "poster/portrait/104.jpg",
     "poster_landscape_fallback": "poster/landscape/104.jpg",
-    "description": "Iron Man: Rise of Technovore is a 2013 Japanese superhero anime film by Madhouse that follows up on the Marvel Anime series.",
+    "description": "Follows Tony Stark into a cosmic showdown with Zeke Stane and the Punisher after Ezekiel steals deadly biomechanical armor tech.",
     "watch_providers": [
-      "prime",
-      "hotstar"
+      "prime"
     ]
   },
   {
@@ -2609,10 +2460,9 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/106.webp",
     "poster_portrait_fallback": "poster/portrait/106.jpg",
     "poster_landscape_fallback": "poster/landscape/106.jpg",
-    "description": "Avengers Assemble is an American superhero animated series based on the Marvel Comics superhero team known as the Avengers.",
+    "description": "Unites Iron Man, Captain America, Thor, Hulk, Black Widow, and Hawkeye inside Avengers Tower against Red Skull's Cabal and Thanos.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -2635,9 +2485,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/107.jpg",
     "poster_landscape_fallback": "poster/landscape/107.jpg",
     "description": "Marvel Knights motion comic adapting Paul Jenkins and Andy Kubert's 19th-century James Howlett origin tale.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 108,
@@ -2685,10 +2533,9 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/109.webp",
     "poster_portrait_fallback": "poster/portrait/109.jpg",
     "poster_landscape_fallback": "poster/landscape/109.jpg",
-    "description": "Official 2010s Animated Marvel screen entry released in 2013.",
+    "description": "Pairs Hulk with She-Hulk, Red Hulk, A-Bomb, and Skaar in an action reality-show crusade to defend Earth from Annihilus and the Leader.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -2759,9 +2606,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/112.jpg",
     "poster_landscape_fallback": "poster/landscape/112.jpg",
     "description": "Marvel Knights motion comic adapting Damon Lindelof's brutal showdown between Ultimate Hulk and Wolverine.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 113,
@@ -2857,10 +2702,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/116.jpg",
     "poster_landscape_fallback": "poster/landscape/116.jpg",
     "description": "Direct-to-video CG-animated crossover uniting Iron Man and Hulk against Zzzax and Abomination.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 117,
@@ -2882,9 +2724,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/117.jpg",
     "poster_landscape_fallback": "poster/landscape/117.jpg",
     "description": "Marvel Knights motion comic adapting Jeph Loeb and Simone Bianchi's bloody rivalry between Logan and Victor Creed.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 118,
@@ -2951,10 +2791,9 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/120.webp",
     "poster_portrait_fallback": "poster/portrait/120.jpg",
     "poster_landscape_fallback": "poster/landscape/120.jpg",
-    "description": "Avengers Confidential: Black Widow & Punisher is a 2014 Japanese superhero anime film by Madhouse.",
+    "description": "Pairs Black Widow and the Punisher on an uneasy S.H.I.E.L.D. mission to keep stolen Avengers tech out of Leviathan's hands.",
     "watch_providers": [
-      "prime",
-      "hotstar"
+      "prime"
     ]
   },
   {
@@ -2978,10 +2817,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/121.jpg",
     "poster_landscape_fallback": "poster/landscape/121.jpg",
     "description": "Toei anime series where teens harness Avengers trapped inside Bio-Code Disks to thwart Loki's global schemes.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 122,
@@ -3053,9 +2889,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/124.jpg",
     "poster_landscape_fallback": "poster/landscape/124.jpg",
     "description": "Marvel Knights motion comic adapting Larry Hama's cybernetic Weapon X confrontation with Sabretooth.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 125,
@@ -3101,10 +2935,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/126.jpg",
     "poster_landscape_fallback": "poster/landscape/126.jpg",
     "description": "CG-animated team-up pairing Captain America and Iron Man to stop Red Skull and Taskmaster from stealing Hydra tech.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 127,
@@ -3151,9 +2982,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/128.jpg",
     "poster_landscape_fallback": "poster/landscape/128.jpg",
     "description": "Marvel Knights motion comic adapting Neil Gaiman and John Romita Jr.'s cosmic Eternals miniseries.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 129,
@@ -3173,7 +3002,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/129.webp",
     "poster_portrait_fallback": "poster/portrait/129.jpg",
     "poster_landscape_fallback": "poster/landscape/129.jpg",
-    "description": "Big Hero 6 is a 2014 American animated superhero film loosely based on the Marvel Comics superhero team Big Hero 6.",
+    "description": "Follows teen robotics prodigy Hiro Hamada and lovable healthcare bot Baymax assembling high-tech heroes in neon-lit San Fransokyo.",
     "watch_providers": [
       "hotstar",
       "prime"
@@ -3197,9 +3026,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/130.jpg",
     "poster_landscape_fallback": "poster/landscape/130.jpg",
     "description": "Emily VanCamp hosts ABC's historical special tracing Marvel Comics from 1939 Timely Publications to modern cinema.",
-    "watch_providers": [
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 131,
@@ -3247,9 +3074,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/132.jpg",
     "poster_landscape_fallback": "poster/landscape/132.jpg",
     "description": "Sequel motion comic pitting Wolverine against Romulus and Sabretooth in a struggle over their feral past.",
-    "watch_providers": [
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 133,
@@ -3376,8 +3201,7 @@ const MARVEL_DATA = [
     "poster_landscape_fallback": "poster/landscape/137.jpg",
     "description": "2015 Disney XD animated series tracking Star-Lord, Gamora, Drax, Rocket, and Groot pursuing the Cosmic Seed.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -3447,10 +3271,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/140.jpg",
     "poster_landscape_fallback": "poster/landscape/140.jpg",
     "description": "Holiday animated feature sending the Avengers to stop Loki and Ymir from stealing Santa Claus's seasonal magic.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 141,
@@ -3624,11 +3445,8 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/147.webp",
     "poster_portrait_fallback": "poster/portrait/147.jpg",
     "poster_landscape_fallback": "poster/landscape/147.jpg",
-    "description": "Hulk: Where Monsters Dwell is a 2016 American direct-to-streaming animated superhero film featuring the superhero character Hulk.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "description": "Sends Doctor Strange into the Nightmare Dimension to rescue Hulk before Dream-Realm monsters corrupt the physical world.",
+    "watch_providers": []
   },
   {
     "id": 148,
@@ -3675,9 +3493,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/149.jpg",
     "poster_landscape_fallback": "poster/landscape/149.jpg",
     "description": "Animated web shorts bringing Funko Pop vinyl versions of Spider-Man, Iron Man, Deadpool, and Thanos to life.",
-    "watch_providers": [
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 150,
@@ -3698,10 +3514,8 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/150.webp",
     "poster_portrait_fallback": "poster/portrait/150.jpg",
     "poster_landscape_fallback": "poster/landscape/150.jpg",
-    "description": "Marvel Video Comics blending stylized comic-book paneling, motion editing, and voice acting across short adventures.",
-    "watch_providers": [
-      "hotstar"
-    ]
+    "description": "Stitches animated comic-book paneling and full voice acting into rapid-fire origin vignettes spotlighting Spider-Man and Iron Man.",
+    "watch_providers": []
   },
   {
     "id": 151,
@@ -3850,9 +3664,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/156.jpg",
     "poster_landscape_fallback": "poster/landscape/156.jpg",
     "description": "Twelve comedy micro-shorts from Passion Animation Studios chronicling Rocket and Groot hunting ship repairs across space.",
-    "watch_providers": [
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 157,
@@ -3900,9 +3712,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/158.jpg",
     "poster_landscape_fallback": "poster/landscape/158.jpg",
     "description": "Six stylized animated shorts following Ant-Man and Wasp battling Yellowjacket and Egghead on miniature missions.",
-    "watch_providers": [
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 159,
@@ -3950,10 +3760,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/160.jpg",
     "poster_landscape_fallback": "poster/landscape/160.jpg",
     "description": "Toei anime series training young super-powered recruits alongside Captain America, Iron Man, Thor, Hulk, and Wasp.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 161,
@@ -4002,10 +3809,9 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/162.webp",
     "poster_portrait_fallback": "poster/portrait/162.jpg",
     "poster_landscape_fallback": "poster/landscape/162.jpg",
-    "description": "Marvel's Spider-Man is an American animated television series, based on the Marvel Comics character of the same name.",
+    "description": "Follows science prodigy Peter Parker navigating Horizon High while confronting Doc Ock, Venom, and the Sinister Six.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -4054,7 +3860,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/164.webp",
     "poster_portrait_fallback": "poster/portrait/164.jpg",
     "poster_landscape_fallback": "poster/landscape/164.jpg",
-    "description": "The Gifted is an American superhero television series created by Matt Nix for Fox.",
+    "description": "Follows two suburban parents going on the run with their mutant children, joining an underground resistance hunted by Sentinel Services.",
     "watch_providers": [
       "hotstar",
       "prime"
@@ -4081,9 +3887,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/165.jpg",
     "poster_landscape_fallback": "poster/landscape/165.jpg",
     "description": "Pre-school short-form animated series teaming Spider-Man with Captain America, Iron Man, Hulk, and Ms. Marvel.",
-    "watch_providers": [
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 166,
@@ -4157,8 +3961,7 @@ const MARVEL_DATA = [
     "poster_landscape_fallback": "poster/landscape/168.jpg",
     "description": "Feature-length Disney XD premiere of Big Hero 6: The Series showing Hiro rebuilding Baymax for San Fransokyo.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -4183,8 +3986,7 @@ const MARVEL_DATA = [
     "poster_landscape_fallback": "poster/landscape/169.jpg",
     "description": "Animated Disney series continuing Hiro Hamada and Baymax's superhero adventures across San Fransokyo.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -4431,9 +4233,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/179.jpg",
     "poster_landscape_fallback": "poster/landscape/179.jpg",
     "description": "Short-form comedy clips pairing Baymax with Disney Channel favorites for rapid-fire gag scenarios.",
-    "watch_providers": [
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 180,
@@ -4505,10 +4305,9 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/182.webp",
     "poster_portrait_fallback": "poster/portrait/182.jpg",
     "poster_landscape_fallback": "poster/landscape/182.jpg",
-    "description": "Marvel Rising is an American media franchise and shared universe produced by Marvel Animation.",
+    "description": "Launches Ghost-Spider and Ms. Marvel into fast-paced short adventures uniting a new generation of powered Marvel teens.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -4557,9 +4356,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/184.jpg",
     "poster_landscape_fallback": "poster/landscape/184.jpg",
     "description": "Real-time Unity-rendered animated shorts exploring Baymax's surreal electronic sleep dreams.",
-    "watch_providers": [
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 185,
@@ -4581,8 +4378,7 @@ const MARVEL_DATA = [
     "poster_landscape_fallback": "poster/landscape/185.jpg",
     "description": "Team-up film uniting Squirrel Girl, Ms. Marvel, Quake, Patriot, Inferno, and America Chavez to stop Hala the Accuser.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -4656,9 +4452,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/188.jpg",
     "poster_landscape_fallback": "poster/landscape/188.jpg",
     "description": "Chibi-styled animated micro-shorts highlighting comedic San Fransokyo moments with Hiro, Baymax, and Mochi.",
-    "watch_providers": [
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 189,
@@ -4703,8 +4497,7 @@ const MARVEL_DATA = [
     "poster_landscape_fallback": "poster/landscape/190.jpg",
     "description": "Animated special spotlighting Ghost-Spider teaming with the Secret Warriors to clear her name against Exile and Sheath.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -4826,8 +4619,7 @@ const MARVEL_DATA = [
     "poster_landscape_fallback": "poster/landscape/195.jpg",
     "description": "Animated special introducing Riri Williams as Ironheart rescuing Tony Stark from Hala the Accuser.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -4876,9 +4668,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/197.jpg",
     "poster_landscape_fallback": "poster/landscape/197.jpg",
     "description": "Bite-sized Disney Channel shorts spotlighting gentle giant Baymax caring for mischievous calico cat Mochi.",
-    "watch_providers": [
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 198,
@@ -4999,8 +4789,7 @@ const MARVEL_DATA = [
     "poster_landscape_fallback": "poster/landscape/202.jpg",
     "description": "Animated special blending Ghost-Spider's punk rock band Battle of the Bands gig with Screaming Mimi's schemes.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -5070,8 +4859,7 @@ const MARVEL_DATA = [
     "poster_landscape_fallback": "poster/landscape/205.jpg",
     "description": "Animated special bringing Wakanda's Princess Shuri to team with the Secret Warriors on a high-stakes heist.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -5140,8 +4928,7 @@ const MARVEL_DATA = [
     "poster_landscape_fallback": "poster/landscape/208.jpg",
     "description": "Animated special focusing on Inferno and America Chavez confronting pyrokinetic supervillain Zayla.",
     "watch_providers": [
-      "hotstar",
-      "prime"
+      "hotstar"
     ]
   },
   {
@@ -5164,9 +4951,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/209.jpg",
     "poster_landscape_fallback": "poster/landscape/209.jpg",
     "description": "Toyetic animated web series transporting Iron Man and heroes onto Thanos's Battleworld arena to collect Thanostones.",
-    "watch_providers": [
-      "hotstar"
-    ]
+    "watch_providers": []
   },
   {
     "id": 210,
@@ -5342,7 +5127,7 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/216.webp",
     "poster_portrait_fallback": "poster/portrait/216.jpg",
     "poster_landscape_fallback": "poster/landscape/216.jpg",
-    "description": "Marvel Studios: Assembled is an American anthology television docuseries of specials created for the streaming service Disney+.",
+    "description": "Takes fans behind the scenes of MCU films and series with cast interviews, set tours, and VFX breakdowns.",
     "watch_providers": [
       "hotstar"
     ]
@@ -5471,10 +5256,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/221.jpg",
     "poster_landscape_fallback": "poster/landscape/221.jpg",
     "description": "Promotional Marvel short pairing Ryan Reynolds' Deadpool and Taika Waititi's Korg as they critique the Free Guy trailer.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 222,
@@ -7090,10 +6872,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/285.jpg",
     "poster_landscape_fallback": "poster/landscape/285.jpg",
     "description": "Sophomore year returns on Disney+ as Peter Parker encounters the symbiote, Gwen Stacy, and Venom.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 286,
@@ -7115,11 +6894,8 @@ const MARVEL_DATA = [
     "poster_landscape": "poster/landscape/286.webp",
     "poster_portrait_fallback": "poster/portrait/286.jpg",
     "poster_landscape_fallback": "poster/landscape/286.jpg",
-    "description": "Eight-episode final season of Marvel Television's Daredevil: Born Again scheduled for Disney+ in March 2027.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "description": "Brings Charlie Cox's Matt Murdock back for an eight-episode third season confronting Hell's Kitchen's darkest reckoning in March 2027.",
+    "watch_providers": []
   },
   {
     "id": 287,
@@ -7142,10 +6918,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/287.jpg",
     "poster_landscape_fallback": "poster/landscape/287.jpg",
     "description": "Animated Disney Jr. spin-off uniting young iterations of Iron Man, Captain America, Hulk, Black Panther, Thor, and Black Widow.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 288,
@@ -7166,10 +6939,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/288.jpg",
     "poster_landscape_fallback": "poster/landscape/288.jpg",
     "description": "Miles Morales confronts his Earth-42 Prowler counterpart in the finale of Sony's Spider-Verse trilogy.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 289,
@@ -7192,10 +6962,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/289.jpg",
     "poster_landscape_fallback": "poster/landscape/289.jpg",
     "description": "Two-episode Halloween animated special continuing the Marvel Zombies storyline on Disney+.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 290,
@@ -7218,10 +6985,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/290.jpg",
     "poster_landscape_fallback": "poster/landscape/290.jpg",
     "description": "The sixth Avengers film is set to conclude the Multiverse Saga after Avengers: Doomsday.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 291,
@@ -7244,10 +7008,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/291.jpg",
     "poster_landscape_fallback": "poster/landscape/291.jpg",
     "description": "Renewed third season of Marvel Animation's X-Men '97 slated for Disney+ in 2027.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 292,
@@ -7269,10 +7030,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/292.jpg",
     "poster_landscape_fallback": "poster/landscape/292.jpg",
     "description": "Jake Schreier directs Marvel Studios' Mutant Saga reboot introducing a recast MCU X-Men ensemble.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 293,
@@ -7294,10 +7052,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/293.jpg",
     "poster_landscape_fallback": "poster/landscape/293.jpg",
     "description": "Shawn Levy directs Ryan Gosling as Johnny Blaze in Marvel Studios' supernatural Phase Seven Ghost Rider film.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 294,
@@ -7320,10 +7075,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/294.jpg",
     "poster_landscape_fallback": "poster/landscape/294.jpg",
     "description": "Second two-episode Halloween Marvel Zombies animated event special announced at NYCC 2026.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 295,
@@ -7345,10 +7097,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/295.jpg",
     "poster_landscape_fallback": "poster/landscape/295.jpg",
     "description": "Ryan Coogler directs David Jonsson as an adult T'Challa II inheriting the mantle in Phase Seven's Black Panther III.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 296,
@@ -7371,10 +7120,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/296.jpg",
     "poster_landscape_fallback": "poster/landscape/296.jpg",
     "description": "Live-action Marvel Television spy thriller announced for Disney+ in 2028 following two spies chasing superpowered targets.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 297,
@@ -7397,10 +7143,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/297.jpg",
     "poster_landscape_fallback": "poster/landscape/297.jpg",
     "description": "Confirmed third season of Marvel Animation's Your Friendly Neighborhood Spider-Man planned for 2028.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 298,
@@ -7423,10 +7166,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/298.jpg",
     "poster_landscape_fallback": "poster/landscape/298.jpg",
     "description": "Confirmed fourth season of X-Men '97 in development for an expected 2028 premiere on Disney+.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 299,
@@ -7449,10 +7189,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/299.jpg",
     "poster_landscape_fallback": "poster/landscape/299.jpg",
     "description": "Third two-episode Halloween Marvel Zombies animated special slated for October 2029.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 300,
@@ -7475,10 +7212,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/300.jpg",
     "poster_landscape_fallback": "poster/landscape/300.jpg",
     "description": "Confirmed fourth season of Your Friendly Neighborhood Spider-Man in active work by showrunner Jeff Trammell.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 301,
@@ -7500,10 +7234,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/301.jpg",
     "poster_landscape_fallback": "poster/landscape/301.jpg",
     "description": "Confirmed Shang-Chi sequel in development with Destin Daniel Cretton returning to write and direct.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 302,
@@ -7525,10 +7256,7 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/302.jpg",
     "poster_landscape_fallback": "poster/landscape/302.jpg",
     "description": "Confirmed Marvel Studios feature film following Don Cheadle as James Rhodes when Tony Stark's tech falls into the wrong hands.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   },
   {
     "id": 303,
@@ -7550,9 +7278,6 @@ const MARVEL_DATA = [
     "poster_portrait_fallback": "poster/portrait/303.jpg",
     "poster_landscape_fallback": "poster/landscape/303.jpg",
     "description": "Cosmic Richard Rider Nova feature film confirmed in early development with Michael Waldron writing and set to direct.",
-    "watch_providers": [
-      "hotstar",
-      "prime"
-    ]
+    "watch_providers": []
   }
 ];
