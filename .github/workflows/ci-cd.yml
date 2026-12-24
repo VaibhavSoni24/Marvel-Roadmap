@@ -134,16 +134,24 @@ jobs:
             echo "::error::Production HUD total count does not match Core Timeline (125)!"
             exit 1
           }
-          echo "$PROD_HTML" | grep -F 'href="style/style.css?v=17"' > /dev/null || {
-            echo "::error::Production homepage missing style.css?v=17!"
+          echo "$PROD_HTML" | grep -F 'href="style/style.css?v=18"' > /dev/null || {
+            echo "::error::Production homepage missing style.css?v=18!"
             exit 1
           }
           echo "$PROD_HTML" | grep -F 'src="data/data.js?v=16"' > /dev/null || {
             echo "::error::Production homepage missing data.js?v=16!"
             exit 1
           }
-          echo "$PROD_HTML" | grep -F 'src="scripts/app.js?v=22"' > /dev/null || {
-            echo "::error::Production homepage missing app.js?v=22!"
+          echo "$PROD_HTML" | grep -F 'src="scripts/app.js?v=23"' > /dev/null || {
+            echo "::error::Production homepage missing app.js?v=23!"
+            exit 1
+          }
+          echo "$PROD_HTML" | grep -F 'id="filterMenuToggleBtn"' > /dev/null || {
+            echo "::error::Production homepage missing filterMenuToggleBtn!"
+            exit 1
+          }
+          echo "$PROD_HTML" | grep -F 'id="filterMenuPanel"' > /dev/null || {
+            echo "::error::Production homepage missing filterMenuPanel!"
             exit 1
           }
           echo "$PROD_HTML" | grep -F 'id="quickFilters"' > /dev/null || {
@@ -268,8 +276,8 @@ jobs:
             echo "::error::Production /support missing script tag for /scripts/support.js!"
             exit 1
           }
-          echo "$SUPPORT_HTML" | grep -F 'href="/style/style.css?v=17"' > /dev/null || {
-            echo "::error::Production /support missing style.css?v=17!"
+          echo "$SUPPORT_HTML" | grep -F 'href="/style/style.css?v=18"' > /dev/null || {
+            echo "::error::Production /support missing style.css?v=18!"
             exit 1
           }
           echo "$SUPPORT_HTML" | grep -F "303 Marvel screen productions" > /dev/null || {
@@ -290,8 +298,8 @@ jobs:
             echo "::error::Production /supporters missing script tag for /scripts/supporters.js!"
             exit 1
           }
-          echo "$SUPPORTERS_HTML" | grep -F 'href="/style/style.css?v=17"' > /dev/null || {
-            echo "::error::Production /supporters missing style.css?v=17!"
+          echo "$SUPPORTERS_HTML" | grep -F 'href="/style/style.css?v=18"' > /dev/null || {
+            echo "::error::Production /supporters missing style.css?v=18!"
             exit 1
           }
 
@@ -316,8 +324,8 @@ jobs:
             echo "::error::Production /privacy-policy missing v2 migration key disclosure!"
             exit 1
           }
-          echo "$PRIVACY_HTML" | grep -F 'href="/style/style.css?v=17"' > /dev/null || {
-            echo "::error::Production /privacy-policy missing style.css?v=17!"
+          echo "$PRIVACY_HTML" | grep -F 'href="/style/style.css?v=18"' > /dev/null || {
+            echo "::error::Production /privacy-policy missing style.css?v=18!"
             exit 1
           }
 
