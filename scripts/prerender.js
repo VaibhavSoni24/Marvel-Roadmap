@@ -87,7 +87,7 @@ function getRatingWidgetHtml(itemId, title) {
 
 const AMAZON_ASSOCIATE_TAG = 'vaibhavson083-21';
 
-function getWatchProvidersHtml(item, isUnreleased = false) {
+function getWatchProvidersHtml(item, isUnreleased = false, isEager = false) {
   if (isUnreleased) {
     return `              <div class="card-watch-on">
                 <span class="watch-on-label">WATCH ON</span>
@@ -127,7 +127,7 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
   const badges = providers.map(p => {
     const meta = providerMeta[p];
     if (!meta) return '';
-    return `<a href="${meta.url}" target="_blank" rel="noopener noreferrer" class="provider-badge" title="${meta.title}"><img src="${meta.icon}" alt="${meta.name}" width="34" height="34" loading="lazy" /></a>`;
+    return `<a href="${meta.url}" target="_blank" rel="noopener noreferrer" class="provider-badge" title="${meta.title}"><img src="${meta.icon}" alt="${meta.name}" width="34" height="34" loading="${isEager ? 'eager' : 'lazy'}" decoding="async" /></a>`;
   }).filter(Boolean).join('');
 
   if (!badges) {
@@ -144,8 +144,10 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
 }
 
 // 3. Generate HTML for all title cards
+const eagerCoreIds = new Set(activeInitialItems.slice(0, 4).map(it => it.id));
 const cardsHtml = items.map((item, index) => {
   const sideClass = (index % 2 === 0) ? 'side-left' : 'side-right';
+  const isEager = eagerCoreIds.has(item.id);
   const watchableDate = item.watchable_from_date || item.release_date;
   const isUnreleased = Boolean(!watchableDate || !/^\d{4}-\d{2}-\d{2}$/.test(watchableDate) || watchableDate > LAST_UPDATED_ISO);
 
@@ -198,8 +200,9 @@ const cardsHtml = items.map((item, index) => {
                 src="${item.poster_portrait}?${ASSET_VERSION}" 
                 onerror="this.onerror=null; this.src='${item.poster_portrait_fallback || 'poster/portrait/' + item.id + '.jpg'}?${ASSET_VERSION}'"
                 alt="${formatTitleWithYear(item)} poster" 
-                loading="lazy" 
-                width="145" 
+                loading="${isEager ? 'eager' : 'lazy'}" 
+                decoding="async"
+                ${isEager ? 'fetchpriority="high" ' : ''}width="145" 
                 height="215"
               />
               <span class="card-runtime-pill">${item.type === 'series' ? (item.episodes + ' eps') : item.watch_time}</span>
@@ -225,7 +228,7 @@ const cardsHtml = items.map((item, index) => {
 ${ratingWidget}
               </div>
 
-${getWatchProvidersHtml(item, isUnreleased)}
+${getWatchProvidersHtml(item, isUnreleased, isEager)}
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched${isUnreleased ? ' is-unreleased' : ''}" data-id="${item.id}" ${isUnreleased ? `disabled aria-disabled="true" title="Releases on ${item.release_date} - cannot mark as watched yet"` : 'title="Toggle watched status"'}>
@@ -425,9 +428,9 @@ html = html.replace(
 );
 
 // Style & Script cache busters
-html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=17');
+html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=18');
 html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=16');
-html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=22');
+html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=23');
 
 // Structured data replacement
 const structuredDataJson = JSON.stringify(structuredData, null, 2);

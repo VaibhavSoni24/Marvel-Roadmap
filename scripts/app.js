@@ -142,6 +142,8 @@
       : (typeof window !== 'undefined' && (window.MARVEL_DATA || window.marvelData)
         ? (window.MARVEL_DATA || window.marvelData)
         : []));
+  const itemsById = new Map(items.map(item => [item.id, item]));
+  const cardRefsById = new Map();
   let watchedSet = new Set();
   let skippedSet = new Set();
   let ratingsMap = {}; // { [id]: number }
@@ -156,6 +158,21 @@
   let presenceInterval = null;
   let countdownInterval = null;
   let activeCountdownData = null;
+
+  function getDefaultViewMode() {
+    const isPortrait = window.matchMedia('(orientation: portrait)').matches || window.innerHeight > window.innerWidth;
+    const isSmallScreen = window.innerWidth <= 768 || (isPortrait && window.innerWidth < 1024);
+    return isSmallScreen ? 'compact' : 'detailed';
+  }
+
+  function hasManualViewPreference() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_VIEW_MODE);
+      return saved === 'compact' || saved === 'detailed';
+    } catch (_) {
+      return false;
+    }
+  }
 
   function getSectionItems() {
     if (activeSection === 'all') return items;
@@ -223,6 +240,10 @@
   const timelineContainer = document.getElementById('timelineContainer');
   const timelineList = document.getElementById('timelineList');
   const roadmapControls = document.querySelector('.roadmap-controls');
+  const filterMenuToggleBtn = document.getElementById('filterMenuToggleBtn');
+  const filterMenuPanel = document.getElementById('filterMenuPanel');
+  const filterSummaryPill = document.getElementById('filterSummaryPill');
+  const filterPanelResetBtn = document.getElementById('filterPanelResetBtn');
   const eraDropdown = document.getElementById('eraDropdown');
   const eraDropdownBtn = document.getElementById('eraDropdownBtn');
   const eraDropdownLabel = document.getElementById('eraDropdownLabel');
@@ -300,6 +321,7 @@
   function applyViewMode(mode) {
     const resolved = mode === 'compact' ? 'compact' : 'detailed';
     activeViewMode = resolved;
+    document.documentElement.dataset.view = resolved;
     if (timelineList) {
       timelineList.classList.toggle('is-compact-grid', resolved === 'compact');
     }
@@ -311,23 +333,57 @@
     });
   }
 
+  function toggleFilterMenu(forceOpen) {
+    if (!filterMenuToggleBtn || !filterMenuPanel) return;
+    const willOpen = typeof forceOpen === 'boolean' ? forceOpen : filterMenuPanel.hidden;
+    filterMenuPanel.hidden = !willOpen;
+    filterMenuToggleBtn.classList.toggle('is-open', willOpen);
+    filterMenuToggleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    if (!willOpen) {
+      toggleEraDropdown(false);
+    }
+  }
+
+  function updateFilterSummaryUi() {
+    const parts = [activeSection === 'all' ? 'All Sections' : activeSection];
+    if (activeQuick !== 'all') {
+      const quickBtn = document.querySelector(`#quickFilters .chip-btn[data-quick="${activeQuick}"]`);
+      parts.push(quickBtn ? quickBtn.textContent.trim() : activeQuick);
+    }
+    if (activeEra !== 'all') {
+      parts.push(getEraOptionLabel(activeEra).replace(/^Era:\s*/, ''));
+    }
+    if (activeStatus !== 'all') {
+      const statusBtn = document.querySelector(`#statusFilters .chip-btn[data-status="${activeStatus}"]`);
+      parts.push(statusBtn ? statusBtn.textContent.trim() : activeStatus);
+    }
+    const isCustomized = activeSection !== 'Core Timeline' || activeQuick !== 'all' || activeEra !== 'all' || activeStatus !== 'all';
+    if (filterSummaryPill) {
+      filterSummaryPill.textContent = parts.join(' · ');
+    }
+    if (filterMenuToggleBtn) {
+      filterMenuToggleBtn.classList.toggle('has-active-filters', isCustomized);
+    }
+    if (filterPanelResetBtn) {
+      filterPanelResetBtn.hidden = !isCustomized;
+    }
+  }
+
   function init() {
     loadStorage();
     applyViewMode(activeViewMode);
+    updateFilterSummaryUi();
     setupEventListeners();
-    if (activeSection === 'all' && activeStatus === 'all' && activeQuick === 'all' && activeEra === 'all' && !searchQuery) {
-      hydrateInitialTimeline();
-    } else {
-      renderTimeline();
-    }
+    hydrateInitialTimeline();
+    renderTimeline();
     updateStats();
     updateContinueButton();
     updateBottomButton();
     startUpcomingCountdown();
     startOnlinePresence();
 
-    // Set initial background to active section's first item
-    const initialSectionItems = getSectionItems();
+    // Set initial background to active scope's first item
+    const initialSectionItems = getScopedItems(true);
     const initialItem = initialSectionItems[0] || items[0];
     if (initialItem) {
       setBackground(initialItem.id);
@@ -356,6 +412,8 @@
       const savedView = localStorage.getItem(STORAGE_KEY_VIEW_MODE);
       if (savedView === 'compact' || savedView === 'detailed') {
         activeViewMode = savedView;
+      } else {
+        activeViewMode = getDefaultViewMode();
       }
 
       // One-time migration of legacy v1 IDs (1-122) to v2 chronological IDs (1-284)
@@ -620,6 +678,7 @@
   }
 
   function refreshScopedTimeline(updateAmbientBg = false) {
+    updateFilterSummaryUi();
     updateStats();
     updateContinueButton();
     updateBottomButton();
@@ -699,18 +758,20 @@
         return;
       }
 
-      const cardEl = document.getElementById(`title-card-${currentContinueId}`);
+      const cardEl = (cardRefsById.get(currentContinueId) && cardRefsById.get(currentContinueId).li) || document.getElementById(`title-card-${currentContinueId}`);
       let inView = false;
       let isAbove = false;
 
-      if (cardEl) {
-        const rect = cardEl.getBoundingClientRect();
-        // Considered in view if card intersects the active viewport region (15% to 85% of height)
-        inView = (rect.bottom > window.innerHeight * 0.15 && rect.top < window.innerHeight * 0.85);
-        isAbove = (rect.bottom <= window.innerHeight * 0.15);
-      } else {
-        inView = false;
-        isAbove = false;
+      if (cardEl && cardEl.isConnected) {
+        const knownEntry = visibleCardMetrics.get(currentContinueId);
+        if (knownEntry) {
+          inView = (knownEntry.bottom > window.innerHeight * 0.15 && knownEntry.top < window.innerHeight * 0.85);
+          isAbove = (knownEntry.bottom <= window.innerHeight * 0.15);
+        } else {
+          const rect = cardEl.getBoundingClientRect();
+          inView = (rect.bottom > window.innerHeight * 0.15 && rect.top < window.innerHeight * 0.85);
+          isAbove = (rect.bottom <= window.innerHeight * 0.15);
+        }
       }
 
       if (inView) {
@@ -767,67 +828,201 @@
   }
 
   // -------------------------------------------------------------------------
-  // In-Place Hydration for Pre-Rendered Cards (Instant First Paint)
+  // In-Place Card Cache & Sync (Zero Rebuild on Filter/Toggle)
   // -------------------------------------------------------------------------
+  function syncSingleCardState(id) {
+    const ref = cardRefsById.get(id);
+    const card = ref ? ref.li : document.getElementById(`title-card-${id}`);
+    if (!card) return;
+
+    const item = itemsById.get(id);
+    const isUnreleased = isTitleUnreleased(item);
+    const isWatched = !isUnreleased && watchedSet.has(id) && !skippedSet.has(id);
+    const isSkipped = skippedSet.has(id);
+    const userRating = ratingsMap[id] || null;
+
+    card.classList.toggle('is-unreleased', isUnreleased);
+    card.classList.toggle('is-watched', isWatched);
+    card.classList.toggle('is-skipped', isSkipped);
+
+    const btnWatched = ref ? ref.btnWatched : card.querySelector('.btn-watched');
+    if (btnWatched) {
+      if (isUnreleased) {
+        btnWatched.classList.remove('is-active');
+        btnWatched.classList.add('is-unreleased');
+        btnWatched.disabled = true;
+        btnWatched.setAttribute('aria-disabled', 'true');
+        btnWatched.title = `Releases on ${item.release_date} - cannot mark as watched yet`;
+        btnWatched.innerHTML = `${LOCK_ICON_SVG} Unreleased`;
+      } else {
+        btnWatched.classList.remove('is-unreleased');
+        btnWatched.disabled = false;
+        btnWatched.removeAttribute('aria-disabled');
+        btnWatched.title = 'Toggle watched status';
+        if (isWatched) {
+          btnWatched.classList.add('is-active');
+          btnWatched.textContent = '✓ Watched';
+        } else {
+          btnWatched.classList.remove('is-active');
+          btnWatched.textContent = 'Mark watched';
+        }
+      }
+    }
+
+    const btnSkip = ref ? ref.btnSkip : card.querySelector('.btn-skip');
+    if (btnSkip) {
+      if (isSkipped) {
+        btnSkip.classList.add('is-active');
+        btnSkip.textContent = 'Skipped';
+      } else {
+        btnSkip.classList.remove('is-active');
+        btnSkip.textContent = 'Skip';
+      }
+    }
+
+    updateSingleRatingWidget(id, isWatched, userRating);
+  }
+
   function hydrateInitialTimeline() {
     const existingCards = timelineList.querySelectorAll('.timeline-item');
     if (existingCards.length !== items.length) {
-      renderTimeline();
       return;
     }
 
     existingCards.forEach(card => {
       const id = parseInt(card.dataset.id, 10);
       if (!id) return;
-      const item = items.find(it => it.id === id);
-      const isUnreleased = isTitleUnreleased(item);
-      const isWatched = !isUnreleased && watchedSet.has(id) && !skippedSet.has(id);
-      const isSkipped = skippedSet.has(id);
-      const userRating = ratingsMap[id] || null;
-
-      card.classList.toggle('is-unreleased', isUnreleased);
-      card.classList.toggle('is-watched', isWatched);
-      card.classList.toggle('is-skipped', isSkipped);
-
-      const btnWatched = card.querySelector('.btn-watched');
-      if (btnWatched) {
-        if (isUnreleased) {
-          btnWatched.classList.remove('is-active');
-          btnWatched.classList.add('is-unreleased');
-          btnWatched.disabled = true;
-          btnWatched.setAttribute('aria-disabled', 'true');
-          btnWatched.title = `Releases on ${item.release_date} - cannot mark as watched yet`;
-          btnWatched.innerHTML = `${LOCK_ICON_SVG} Unreleased`;
-        } else {
-          btnWatched.classList.remove('is-unreleased');
-          btnWatched.disabled = false;
-          btnWatched.removeAttribute('aria-disabled');
-          btnWatched.title = 'Toggle watched status';
-          if (isWatched) {
-            btnWatched.classList.add('is-active');
-            btnWatched.textContent = '✓ Watched';
-          } else {
-            btnWatched.classList.remove('is-active');
-            btnWatched.textContent = 'Mark watched';
-          }
-        }
-      }
-
-      const btnSkip = card.querySelector('.btn-skip');
-      if (btnSkip) {
-        if (isSkipped) {
-          btnSkip.classList.add('is-active');
-          btnSkip.textContent = 'Skipped';
-        } else {
-          btnSkip.classList.remove('is-active');
-          btnSkip.textContent = 'Skip';
-        }
-      }
-
-      updateSingleRatingWidget(id, isWatched, userRating);
+      cardRefsById.set(id, {
+        li: card,
+        nodeSpan: card.querySelector('.timeline-node span'),
+        indexSpan: card.querySelector('.card-index'),
+        btnWatched: card.querySelector('.btn-watched'),
+        btnSkip: card.querySelector('.btn-skip')
+      });
+      syncSingleCardState(id);
     });
 
     updateFloatingNavButtons();
+  }
+
+  function createCardElement(item) {
+    const isUnreleased = isTitleUnreleased(item);
+    const isWatched = !isUnreleased && watchedSet.has(item.id);
+    const isSkipped = skippedSet.has(item.id);
+    const userRating = ratingsMap[item.id] || null;
+
+    const li = document.createElement('li');
+    li.className = `timeline-item side-left ${isUnreleased ? 'is-unreleased' : ''} ${isWatched ? 'is-watched' : ''} ${isSkipped ? 'is-skipped' : ''}`;
+    li.id = `title-card-${item.id}`;
+    li.dataset.id = item.id;
+
+    let badgeClass = 'badge-core';
+    if (item.category === 'Animation') badgeClass = 'badge-animation';
+    else if (item.category === 'Shorts & Specials') badgeClass = 'badge-shorts';
+    else if (item.category === 'LEGO & Crossovers') badgeClass = 'badge-lego';
+    else if (item.category === 'Documentaries & Extras') badgeClass = 'badge-docs';
+    else if (item.category === 'Legacy & Archive') badgeClass = 'badge-legacy-archive';
+
+    let watchTimeHtml = '';
+    if (item.type === 'series') {
+      watchTimeHtml = `
+        <div class="card-watch-stats">
+          <div class="series-stats-grid">
+            <div class="series-stat-col">
+              <span class="watch-stat-label">Total Time</span>
+              <span class="watch-stat-value">${item.total_watch_time || item.watch_time}</span>
+            </div>
+            <div class="series-stat-col">
+              <span class="watch-stat-label">Avg / Ep</span>
+              <span class="watch-stat-value">${item.avg_watch_time || '45m / ep'}</span>
+            </div>
+            <div class="series-stat-col">
+              <span class="watch-stat-label">Episodes</span>
+              <span class="watch-stat-value">${item.episodes || 1} eps</span>
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      watchTimeHtml = `
+        <div class="card-watch-stats">
+          <div class="watch-stat-row">
+            <span class="watch-stat-label">Watch Time:</span>
+            <span class="watch-stat-value">${item.watch_time}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    const ratingWidgetMarkup = getRatingWidgetHtml(item.id, userRating, item.title, isWatched);
+
+    li.innerHTML = `
+      <div class="timeline-node" aria-hidden="true">
+        <span>${item.id}</span>
+      </div>
+      <article class="timeline-card">
+        <div class="card-media">
+          <img 
+            class="card-poster-img"
+            src="${item.poster_portrait}?${ASSET_VERSION}" 
+            onerror="this.onerror=null; this.src='${item.poster_portrait_fallback || 'poster/portrait/' + item.id + '.jpg'}?${ASSET_VERSION}'"
+            alt="${formatTitleWithYear(item)} poster" 
+            loading="lazy" 
+            decoding="async"
+            width="145" 
+            height="215"
+          />
+          <span class="card-runtime-pill">${item.type === 'series' ? (item.episodes + ' eps') : item.watch_time}</span>
+        </div>
+
+        <div class="card-body">
+          <div class="card-topline">
+            <span class="card-index">#${item.id} / ${items.length}</span>
+            <time class="card-date">${item.release_date}</time>
+            <span class="card-universe-badge ${badgeClass}">${item.category}</span>
+          </div>
+
+          <h2 class="card-title">${item.title}</h2>
+          ${item.description ? `<p class="card-summary">${item.description}</p>` : ''}
+
+          ${watchTimeHtml}
+
+          <div class="card-ratings-row">
+            <div class="official-score" title="${item.rating_source || 'Score'}">
+              <span class="score-badge">★ ${item.rating}</span>
+              <span class="score-sub">${item.rating_source || 'Score'}${item.rating_secondary ? ` · ${item.rating_secondary}` : ''}</span>
+            </div>
+
+            ${ratingWidgetMarkup}
+          </div>
+
+          ${getWatchProvidersHtml(item, isUnreleased)}
+
+          <div class="card-actions">
+            <button type="button" class="btn-card btn-watched ${isWatched ? 'is-active' : ''} ${isUnreleased ? 'is-unreleased' : ''}" data-id="${item.id}" ${isUnreleased ? `disabled aria-disabled="true" title="Releases on ${item.release_date} - cannot mark as watched yet"` : 'title="Toggle watched status"'}>
+              ${isUnreleased ? `${LOCK_ICON_SVG} Unreleased` : (isWatched ? '✓ Watched' : 'Mark watched')}
+            </button>
+            <button type="button" class="btn-card btn-skip ${isSkipped ? 'is-active' : ''}" data-id="${item.id}" title="Skip this title in watch time calculations">
+              ${isSkipped ? 'Skipped' : 'Skip'}
+            </button>
+            ${item.trailer ? `<button type="button" class="btn-card btn-trailer" data-id="${item.id}" data-trailer="${item.trailer}" data-title="${item.title}" title="Watch Official Trailer">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Trailer
+            </button>` : (item.official_url ? `<a class="btn-card btn-trailer" href="${item.official_url}" target="_blank" rel="noopener noreferrer" title="${item.type === 'series' ? 'Official Marvel series page' : 'Official Marvel movie page'}">Details</a>` : '')}
+          </div>
+        </div>
+      </article>
+    `;
+
+    const ref = {
+      li,
+      nodeSpan: li.querySelector('.timeline-node span'),
+      indexSpan: li.querySelector('.card-index'),
+      btnWatched: li.querySelector('.btn-watched'),
+      btnSkip: li.querySelector('.btn-skip')
+    };
+    cardRefsById.set(item.id, ref);
+    return ref;
   }
 
   // -------------------------------------------------------------------------
@@ -892,172 +1087,66 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
 }
 
   function renderTimeline() {
-    timelineList.innerHTML = '';
-
     const scopedBaseItems = getScopedItems(false);
     const sectionTotal = scopedBaseItems.length;
     const sectionPosMap = new Map();
     scopedBaseItems.forEach((it, idx) => sectionPosMap.set(it.id, idx + 1));
 
     const filteredItems = scopedBaseItems.filter(item => {
-      // Status filter
       const isWatched = watchedSet.has(item.id);
       const isSkipped = skippedSet.has(item.id);
-      if (activeStatus === 'remaining' && (isWatched || isSkipped)) {
-        return false;
-      }
-      if (activeStatus === 'watched' && !isWatched) {
-        return false;
-      }
-      if (activeStatus === 'skipped' && !isSkipped) {
-        return false;
-      }
-      // Search query
-      if (!matchesSearchQuery(item, searchQuery)) {
-        return false;
-      }
+      if (activeStatus === 'remaining' && (isWatched || isSkipped)) return false;
+      if (activeStatus === 'watched' && !isWatched) return false;
+      if (activeStatus === 'skipped' && !isSkipped) return false;
+      if (!matchesSearchQuery(item, searchQuery)) return false;
       return true;
     });
 
     if (filteredItems.length === 0) {
+      timelineList.replaceChildren();
       noResultsMsg.style.display = 'flex';
+      visibleCardMetrics.clear();
+      updateFloatingNavButtons();
       return;
-    } else {
-      noResultsMsg.style.display = 'none';
     }
 
+    noResultsMsg.style.display = 'none';
+    const frag = document.createDocumentFragment();
+
     filteredItems.forEach((item, index) => {
-      const isUnreleased = isTitleUnreleased(item);
-      const isWatched = !isUnreleased && watchedSet.has(item.id);
-      const isSkipped = skippedSet.has(item.id);
-      const userRating = ratingsMap[item.id] || null;
-      const sideClass = (index % 2 === 0) ? 'side-left' : 'side-right';
+      const ref = cardRefsById.get(item.id) || createCardElement(item);
       const displayPos = sectionPosMap.get(item.id) || item.id;
+      const isLeft = index % 2 === 0;
 
-      const li = document.createElement('li');
-      li.className = `timeline-item ${sideClass} ${isUnreleased ? 'is-unreleased' : ''} ${isWatched ? 'is-watched' : ''} ${isSkipped ? 'is-skipped' : ''}`;
-      li.id = `title-card-${item.id}`;
-      li.dataset.id = item.id;
+      ref.li.classList.toggle('side-left', isLeft);
+      ref.li.classList.toggle('side-right', !isLeft);
+      if (ref.nodeSpan) ref.nodeSpan.textContent = displayPos;
+      if (ref.indexSpan) ref.indexSpan.textContent = `#${displayPos} / ${sectionTotal}`;
 
-      // Section badge class
-      let badgeClass = 'badge-core';
-      if (item.category === 'Animation') badgeClass = 'badge-animation';
-      else if (item.category === 'Shorts & Specials') badgeClass = 'badge-shorts';
-      else if (item.category === 'LEGO & Crossovers') badgeClass = 'badge-lego';
-      else if (item.category === 'Documentaries & Extras') badgeClass = 'badge-docs';
-      else if (item.category === 'Legacy & Archive') badgeClass = 'badge-legacy-archive';
-
-      // Watch time layout: Series (3 metrics) vs Movie (1 metric)
-      let watchTimeHtml = '';
-      if (item.type === 'series') {
-        watchTimeHtml = `
-          <div class="card-watch-stats">
-            <div class="series-stats-grid">
-              <div class="series-stat-col">
-                <span class="watch-stat-label">Total Time</span>
-                <span class="watch-stat-value">${item.total_watch_time || item.watch_time}</span>
-              </div>
-              <div class="series-stat-col">
-                <span class="watch-stat-label">Avg / Ep</span>
-                <span class="watch-stat-value">${item.avg_watch_time || '45m / ep'}</span>
-              </div>
-              <div class="series-stat-col">
-                <span class="watch-stat-label">Episodes</span>
-                <span class="watch-stat-value">${item.episodes || 1} eps</span>
-              </div>
-            </div>
-          </div>
-        `;
-      } else {
-        watchTimeHtml = `
-          <div class="card-watch-stats">
-            <div class="watch-stat-row">
-              <span class="watch-stat-label">Watch Time:</span>
-              <span class="watch-stat-value">${item.watch_time}</span>
-            </div>
-          </div>
-        `;
-      }
-
-      const ratingWidgetMarkup = getRatingWidgetHtml(item.id, userRating, item.title, isWatched);
-
-      li.innerHTML = `
-        <div class="timeline-node" aria-hidden="true">
-          <span>${displayPos}</span>
-        </div>
-        <article class="timeline-card">
-          <div class="card-media">
-            <img 
-              class="card-poster-img"
-              src="${item.poster_portrait}?${ASSET_VERSION}" 
-              onerror="this.onerror=null; this.src='${item.poster_portrait_fallback || 'poster/portrait/' + item.id + '.jpg'}?${ASSET_VERSION}'"
-              alt="${formatTitleWithYear(item)} poster" 
-              loading="lazy" 
-              width="145" 
-              height="215"
-            />
-            <span class="card-runtime-pill">${item.type === 'series' ? (item.episodes + ' eps') : item.watch_time}</span>
-          </div>
-
-          <div class="card-body">
-            <div class="card-topline">
-              <span class="card-index">#${displayPos} / ${sectionTotal}</span>
-              <time class="card-date">${item.release_date}</time>
-              <span class="card-universe-badge ${badgeClass}">${item.category}</span>
-            </div>
-
-            <h2 class="card-title">${item.title}</h2>
-            ${item.description ? `<p class="card-summary">${item.description}</p>` : ''}
-
-            ${watchTimeHtml}
-
-            <div class="card-ratings-row">
-              <div class="official-score" title="${item.rating_source || 'Score'}">
-                <span class="score-badge">★ ${item.rating}</span>
-                <span class="score-sub">${item.rating_source || 'Score'}${item.rating_secondary ? ` · ${item.rating_secondary}` : ''}</span>
-              </div>
-
-              ${ratingWidgetMarkup}
-            </div>
-
-            ${getWatchProvidersHtml(item, isUnreleased)}
-
-            <div class="card-actions">
-              <button type="button" class="btn-card btn-watched ${isWatched ? 'is-active' : ''} ${isUnreleased ? 'is-unreleased' : ''}" data-id="${item.id}" ${isUnreleased ? `disabled aria-disabled="true" title="Releases on ${item.release_date} - cannot mark as watched yet"` : 'title="Toggle watched status"'}>
-                ${isUnreleased ? `${LOCK_ICON_SVG} Unreleased` : (isWatched ? '✓ Watched' : 'Mark watched')}
-              </button>
-              <button type="button" class="btn-card btn-skip ${isSkipped ? 'is-active' : ''}" data-id="${item.id}" title="Skip this title in watch time calculations">
-                ${isSkipped ? 'Skipped' : 'Skip'}
-              </button>
-              ${item.trailer ? `<button type="button" class="btn-card btn-trailer" data-id="${item.id}" data-trailer="${item.trailer}" data-title="${item.title}" title="Watch Official Trailer">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                Trailer
-              </button>` : (item.official_url ? `<a class="btn-card btn-trailer" href="${item.official_url}" target="_blank" rel="noopener noreferrer" title="${item.type === 'series' ? 'Official Marvel series page' : 'Official Marvel movie page'}">Details</a>` : '')}
-            </div>
-          </div>
-        </article>
-      `;
-
-      // Hover / focus triggers background update
-      li.addEventListener('mouseenter', () => setBackground(item.id));
-
-      timelineList.appendChild(li);
+      frag.appendChild(ref.li);
     });
 
-    // Re-observe cards for scroll-based background transitions
+    visibleCardMetrics.clear();
+    timelineList.replaceChildren(frag);
     setupIntersectionObserver();
     updateFloatingNavButtons();
   }
 
   // -------------------------------------------------------------------------
-  // Dynamic Background Crossfader
+  // Dynamic Background Crossfader (Debounced & Reflow-Free)
   // -------------------------------------------------------------------------
+  let bgDebounceTimer = null;
+  function scheduleBackground(id) {
+    if (bgDebounceTimer) clearTimeout(bgDebounceTimer);
+    bgDebounceTimer = setTimeout(() => setBackground(id), 75);
+  }
+
   function setBackground(id) {
     if (currentActiveId === id && (heroBgA.classList.contains('active') || heroBgB.classList.contains('active'))) {
       return;
     }
     currentActiveId = id;
-    const item = items.find(it => it.id === id);
+    const item = itemsById.get(id);
     if (!item) return;
 
     const landscapeUrl = `${item.poster_landscape}?${ASSET_VERSION}`;
@@ -1085,32 +1174,33 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
   }
 
   // -------------------------------------------------------------------------
-  // Scroll Position & Viewport Center Detection
+  // Scroll Position & Zero-Reflow Visibility Tracking
   // -------------------------------------------------------------------------
   let observer = null;
   let scrollTicking = false;
+  const visibleCardMetrics = new Map();
 
   function updateActiveCardFromScroll() {
-    const viewportCenter = window.innerHeight * 0.45; // eye level
+    if (visibleCardMetrics.size === 0) {
+      updateFloatingNavButtons();
+      return;
+    }
+
+    const viewportCenter = window.innerHeight * 0.45;
     let closestId = null;
     let minDistance = Infinity;
 
-    const cards = document.querySelectorAll('.timeline-item');
-    for (let i = 0; i < cards.length; i++) {
-      const el = cards[i];
-      const rect = el.getBoundingClientRect();
-      if (rect.bottom > 0 && rect.top < window.innerHeight) {
-        const cardCenter = rect.top + rect.height / 2;
-        const dist = Math.abs(cardCenter - viewportCenter);
-        if (dist < minDistance) {
-          minDistance = dist;
-          closestId = parseInt(el.dataset.id, 10);
-        }
+    visibleCardMetrics.forEach((metrics, id) => {
+      const cardCenter = (metrics.top + metrics.bottom) * 0.5;
+      const dist = Math.abs(cardCenter - viewportCenter);
+      if (dist < minDistance) {
+        minDistance = dist;
+        closestId = id;
       }
-    }
+    });
 
     if (closestId) {
-      setBackground(closestId);
+      scheduleBackground(closestId);
     }
     updateFloatingNavButtons();
   }
@@ -1120,14 +1210,30 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       observer.disconnect();
     }
 
-    observer = new IntersectionObserver(() => {
+    observer = new IntersectionObserver((entries) => {
+      for (let i = 0; i < entries.length; i++) {
+        const entry = entries[i];
+        const id = parseInt(entry.target.dataset.id, 10);
+        if (!id) continue;
+        if (entry.isIntersecting) {
+          visibleCardMetrics.set(id, {
+            top: entry.boundingClientRect.top,
+            bottom: entry.boundingClientRect.bottom
+          });
+        } else {
+          visibleCardMetrics.delete(id);
+        }
+      }
       updateActiveCardFromScroll();
     }, {
       rootMargin: '0px 0px 0px 0px',
       threshold: [0, 0.25, 0.5, 0.75, 1.0]
     });
 
-    document.querySelectorAll('.timeline-item').forEach(el => observer.observe(el));
+    const renderedCards = timelineList.children;
+    for (let i = 0; i < renderedCards.length; i++) {
+      observer.observe(renderedCards[i]);
+    }
   }
 
   // -------------------------------------------------------------------------
@@ -1176,13 +1282,27 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       }
     });
 
-    // Dynamic background update on card hover (delegated for both SSR and dynamic cards)
+    // Dynamic background update on card hover (debounced)
     timelineList.addEventListener('mouseover', (e) => {
       const itemEl = e.target.closest('.timeline-item');
       if (itemEl && itemEl.dataset.id) {
-        setBackground(parseInt(itemEl.dataset.id, 10));
+        scheduleBackground(parseInt(itemEl.dataset.id, 10));
       }
     });
+
+    // Collapsible Unified Filter Menu Toggle
+    if (filterMenuToggleBtn && filterMenuPanel) {
+      filterMenuToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleFilterMenu();
+      });
+    }
+
+    if (filterPanelResetBtn) {
+      filterPanelResetBtn.addEventListener('click', () => {
+        resetFiltersBtn.click();
+      });
+    }
 
     // Primary 7 Section Navigation Filters
     const sectionFiltersEl = document.getElementById('sectionFilters');
@@ -1258,15 +1378,8 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
         document.querySelectorAll('#statusFilters .chip-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         activeStatus = btn.dataset.status;
+        updateFilterSummaryUi();
         renderTimeline();
-      }
-    });
-
-    // Delegated mouseover for card ambient background updates
-    timelineList.addEventListener('mouseover', (e) => {
-      const card = e.target.closest('.timeline-item');
-      if (card && card.dataset.id) {
-        setBackground(parseInt(card.dataset.id, 10));
       }
     });
 
@@ -1418,6 +1531,7 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       if (e.key === 'Escape') {
         if (upcomingCountdownShell) upcomingCountdownShell.classList.remove('is-expanded');
         toggleEraDropdown(false);
+        toggleFilterMenu(false);
         closeTrailer();
         closeAllRatingPopovers();
         return;
@@ -1468,7 +1582,17 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       });
     }
 
-    window.addEventListener('resize', updateFloatingNavButtons, { passive: true });
+    // Sync automatic responsive default view when user has not manually chosen one
+    let resizeViewTimer = null;
+    window.addEventListener('resize', () => {
+      updateFloatingNavButtons();
+      if (resizeViewTimer) clearTimeout(resizeViewTimer);
+      resizeViewTimer = setTimeout(() => {
+        if (!hasManualViewPreference()) {
+          applyViewMode(getDefaultViewMode());
+        }
+      }, 120);
+    }, { passive: true });
   }
 
   // -------------------------------------------------------------------------
@@ -1598,7 +1722,10 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
     saveStorage();
     updateStats();
     updateContinueButton();
-    renderTimeline();
+    syncSingleCardState(id);
+    if (activeStatus !== 'all') {
+      renderTimeline();
+    }
   }
 
   function toggleSkip(id) {
@@ -1619,7 +1746,10 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
     saveStorage();
     updateStats();
     updateContinueButton();
-    renderTimeline();
+    syncSingleCardState(id);
+    if (activeStatus !== 'all') {
+      renderTimeline();
+    }
   }
 
   // -------------------------------------------------------------------------
@@ -1837,7 +1967,7 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           upcomingCountdownShell.classList.remove('is-expanded');
-          openTrailerModal(item.trailer, item.title);
+          openTrailer(item.trailer, item.title);
         });
         upcomingCardActionSlot.appendChild(btn);
       } else {
