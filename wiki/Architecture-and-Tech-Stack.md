@@ -35,8 +35,8 @@ The **Marvel Multiverse Roadmap** is engineered using pure Vanilla Web technolog
 
 Instead of heavyweight frontend frameworks (React, Next.js, Vue) that ship megabytes of JavaScript runtime overhead, this application uses:
 * **HTML5**: Fully semantic structure (`<header>`, `<main>`, `<article>`, `<details>`, `<ol>`).
-* **Vanilla JavaScript (ES6+)**: Custom DOM rendering, event delegation, and micro-animations with 0 external npm dependencies.
-* **Modern CSS3**: Handcrafted dark glassmorphism utilizing CSS custom properties, backdrop blur filters, and CSS grid/flexbox.
+* **Vanilla JavaScript (ES6+)**: Cached card DOM references (`cardRefsById`), `DocumentFragment` batch filtering, `O(1)` card state syncing, and reflow-free `IntersectionObserver` scroll tracking with 0 external npm dependencies.
+* **Modern CSS3**: GPU-optimized dark surfaces (`content-visibility: auto`, layout/paint containment), crisp glassmorphism on chrome overlays, and CSS custom properties.
 
 ---
 

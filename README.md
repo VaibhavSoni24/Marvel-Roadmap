@@ -85,11 +85,14 @@
   - *Note on Analytics*: This counter provides a lightweight real-time pulse of active users. For persistent, comprehensive visitor telemetry and traffic source breakdown, integrate a dedicated analytics service such as Vercel Web Analytics or Google Analytics.
 - **🎬 Official Trailers & Title Pages**:
   - Available official trailers open in a responsive modal; upcoming titles without a released trailer link to the official studio page.
-- **⚡ Real-Time Search, Quick Focus, Era & View Density**:
+- **⚡ Real-Time Search, Unified Filter Menu & Responsive View Density**:
   - Instant search across title, release year, character, section, continuity tags, and descriptions.
-  - Section navigation with live counts: **All (303)**, **Core Timeline (125)**, **Animation (90)**, **Shorts & Specials (34)**, **LEGO & Crossovers (8)**, **Documentaries & Extras (9)**, and **Legacy & Archive (37)**.
-  - Quick **Focus** & **Phase / Decade** filters: one-click franchise pills (**Spider-Man**, **X-Men**, **Avengers**, **Defenders**, **Infinity Saga Ph 1-3**, **Multiverse Saga Ph 4-6**) paired with a **Phase 1-6 / Release Decade (1940s-TBA)** dropdown.
-  - **Detailed vs. Compact Grid View** toggle for high-density multi-column scanning and batch progress tracking, alongside Status filters (**All**, **Remaining**, **Watched**, **Skipped**).
+  - Collapsible **Filters** menu button positioned below Search (defaulting to **Core Timeline**, **All Focus**, **Phase / Decade: All**, and **Status: All**) housing:
+    - All **7 Sections** with live counts: **All (303)**, **Core Timeline (125)**, **Animation (90)**, **Shorts & Specials (34)**, **LEGO & Crossovers (8)**, **Documentaries & Extras (9)**, and **Legacy & Archive (37)**.
+    - Quick **Focus** & **Phase / Decade** filters: one-click franchise pills (**Spider-Man**, **X-Men**, **Avengers**, **Defenders**, **Infinity Saga Ph 1-3**, **Multiverse Saga Ph 4-6**) paired with the dark glassmorphic **Phase 1-6 / Release Era (1940s-TBA)** dropdown (`#eraDropdown`), plus Status filters (**All**, **Remaining**, **Watched**, **Skipped**).
+  - **Responsive Default View Toggle**: Automatically defaults to **Detailed** timeline on larger landscape screens (laptops, desktops, TVs) and **Compact Grid** on smaller/portrait screens (phones and portrait tablets) while remembering manual user overrides.
+- **🚀 High-Speed Rendering & Zero-Lag Scrolling**:
+  - Uses CSS `content-visibility: auto`, reflow-free `IntersectionObserver` tracking, cached card DOM references (`cardRefsById`) with `O(1)` card state updates, `decoding="async"` images, and preloaded hero media.
 - **🚀 Section-Aware "Continue" & "Go to Bottom" Navigation**:
   - Instant navigation to either your next unwatched milestone or the final title inside the active section.
 - **📱 Responsive Multi-Device Architecture**:
