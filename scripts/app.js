@@ -46,6 +46,17 @@
     return `${item.title} (${yr})`;
   }
 
+  // Curated Multiverse Saga / Secret Wars catch-up essentials (self-aware across all scopes)
+  const ESSENTIAL_IDS = new Set([
+    125, 153, 175, 189, 196,
+    215, 217, 219, 223, 224, 229, 232,
+    242, 246, 249, 250, 252, 255, 257, 261,
+    264, 265, 266, 268, 274, 277, 279, 282, 284, 288, 290
+  ]);
+
+  let essentialOnly = false;
+  const essentialOnlyBtn = document.getElementById('essentialOnlyBtn');
+
   function isMcuCanonicalItem(item) {
     if (!item || item.category !== 'Core Timeline') return false;
     const univ = item.universe || '';
@@ -212,6 +223,7 @@
           if (!item) return false;
           if (!matchesQuickFilter(item, activeQuick)) return false;
           if (!matchesEraFilter(item, activeEra)) return false;
+          if (essentialOnly && !ESSENTIAL_IDS.has(item.id)) return false;
           if (includeSearch && !matchesSearchQuery(item, searchQuery)) return false;
           return true;
         });
@@ -221,6 +233,7 @@
       if (activeSection !== 'all' && item.category !== activeSection) return false;
       if (!matchesQuickFilter(item, activeQuick)) return false;
       if (!matchesEraFilter(item, activeEra)) return false;
+      if (essentialOnly && !ESSENTIAL_IDS.has(item.id)) return false;
       if (includeSearch && !matchesSearchQuery(item, searchQuery)) return false;
       return true;
     });
@@ -438,7 +451,14 @@
       const statusBtn = document.querySelector(`#statusFilters .chip-btn[data-status="${activeStatus}"]`);
       parts.push(statusBtn ? statusBtn.textContent.trim() : activeStatus);
     }
-    const isCustomized = Boolean(activeCustom) || activeSection !== 'Core Timeline' || activeQuick !== 'all' || activeEra !== 'all' || activeStatus !== 'all';
+    if (essentialOnly) {
+      parts.push('Essential Only');
+    }
+    const isCustomized = Boolean(activeCustom) || essentialOnly || activeSection !== 'Core Timeline' || activeQuick !== 'all' || activeEra !== 'all' || activeStatus !== 'all';
+    if (essentialOnlyBtn) {
+      essentialOnlyBtn.classList.toggle('active', essentialOnly);
+      essentialOnlyBtn.setAttribute('aria-pressed', essentialOnly ? 'true' : 'false');
+    }
     if (filterSummaryPill) {
       filterSummaryPill.textContent = parts.join(' · ');
     }
@@ -1583,6 +1603,14 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       });
     }
 
+    if (essentialOnlyBtn) {
+      essentialOnlyBtn.addEventListener('click', () => {
+        essentialOnly = !essentialOnly;
+        refreshScopedTimeline(true);
+        showToast(essentialOnly ? '⚡ Showing Essential Only (Secret Wars catch-up)' : 'Showing all titles in scope');
+      });
+    }
+
     // Primary 7 Section Navigation Filters
     const sectionFiltersEl = document.getElementById('sectionFilters');
     if (sectionFiltersEl) {
@@ -1937,6 +1965,7 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       activeSection = 'Core Timeline';
       activeStatus = 'all';
       activeQuick = 'all';
+      essentialOnly = false;
       setEraSelection('all');
       toggleEraDropdown(false);
       document.querySelectorAll('.chip-btn').forEach(b => {

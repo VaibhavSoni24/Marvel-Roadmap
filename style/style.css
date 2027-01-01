@@ -5367,6 +5367,8 @@ body {
   .btn-clear-rating,
   .rating-num-btn,
   .btn-card,
+  .btn-yggdrasil,
+  .essential-preset-btn,
   .modal-close-btn,
   .floating-fab,
   .footer-link-btn,
@@ -5438,6 +5440,72 @@ body {
   height: 100vh;
   pointer-events: none;
   z-index: 9999;
+}
+
+/* Yggdrasil Tree Header Button & Essential Only Quick Preset */
+.header-links-group .btn-action {
+  padding: 7px 12px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 1025px) {
+  .header-links-group {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+}
+
+.btn-yggdrasil {
+  background: linear-gradient(135deg, rgba(132, 204, 22, 0.18), rgba(16, 185, 129, 0.12));
+  border: 1px solid rgba(163, 230, 53, 0.48);
+  color: #d9f99d;
+}
+
+.btn-yggdrasil:hover {
+  background: linear-gradient(135deg, rgba(132, 204, 22, 0.3), rgba(16, 185, 129, 0.22));
+  border-color: #bef264;
+  color: #ecfccb;
+  box-shadow: 0 0 14px rgba(132, 204, 22, 0.28);
+  transform: translateY(-1px);
+}
+
+.essential-preset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background: rgba(250, 204, 21, 0.08);
+  border: 1px solid rgba(250, 204, 21, 0.3);
+  color: #fde68a;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.essential-preset-btn:hover {
+  background: rgba(250, 204, 21, 0.16);
+  border-color: rgba(250, 204, 21, 0.55);
+  color: #fef9c3;
+  transform: translateY(-1px);
+}
+
+.essential-preset-btn.active {
+  background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+  border-color: #fef08a;
+  color: #1c1917;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.38);
+}
+
+@media (max-width: 680px) {
+  .essential-preset-btn {
+    padding: 5px 10px;
+    font-size: 0.74rem;
+  }
 }
 
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
