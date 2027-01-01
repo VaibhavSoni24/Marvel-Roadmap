@@ -61,9 +61,9 @@
   - Theatrical re-releases and extended cuts (e.g., *Avengers: Endgame Encore*, *Spider-Man: (Brand New) Brand New Day*) track only the duration of newly added scenes and post-credits stingers so total watch time is never double-counted.
 - **🕒 Live Upcoming Countdown Capsule & Overlay Card**: Top-center header capsule displays a second-by-second countdown to the next upcoming dated release (such as *Avengers: Secret Wars*), smoothly morphing on hover/tap into an expanded overlay card with a 50%-opacity landscape backdrop, `UPCOMING` status badge, live countdown timer, concise synopsis, and a dynamic Trailer or Official Website action button.
 - **🕒 Transparent Last Updated Stamp**: Header and footer pills display the exact dataset update date (`DD|MM|YYYY`).
-- **🎨 Dynamic Ambient Landscape Backdrop**:
+- **🎨 Dynamic Ambient Landscape Backdrop & Loki Yggdrasil Theme**:
   - Full-screen high-definition backdrop automatically transitions as you scroll or hover over movie cards.
-  - Dark cinematic vignette preserves high contrast and legibility.
+  - Dark cinematic vignette preserves high contrast and legibility, paired with custom dark Yggdrasil lime-green scrollbars, custom Loki-inspired SVG cursors (`assets/loki-cursor.svg`), and a lightweight idle-pausing green smoke cursor trail (automatically disabled on touch and reduced-motion devices).
 - **🖼️ High-Quality Compressed Posters**:
   - Every title includes local high-resolution portrait posters and landscape backdrops stored in `./poster/`.
   - Served in ultra-fast, compressed WebP format with JPEG fallbacks.

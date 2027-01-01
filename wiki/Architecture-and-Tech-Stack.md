@@ -70,8 +70,9 @@ The application maintains a strict z-index stacking model to prevent card overla
 
 | Layer | CSS Class / Selector | `z-index` | Purpose |
 | :--- | :--- | :---: | :--- |
+| **Cursor Smoke Canvas** | `#lokiSmokeCanvas` | `9999` | Non-interactive fixed green smoke cursor trail (disabled on touch/reduced-motion) |
 | **Toast Notifications** | `.toast-container` | `1100` | Always on top of all modals and menus |
-| **Shared Dialog Overlays** | `.modal-overlay` (`#trailerModal`, `#ratingModal`, `#episodeModal`, `#roadmapBuilderModal`) | `1000` | Fullscreen backdrop dialogs for trailers, star rating, episode tracking, and custom roadmaps |
+| **Shared Dialog Overlays** | `.modal-overlay` (`#trailerModal`, `#ratingModal`, `#episodeModal`, `#roadmapBuilderModal`, `#deleteRoadmapModal`) | `1000` | Fullscreen backdrop dialogs for trailers, compact star rating, episode tracking, custom roadmaps, and delete confirmations |
 | **Online Presence Badge** | `.online-presence` | `100` | Fixed top-right live visitor indicator |
 | **Floating Navigation** | `.floating-fab` | `95` | Bottom-left & bottom-right jump FABs |
 | **Sticky HUD Rail** | `.sticky-hud-rail` | `90` | Floats cleanly above all scrolling cards |
