@@ -134,20 +134,28 @@ jobs:
             echo "::error::Production HUD total count does not match Core Timeline (125)!"
             exit 1
           }
-          echo "$PROD_HTML" | grep -F 'href="style/style.css?v=19"' > /dev/null || {
-            echo "::error::Production homepage missing style.css?v=19!"
+          echo "$PROD_HTML" | grep -F 'href="style/style.css?v=20"' > /dev/null || {
+            echo "::error::Production homepage missing style.css?v=20!"
             exit 1
           }
           echo "$PROD_HTML" | grep -F 'src="data/data.js?v=16"' > /dev/null || {
             echo "::error::Production homepage missing data.js?v=16!"
             exit 1
           }
-          echo "$PROD_HTML" | grep -F 'src="scripts/app.js?v=24"' > /dev/null || {
-            echo "::error::Production homepage missing app.js?v=24!"
+          echo "$PROD_HTML" | grep -F 'src="scripts/app.js?v=25"' > /dev/null || {
+            echo "::error::Production homepage missing app.js?v=25!"
             exit 1
           }
           echo "$PROD_HTML" | grep -F 'id="createRoadmapBtn"' > /dev/null || {
             echo "::error::Production homepage missing createRoadmapBtn!"
+            exit 1
+          }
+          echo "$PROD_HTML" | grep -F 'id="customRoadmapDropdown"' > /dev/null || {
+            echo "::error::Production homepage missing customRoadmapDropdown!"
+            exit 1
+          }
+          echo "$PROD_HTML" | grep -F 'id="organizeWatchOrderBtn"' > /dev/null || {
+            echo "::error::Production homepage missing organizeWatchOrderBtn!"
             exit 1
           }
           echo "$PROD_HTML" | grep -F 'id="episodeModal"' > /dev/null || {
@@ -284,8 +292,8 @@ jobs:
             echo "::error::Production /support missing script tag for /scripts/support.js!"
             exit 1
           }
-          echo "$SUPPORT_HTML" | grep -F 'href="/style/style.css?v=19"' > /dev/null || {
-            echo "::error::Production /support missing style.css?v=19!"
+          echo "$SUPPORT_HTML" | grep -F 'href="/style/style.css?v=20"' > /dev/null || {
+            echo "::error::Production /support missing style.css?v=20!"
             exit 1
           }
           echo "$SUPPORT_HTML" | grep -F "303 Marvel screen productions" > /dev/null || {
@@ -306,8 +314,8 @@ jobs:
             echo "::error::Production /supporters missing script tag for /scripts/supporters.js!"
             exit 1
           }
-          echo "$SUPPORTERS_HTML" | grep -F 'href="/style/style.css?v=19"' > /dev/null || {
-            echo "::error::Production /supporters missing style.css?v=19!"
+          echo "$SUPPORTERS_HTML" | grep -F 'href="/style/style.css?v=20"' > /dev/null || {
+            echo "::error::Production /supporters missing style.css?v=20!"
             exit 1
           }
 
@@ -332,8 +340,8 @@ jobs:
             echo "::error::Production /privacy-policy missing v2 migration key disclosure!"
             exit 1
           }
-          echo "$PRIVACY_HTML" | grep -F 'href="/style/style.css?v=19"' > /dev/null || {
-            echo "::error::Production /privacy-policy missing style.css?v=19!"
+          echo "$PRIVACY_HTML" | grep -F 'href="/style/style.css?v=20"' > /dev/null || {
+            echo "::error::Production /privacy-policy missing style.css?v=20!"
             exit 1
           }
 
