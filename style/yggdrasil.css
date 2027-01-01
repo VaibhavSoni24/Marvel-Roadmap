@@ -81,13 +81,18 @@ html, body {
   backface-visibility: hidden;
 }
 
-.ygg-tree-svg {
+.ygg-tree-svg,
+.ygg-tree-canvas {
   position: absolute;
   inset: 0;
   width: 3600px;
   height: 2480px;
   pointer-events: none;
   z-index: 2;
+}
+
+.ygg-tree-svg.is-baked {
+  display: none;
 }
 
 .ygg-leaves-layer { position: absolute; inset: 0; pointer-events: none; z-index: 10; contain: layout style; }
@@ -193,6 +198,7 @@ html, body {
   border-radius: 50%;
   display: block;
   pointer-events: none;
+  -webkit-user-drag: none;
   backface-visibility: hidden;
   image-rendering: high-quality;
 }
