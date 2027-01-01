@@ -66,7 +66,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="style/style.css?v=19" />
+  <link rel="stylesheet" href="style/style.css?v=20" />
 
   <!-- Structured Data: JSON-LD for Google Rich Results & Carousel -->
   <script type="application/ld+json">
@@ -79,7 +79,7 @@
       "url": "https://marvelroadmap.gravitontva.dev/",
       "name": "Marvel Multiverse Roadmap",
       "description": "Release-order Marvel and Avengers roadmap covering 303 movies, series, animation, shorts, specials, crossovers, documentaries, and archive titles.",
-      "dateModified": "2026-12-23",
+      "dateModified": "2027-01-01",
       "inLanguage": "en-US",
       "publisher": {
         "@type": "Person",
@@ -93,7 +93,7 @@
       "name": "Marvel Multiverse Roadmap",
       "url": "https://marvelroadmap.gravitontva.dev/",
       "description": "Explore the Marvel Multiverse and Avengers watch order across 303 curated screen titles, with release dates, predicted runtimes, ratings, trailers, and private progress tracking.",
-      "dateModified": "2026-12-23",
+      "dateModified": "2027-01-01",
       "applicationCategory": "EntertainmentApplication",
       "operatingSystem": "All",
       "inLanguage": "en",
@@ -114,7 +114,7 @@
       "@id": "https://marvelroadmap.gravitontva.dev/#roadmap",
       "name": "Marvel Multiverse Roadmap and Avengers Watch Order (1944-Present)",
       "description": "A release-order Marvel and Avengers watch order covering 303 curated films, series, animation, shorts, specials, documentaries, crossovers, and archive titles, with section-scoped watch-time and progress tracking.",
-      "dateModified": "2026-12-23",
+      "dateModified": "2027-01-01",
       "numberOfItems": 303,
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "itemListElement": [
@@ -2598,10 +2598,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can I track my watch progress, calculate daily pace, and rate Marvel titles privately?",
+          "name": "Can I track my watch progress, episode progress, custom roadmaps, and ratings privately?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The roadmap includes interactive \"Mark Watched\" and \"Skip\" toggles, a section-aware daily watch pace calculator HUD, and a compact 1-10 star personal rating modal unlocked after watching a title. Progress and ratings stay in this browser. Use Export Progress and Import Progress to move a backup between site addresses or browsers, because browser storage is isolated by origin."
+            "text": "Yes. The roadmap includes Watched, Watching (with per-episode tracking for multi-episode series), and Skip toggles, a section-aware daily watch pace calculator HUD, drag-and-drop Custom Roadmaps with an Organize in Watch Order button, and a compact 1-10 star rating modal unlocked after watching a title. All data stays strictly in this browser. Use Export Progress and Import Progress to back up or move everything (including episodes and custom roadmaps) between site addresses or browsers."
           }
         }
       ]
@@ -2668,7 +2668,7 @@
                 <span class="upcoming-compact-title" id="upcomingCompactTitle">Avengers: Secret Wars</span>
               </span>
               <span class="upcoming-compact-sep" aria-hidden="true">|</span>
-              <span class="upcoming-compact-timer" id="upcomingCompactTimer">359d 00h 00m 00s</span>
+              <span class="upcoming-compact-timer" id="upcomingCompactTimer">350d 00h 00m 00s</span>
             </div>
             <div class="upcoming-expanded-body">
               <div class="upcoming-card-top">
@@ -2679,7 +2679,7 @@
                 <span class="upcoming-status-badge" id="upcomingStatusBadge">UPCOMING</span>
               </div>
               <div class="upcoming-big-timer" aria-label="Live release countdown">
-                <div class="upcoming-timer-unit"><span class="upcoming-timer-num" id="cdDays">359</span><span class="upcoming-timer-label">DAYS</span></div>
+                <div class="upcoming-timer-unit"><span class="upcoming-timer-num" id="cdDays">350</span><span class="upcoming-timer-label">DAYS</span></div>
                 <div class="upcoming-timer-unit"><span class="upcoming-timer-num" id="cdHours">00</span><span class="upcoming-timer-label">HRS</span></div>
                 <div class="upcoming-timer-unit"><span class="upcoming-timer-num" id="cdMins">00</span><span class="upcoming-timer-label">MIN</span></div>
                 <div class="upcoming-timer-unit"><span class="upcoming-timer-num" id="cdSecs">00</span><span class="upcoming-timer-label">SEC</span></div>
@@ -2723,7 +2723,7 @@
             <circle cx="12" cy="12" r="10"></circle>
             <polyline points="12 6 12 12 16 14"></polyline>
           </svg>
-          <span>Last Updated: <strong class="last-updated-date">23|12|2026</strong></span>
+          <span>Last Updated: <strong class="last-updated-date">01|01|2027</strong></span>
         </div>
       </div>
 
@@ -2780,16 +2780,24 @@
             </svg>
           </button>
 
-          <!-- Custom Roadmaps Bar (between Filters & View) -->
-          <div class="custom-roadmaps-strip" id="customRoadmapsStrip">
-            <button type="button" class="create-roadmap-btn" id="createRoadmapBtn" title="Create your own custom or watch-order roadmap">
+          <!-- Custom Roadmaps Bar (centered when empty, dropdown appears once created) -->
+          <div class="custom-roadmaps-strip is-empty" id="customRoadmapsStrip">
+            <button type="button" class="create-roadmap-btn" id="createRoadmapBtn" title="Create your own custom roadmap">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19"></line>
                 <line x1="5" y1="12" x2="19" y2="12"></line>
               </svg>
               <span>Create Roadmap</span>
             </button>
-            <div class="custom-roadmap-chips" id="customRoadmapChips" role="group" aria-label="Your custom roadmaps"></div>
+            <div class="custom-rm-dropdown" id="customRoadmapDropdown" hidden>
+              <button type="button" class="custom-rm-dropdown-trigger" id="customRoadmapDropdownBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="customRoadmapDropdownMenu">
+                <span class="custom-rm-trigger-label" id="customRoadmapDropdownLabel">My Roadmaps</span>
+                <svg class="era-trigger-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="custom-rm-dropdown-menu" id="customRoadmapDropdownMenu" role="listbox" aria-label="Your custom roadmaps" hidden></div>
+            </div>
           </div>
 
           <!-- Layout Density Toggle -->
@@ -2916,7 +2924,7 @@
 
           <div class="hud-stat-item stat-pace">
             <span class="hud-stat-label" title="Daily watch time needed to finish by the section's latest scheduled release, or December 31 of the current year if none are scheduled">PACE</span>
-            <span class="hud-stat-value" id="hudPace">1.9h/d</span>
+            <span class="hud-stat-value" id="hudPace">2.0h/d</span>
           </div>
 
           <div class="hud-stat-divider"></div>
@@ -3029,7 +3037,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="1" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="1" title="Mark as currently watching">
                   Watching
@@ -3125,7 +3133,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="2" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="2" title="Mark as currently watching">
                   Watching
@@ -3221,7 +3229,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="3" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="3" title="Mark as currently watching">
                   Watching
@@ -3317,7 +3325,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="4" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="4" title="Mark as currently watching">
                   Watching
@@ -3413,7 +3421,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="5" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="5" title="Mark as currently watching">
                   Watching
@@ -3509,7 +3517,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="6" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="6" title="Mark as currently watching">
                   Watching
@@ -3588,7 +3596,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="7" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="7" title="Mark as currently watching">
                   Watching
@@ -3684,7 +3692,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="8" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="8" title="Mark as currently watching">
                   Watching
@@ -3763,7 +3771,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="9" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="9" title="Mark as currently watching">
                   Watching
@@ -3842,7 +3850,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="10" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="10" title="Mark as currently watching">
                   Watching
@@ -3938,7 +3946,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="11" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="11" title="Mark as currently watching">
                   Watching
@@ -4017,7 +4025,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="12" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="12" title="Mark as currently watching">
                   Watching
@@ -4113,7 +4121,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="13" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="13" title="Mark as currently watching">
                   Watching
@@ -4209,7 +4217,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="14" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="14" title="Mark as currently watching">
                   Watching
@@ -4288,7 +4296,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="15" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="15" title="Mark as currently watching">
                   Watching
@@ -4367,7 +4375,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="16" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="16" title="Mark as currently watching">
                   Watching
@@ -4446,7 +4454,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="17" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="17" title="Mark as currently watching">
                   Watching
@@ -4525,7 +4533,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="18" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="18" title="Mark as currently watching">
                   Watching
@@ -4621,7 +4629,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="19" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="19" title="Mark as currently watching">
                   Watching
@@ -4717,7 +4725,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="20" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="20" title="Mark as currently watching">
                   Watching
@@ -4813,7 +4821,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="21" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="21" title="Mark as currently watching">
                   Watching
@@ -4892,7 +4900,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="22" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="22" title="Mark as currently watching">
                   Watching
@@ -4971,7 +4979,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="23" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="23" title="Mark as currently watching">
                   Watching
@@ -5050,7 +5058,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="24" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="24" title="Mark as currently watching">
                   Watching
@@ -5129,7 +5137,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="25" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="25" title="Mark as currently watching">
                   Watching
@@ -5208,7 +5216,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="26" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="26" title="Mark as currently watching">
                   Watching
@@ -5287,7 +5295,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="27" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="27" title="Mark as currently watching">
                   Watching
@@ -5366,7 +5374,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="28" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="28" title="Mark as currently watching">
                   Watching
@@ -5462,7 +5470,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="29" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="29" title="Mark as currently watching">
                   Watching
@@ -5558,7 +5566,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="30" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="30" title="Mark as currently watching">
                   Watching
@@ -5654,7 +5662,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="31" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="31" title="Mark as currently watching">
                   Watching
@@ -5750,7 +5758,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="32" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="32" title="Mark as currently watching">
                   Watching
@@ -5829,7 +5837,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="33" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="33" title="Mark as currently watching">
                   Watching
@@ -5925,7 +5933,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="34" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="34" title="Mark as currently watching">
                   Watching
@@ -6021,7 +6029,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="35" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="35" title="Mark as currently watching">
                   Watching
@@ -6100,7 +6108,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="36" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="36" title="Mark as currently watching">
                   Watching
@@ -6179,7 +6187,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="37" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="37" title="Mark as currently watching">
                   Watching
@@ -6275,7 +6283,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="38" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="38" title="Mark as currently watching">
                   Watching
@@ -6371,7 +6379,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="39" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="39" title="Mark as currently watching">
                   Watching
@@ -6450,7 +6458,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="40" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="40" title="Mark as currently watching">
                   Watching
@@ -6546,7 +6554,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="41" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="41" title="Mark as currently watching">
                   Watching
@@ -6642,7 +6650,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="42" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="42" title="Mark as currently watching">
                   Watching
@@ -6721,7 +6729,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="43" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="43" title="Mark as currently watching">
                   Watching
@@ -6800,7 +6808,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="44" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="44" title="Mark as currently watching">
                   Watching
@@ -6879,7 +6887,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="45" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="45" title="Mark as currently watching">
                   Watching
@@ -6958,7 +6966,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="46" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="46" title="Mark as currently watching">
                   Watching
@@ -7037,7 +7045,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="47" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="47" title="Mark as currently watching">
                   Watching
@@ -7133,7 +7141,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="48" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="48" title="Mark as currently watching">
                   Watching
@@ -7212,7 +7220,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="49" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="49" title="Mark as currently watching">
                   Watching
@@ -7291,7 +7299,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="50" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="50" title="Mark as currently watching">
                   Watching
@@ -7370,7 +7378,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="51" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="51" title="Mark as currently watching">
                   Watching
@@ -7449,7 +7457,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="52" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="52" title="Mark as currently watching">
                   Watching
@@ -7528,7 +7536,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="53" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="53" title="Mark as currently watching">
                   Watching
@@ -7607,7 +7615,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="54" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="54" title="Mark as currently watching">
                   Watching
@@ -7686,7 +7694,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="55" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="55" title="Mark as currently watching">
                   Watching
@@ -7765,7 +7773,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="56" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="56" title="Mark as currently watching">
                   Watching
@@ -7861,7 +7869,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="57" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="57" title="Mark as currently watching">
                   Watching
@@ -7940,7 +7948,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="58" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="58" title="Mark as currently watching">
                   Watching
@@ -8036,7 +8044,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="59" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="59" title="Mark as currently watching">
                   Watching
@@ -8115,7 +8123,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="60" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="60" title="Mark as currently watching">
                   Watching
@@ -8194,7 +8202,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="61" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="61" title="Mark as currently watching">
                   Watching
@@ -8273,7 +8281,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="62" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="62" title="Mark as currently watching">
                   Watching
@@ -8352,7 +8360,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="63" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="63" title="Mark as currently watching">
                   Watching
@@ -8431,7 +8439,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="64" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="64" title="Mark as currently watching">
                   Watching
@@ -8527,7 +8535,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="65" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="65" title="Mark as currently watching">
                   Watching
@@ -8606,7 +8614,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="66" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="66" title="Mark as currently watching">
                   Watching
@@ -8685,7 +8693,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="67" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="67" title="Mark as currently watching">
                   Watching
@@ -8764,7 +8772,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="68" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="68" title="Mark as currently watching">
                   Watching
@@ -8860,7 +8868,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="69" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="69" title="Mark as currently watching">
                   Watching
@@ -8939,7 +8947,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="70" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="70" title="Mark as currently watching">
                   Watching
@@ -9018,7 +9026,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="71" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="71" title="Mark as currently watching">
                   Watching
@@ -9114,7 +9122,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="72" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="72" title="Mark as currently watching">
                   Watching
@@ -9210,7 +9218,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="73" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="73" title="Mark as currently watching">
                   Watching
@@ -9289,7 +9297,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="74" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="74" title="Mark as currently watching">
                   Watching
@@ -9385,7 +9393,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="75" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="75" title="Mark as currently watching">
                   Watching
@@ -9481,7 +9489,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="76" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="76" title="Mark as currently watching">
                   Watching
@@ -9577,7 +9585,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="77" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="77" title="Mark as currently watching">
                   Watching
@@ -9656,7 +9664,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="78" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="78" title="Mark as currently watching">
                   Watching
@@ -9752,7 +9760,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="79" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="79" title="Mark as currently watching">
                   Watching
@@ -9831,7 +9839,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="80" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="80" title="Mark as currently watching">
                   Watching
@@ -9927,7 +9935,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="81" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="81" title="Mark as currently watching">
                   Watching
@@ -10023,7 +10031,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="82" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="82" title="Mark as currently watching">
                   Watching
@@ -10119,7 +10127,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="83" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="83" title="Mark as currently watching">
                   Watching
@@ -10215,7 +10223,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="84" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="84" title="Mark as currently watching">
                   Watching
@@ -10311,7 +10319,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="85" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="85" title="Mark as currently watching">
                   Watching
@@ -10390,7 +10398,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="86" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="86" title="Mark as currently watching">
                   Watching
@@ -10469,7 +10477,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="87" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="87" title="Mark as currently watching">
                   Watching
@@ -10548,7 +10556,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="88" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="88" title="Mark as currently watching">
                   Watching
@@ -10644,7 +10652,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="89" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="89" title="Mark as currently watching">
                   Watching
@@ -10740,7 +10748,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="90" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="90" title="Mark as currently watching">
                   Watching
@@ -10819,7 +10827,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="91" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="91" title="Mark as currently watching">
                   Watching
@@ -10898,7 +10906,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="92" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="92" title="Mark as currently watching">
                   Watching
@@ -10977,7 +10985,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="93" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="93" title="Mark as currently watching">
                   Watching
@@ -11056,7 +11064,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="94" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="94" title="Mark as currently watching">
                   Watching
@@ -11152,7 +11160,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="95" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="95" title="Mark as currently watching">
                   Watching
@@ -11248,7 +11256,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="96" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="96" title="Mark as currently watching">
                   Watching
@@ -11344,7 +11352,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="97" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="97" title="Mark as currently watching">
                   Watching
@@ -11423,7 +11431,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="98" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="98" title="Mark as currently watching">
                   Watching
@@ -11502,7 +11510,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="99" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="99" title="Mark as currently watching">
                   Watching
@@ -11598,7 +11606,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="100" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="100" title="Mark as currently watching">
                   Watching
@@ -11677,7 +11685,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="101" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="101" title="Mark as currently watching">
                   Watching
@@ -11773,7 +11781,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="102" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="102" title="Mark as currently watching">
                   Watching
@@ -11869,7 +11877,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="103" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="103" title="Mark as currently watching">
                   Watching
@@ -11948,7 +11956,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="104" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="104" title="Mark as currently watching">
                   Watching
@@ -12027,7 +12035,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="105" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="105" title="Mark as currently watching">
                   Watching
@@ -12123,7 +12131,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="106" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="106" title="Mark as currently watching">
                   Watching
@@ -12219,7 +12227,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="107" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="107" title="Mark as currently watching">
                   Watching
@@ -12298,7 +12306,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="108" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="108" title="Mark as currently watching">
                   Watching
@@ -12394,7 +12402,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="109" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="109" title="Mark as currently watching">
                   Watching
@@ -12473,7 +12481,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="110" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="110" title="Mark as currently watching">
                   Watching
@@ -12552,7 +12560,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="111" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="111" title="Mark as currently watching">
                   Watching
@@ -12648,7 +12656,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="112" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="112" title="Mark as currently watching">
                   Watching
@@ -12744,7 +12752,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="113" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="113" title="Mark as currently watching">
                   Watching
@@ -12840,7 +12848,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="114" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="114" title="Mark as currently watching">
                   Watching
@@ -12919,7 +12927,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="115" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="115" title="Mark as currently watching">
                   Watching
@@ -12998,7 +13006,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="116" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="116" title="Mark as currently watching">
                   Watching
@@ -13094,7 +13102,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="117" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="117" title="Mark as currently watching">
                   Watching
@@ -13173,7 +13181,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="118" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="118" title="Mark as currently watching">
                   Watching
@@ -13252,7 +13260,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="119" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="119" title="Mark as currently watching">
                   Watching
@@ -13331,7 +13339,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="120" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="120" title="Mark as currently watching">
                   Watching
@@ -13427,7 +13435,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="121" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="121" title="Mark as currently watching">
                   Watching
@@ -13506,7 +13514,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="122" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="122" title="Mark as currently watching">
                   Watching
@@ -13585,7 +13593,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="123" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="123" title="Mark as currently watching">
                   Watching
@@ -13681,7 +13689,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="124" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="124" title="Mark as currently watching">
                   Watching
@@ -13760,7 +13768,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="125" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="125" title="Mark as currently watching">
                   Watching
@@ -13839,7 +13847,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="126" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="126" title="Mark as currently watching">
                   Watching
@@ -13918,7 +13926,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="127" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="127" title="Mark as currently watching">
                   Watching
@@ -14014,7 +14022,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="128" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="128" title="Mark as currently watching">
                   Watching
@@ -14093,7 +14101,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="129" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="129" title="Mark as currently watching">
                   Watching
@@ -14172,7 +14180,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="130" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="130" title="Mark as currently watching">
                   Watching
@@ -14268,7 +14276,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="131" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="131" title="Mark as currently watching">
                   Watching
@@ -14364,7 +14372,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="132" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="132" title="Mark as currently watching">
                   Watching
@@ -14460,7 +14468,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="133" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="133" title="Mark as currently watching">
                   Watching
@@ -14539,7 +14547,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="134" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="134" title="Mark as currently watching">
                   Watching
@@ -14618,7 +14626,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="135" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="135" title="Mark as currently watching">
                   Watching
@@ -14697,7 +14705,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="136" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="136" title="Mark as currently watching">
                   Watching
@@ -14793,7 +14801,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="137" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="137" title="Mark as currently watching">
                   Watching
@@ -14872,7 +14880,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="138" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="138" title="Mark as currently watching">
                   Watching
@@ -14968,7 +14976,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="139" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="139" title="Mark as currently watching">
                   Watching
@@ -15047,7 +15055,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="140" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="140" title="Mark as currently watching">
                   Watching
@@ -15126,7 +15134,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="141" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="141" title="Mark as currently watching">
                   Watching
@@ -15222,7 +15230,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="142" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="142" title="Mark as currently watching">
                   Watching
@@ -15301,7 +15309,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="143" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="143" title="Mark as currently watching">
                   Watching
@@ -15380,7 +15388,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="144" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="144" title="Mark as currently watching">
                   Watching
@@ -15459,7 +15467,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="145" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="145" title="Mark as currently watching">
                   Watching
@@ -15555,7 +15563,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="146" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="146" title="Mark as currently watching">
                   Watching
@@ -15634,7 +15642,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="147" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="147" title="Mark as currently watching">
                   Watching
@@ -15713,7 +15721,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="148" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="148" title="Mark as currently watching">
                   Watching
@@ -15809,7 +15817,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="149" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="149" title="Mark as currently watching">
                   Watching
@@ -15905,7 +15913,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="150" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="150" title="Mark as currently watching">
                   Watching
@@ -16001,7 +16009,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="151" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="151" title="Mark as currently watching">
                   Watching
@@ -16080,7 +16088,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="152" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="152" title="Mark as currently watching">
                   Watching
@@ -16159,7 +16167,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="153" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="153" title="Mark as currently watching">
                   Watching
@@ -16238,7 +16246,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="154" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="154" title="Mark as currently watching">
                   Watching
@@ -16334,7 +16342,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="155" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="155" title="Mark as currently watching">
                   Watching
@@ -16430,7 +16438,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="156" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="156" title="Mark as currently watching">
                   Watching
@@ -16509,7 +16517,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="157" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="157" title="Mark as currently watching">
                   Watching
@@ -16605,7 +16613,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="158" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="158" title="Mark as currently watching">
                   Watching
@@ -16684,7 +16692,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="159" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="159" title="Mark as currently watching">
                   Watching
@@ -16780,7 +16788,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="160" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="160" title="Mark as currently watching">
                   Watching
@@ -16876,7 +16884,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="161" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="161" title="Mark as currently watching">
                   Watching
@@ -16972,7 +16980,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="162" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="162" title="Mark as currently watching">
                   Watching
@@ -17068,7 +17076,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="163" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="163" title="Mark as currently watching">
                   Watching
@@ -17164,7 +17172,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="164" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="164" title="Mark as currently watching">
                   Watching
@@ -17260,7 +17268,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="165" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="165" title="Mark as currently watching">
                   Watching
@@ -17339,7 +17347,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="166" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="166" title="Mark as currently watching">
                   Watching
@@ -17435,7 +17443,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="167" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="167" title="Mark as currently watching">
                   Watching
@@ -17514,7 +17522,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="168" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="168" title="Mark as currently watching">
                   Watching
@@ -17610,7 +17618,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="169" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="169" title="Mark as currently watching">
                   Watching
@@ -17706,7 +17714,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="170" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="170" title="Mark as currently watching">
                   Watching
@@ -17785,7 +17793,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="171" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="171" title="Mark as currently watching">
                   Watching
@@ -17864,7 +17872,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="172" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="172" title="Mark as currently watching">
                   Watching
@@ -17943,7 +17951,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="173" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="173" title="Mark as currently watching">
                   Watching
@@ -18039,7 +18047,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="174" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="174" title="Mark as currently watching">
                   Watching
@@ -18118,7 +18126,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="175" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="175" title="Mark as currently watching">
                   Watching
@@ -18197,7 +18205,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="176" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="176" title="Mark as currently watching">
                   Watching
@@ -18276,7 +18284,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="177" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="177" title="Mark as currently watching">
                   Watching
@@ -18372,7 +18380,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="178" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="178" title="Mark as currently watching">
                   Watching
@@ -18468,7 +18476,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="179" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="179" title="Mark as currently watching">
                   Watching
@@ -18564,7 +18572,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="180" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="180" title="Mark as currently watching">
                   Watching
@@ -18643,7 +18651,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="181" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="181" title="Mark as currently watching">
                   Watching
@@ -18739,7 +18747,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="182" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="182" title="Mark as currently watching">
                   Watching
@@ -18835,7 +18843,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="183" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="183" title="Mark as currently watching">
                   Watching
@@ -18931,7 +18939,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="184" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="184" title="Mark as currently watching">
                   Watching
@@ -19010,7 +19018,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="185" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="185" title="Mark as currently watching">
                   Watching
@@ -19089,7 +19097,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="186" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="186" title="Mark as currently watching">
                   Watching
@@ -19185,7 +19193,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="187" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="187" title="Mark as currently watching">
                   Watching
@@ -19281,7 +19289,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="188" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="188" title="Mark as currently watching">
                   Watching
@@ -19360,7 +19368,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="189" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="189" title="Mark as currently watching">
                   Watching
@@ -19439,7 +19447,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="190" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="190" title="Mark as currently watching">
                   Watching
@@ -19535,7 +19543,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="191" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="191" title="Mark as currently watching">
                   Watching
@@ -19631,7 +19639,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="192" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="192" title="Mark as currently watching">
                   Watching
@@ -19710,7 +19718,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="193" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="193" title="Mark as currently watching">
                   Watching
@@ -19789,7 +19797,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="194" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="194" title="Mark as currently watching">
                   Watching
@@ -19868,7 +19876,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="195" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="195" title="Mark as currently watching">
                   Watching
@@ -19947,7 +19955,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="196" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="196" title="Mark as currently watching">
                   Watching
@@ -20043,7 +20051,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="197" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="197" title="Mark as currently watching">
                   Watching
@@ -20122,7 +20130,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="198" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="198" title="Mark as currently watching">
                   Watching
@@ -20218,7 +20226,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="199" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="199" title="Mark as currently watching">
                   Watching
@@ -20297,7 +20305,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="200" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="200" title="Mark as currently watching">
                   Watching
@@ -20376,7 +20384,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="201" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="201" title="Mark as currently watching">
                   Watching
@@ -20455,7 +20463,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="202" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="202" title="Mark as currently watching">
                   Watching
@@ -20551,7 +20559,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="203" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="203" title="Mark as currently watching">
                   Watching
@@ -20630,7 +20638,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="204" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="204" title="Mark as currently watching">
                   Watching
@@ -20709,7 +20717,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="205" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="205" title="Mark as currently watching">
                   Watching
@@ -20805,7 +20813,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="206" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="206" title="Mark as currently watching">
                   Watching
@@ -20884,7 +20892,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="207" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="207" title="Mark as currently watching">
                   Watching
@@ -20963,7 +20971,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="208" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="208" title="Mark as currently watching">
                   Watching
@@ -21059,7 +21067,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="209" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="209" title="Mark as currently watching">
                   Watching
@@ -21138,7 +21146,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="210" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="210" title="Mark as currently watching">
                   Watching
@@ -21234,7 +21242,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="211" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="211" title="Mark as currently watching">
                   Watching
@@ -21330,7 +21338,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="212" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="212" title="Mark as currently watching">
                   Watching
@@ -21426,7 +21434,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="213" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="213" title="Mark as currently watching">
                   Watching
@@ -21522,7 +21530,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="214" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="214" title="Mark as currently watching">
                   Watching
@@ -21618,7 +21626,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="215" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="215" title="Mark as currently watching">
                   Watching
@@ -21714,7 +21722,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="216" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="216" title="Mark as currently watching">
                   Watching
@@ -21810,7 +21818,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="217" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="217" title="Mark as currently watching">
                   Watching
@@ -21906,7 +21914,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="218" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="218" title="Mark as currently watching">
                   Watching
@@ -22002,7 +22010,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="219" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="219" title="Mark as currently watching">
                   Watching
@@ -22081,7 +22089,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="220" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="220" title="Mark as currently watching">
                   Watching
@@ -22160,7 +22168,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="221" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="221" title="Mark as currently watching">
                   Watching
@@ -22256,7 +22264,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="222" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="222" title="Mark as currently watching">
                   Watching
@@ -22352,7 +22360,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="223" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="223" title="Mark as currently watching">
                   Watching
@@ -22431,7 +22439,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="224" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="224" title="Mark as currently watching">
                   Watching
@@ -22510,7 +22518,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="225" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="225" title="Mark as currently watching">
                   Watching
@@ -22589,7 +22597,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="226" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="226" title="Mark as currently watching">
                   Watching
@@ -22685,7 +22693,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="227" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="227" title="Mark as currently watching">
                   Watching
@@ -22781,7 +22789,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="228" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="228" title="Mark as currently watching">
                   Watching
@@ -22860,7 +22868,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="229" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="229" title="Mark as currently watching">
                   Watching
@@ -22956,7 +22964,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="230" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="230" title="Mark as currently watching">
                   Watching
@@ -23035,7 +23043,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="231" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="231" title="Mark as currently watching">
                   Watching
@@ -23114,7 +23122,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="232" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="232" title="Mark as currently watching">
                   Watching
@@ -23210,7 +23218,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="233" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="233" title="Mark as currently watching">
                   Watching
@@ -23306,7 +23314,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="234" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="234" title="Mark as currently watching">
                   Watching
@@ -23385,7 +23393,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="235" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="235" title="Mark as currently watching">
                   Watching
@@ -23481,7 +23489,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="236" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="236" title="Mark as currently watching">
                   Watching
@@ -23577,7 +23585,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="237" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="237" title="Mark as currently watching">
                   Watching
@@ -23656,7 +23664,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="238" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="238" title="Mark as currently watching">
                   Watching
@@ -23735,7 +23743,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="239" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="239" title="Mark as currently watching">
                   Watching
@@ -23814,7 +23822,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="240" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="240" title="Mark as currently watching">
                   Watching
@@ -23910,7 +23918,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="241" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="241" title="Mark as currently watching">
                   Watching
@@ -23989,7 +23997,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="242" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="242" title="Mark as currently watching">
                   Watching
@@ -24085,7 +24093,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="243" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="243" title="Mark as currently watching">
                   Watching
@@ -24181,7 +24189,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="244" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="244" title="Mark as currently watching">
                   Watching
@@ -24260,7 +24268,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="245" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="245" title="Mark as currently watching">
                   Watching
@@ -24339,7 +24347,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="246" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="246" title="Mark as currently watching">
                   Watching
@@ -24435,7 +24443,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="247" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="247" title="Mark as currently watching">
                   Watching
@@ -24531,7 +24539,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="248" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="248" title="Mark as currently watching">
                   Watching
@@ -24627,7 +24635,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="249" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="249" title="Mark as currently watching">
                   Watching
@@ -24706,7 +24714,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="250" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="250" title="Mark as currently watching">
                   Watching
@@ -24802,7 +24810,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="251" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="251" title="Mark as currently watching">
                   Watching
@@ -24898,7 +24906,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="252" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="252" title="Mark as currently watching">
                   Watching
@@ -24994,7 +25002,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="253" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="253" title="Mark as currently watching">
                   Watching
@@ -25073,7 +25081,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="254" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="254" title="Mark as currently watching">
                   Watching
@@ -25169,7 +25177,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="255" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="255" title="Mark as currently watching">
                   Watching
@@ -25248,7 +25256,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="256" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="256" title="Mark as currently watching">
                   Watching
@@ -25327,7 +25335,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="257" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="257" title="Mark as currently watching">
                   Watching
@@ -25423,7 +25431,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="258" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="258" title="Mark as currently watching">
                   Watching
@@ -25502,7 +25510,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="259" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="259" title="Mark as currently watching">
                   Watching
@@ -25581,7 +25589,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="260" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="260" title="Mark as currently watching">
                   Watching
@@ -25677,7 +25685,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="261" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="261" title="Mark as currently watching">
                   Watching
@@ -25773,7 +25781,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="262" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="262" title="Mark as currently watching">
                   Watching
@@ -25869,7 +25877,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="263" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="263" title="Mark as currently watching">
                   Watching
@@ -25948,7 +25956,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="264" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="264" title="Mark as currently watching">
                   Watching
@@ -26044,7 +26052,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="265" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="265" title="Mark as currently watching">
                   Watching
@@ -26123,7 +26131,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="266" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="266" title="Mark as currently watching">
                   Watching
@@ -26219,7 +26227,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="267" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="267" title="Mark as currently watching">
                   Watching
@@ -26298,7 +26306,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="268" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="268" title="Mark as currently watching">
                   Watching
@@ -26394,7 +26402,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="269" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="269" title="Mark as currently watching">
                   Watching
@@ -26490,7 +26498,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="270" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="270" title="Mark as currently watching">
                   Watching
@@ -26586,7 +26594,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="271" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="271" title="Mark as currently watching">
                   Watching
@@ -26682,7 +26690,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="272" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="272" title="Mark as currently watching">
                   Watching
@@ -26778,7 +26786,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="273" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="273" title="Mark as currently watching">
                   Watching
@@ -26874,7 +26882,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="274" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="274" title="Mark as currently watching">
                   Watching
@@ -26953,7 +26961,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="275" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="275" title="Mark as currently watching">
                   Watching
@@ -27049,7 +27057,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="276" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="276" title="Mark as currently watching">
                   Watching
@@ -27145,7 +27153,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="277" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="277" title="Mark as currently watching">
                   Watching
@@ -27241,7 +27249,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="278" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="278" title="Mark as currently watching">
                   Watching
@@ -27320,7 +27328,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="279" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="279" title="Mark as currently watching">
                   Watching
@@ -27416,7 +27424,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="280" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="280" title="Mark as currently watching">
                   Watching
@@ -27495,7 +27503,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="281" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="281" title="Mark as currently watching">
                   Watching
@@ -27591,7 +27599,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="282" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="282" title="Mark as currently watching">
                   Watching
@@ -27670,7 +27678,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="283" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="283" title="Mark as currently watching">
                   Watching
@@ -27749,7 +27757,7 @@
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched" data-id="284" title="Toggle watched status">
-                  Mark watched
+                  Watched
                 </button>
                 <button type="button" class="btn-card btn-watching" data-id="284" title="Mark as currently watching">
                   Watching
@@ -29489,13 +29497,13 @@
           </details>
           <details class="faq-item">
             <summary class="faq-question">
-              <span>Can I track my watch progress, calculate daily pace, and rate Marvel titles privately?</span>
+              <span>Can I track my watch progress, episode progress, custom roadmaps, and ratings privately?</span>
               <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polyline points="6 9 12 15 18 9"></polyline>
               </svg>
             </summary>
             <div class="faq-answer">
-              <p>Yes. The roadmap includes interactive "Mark Watched" and "Skip" toggles, a section-aware daily watch pace calculator HUD, and a compact 1-10 star personal rating modal unlocked after watching a title. Progress and ratings stay in this browser. Use Export Progress and Import Progress to move a backup between site addresses or browsers, because browser storage is isolated by origin.</p>
+              <p>Yes. The roadmap includes Watched, Watching (with per-episode tracking for multi-episode series), and Skip toggles, a section-aware daily watch pace calculator HUD, drag-and-drop Custom Roadmaps with an Organize in Watch Order button, and a compact 1-10 star rating modal unlocked after watching a title. All data stays strictly in this browser. Use Export Progress and Import Progress to back up or move everything (including episodes and custom roadmaps) between site addresses or browsers.</p>
             </div>
           </details>
         </div>
@@ -29512,7 +29520,7 @@
             <circle cx="12" cy="12" r="10"></circle>
             <polyline points="12 6 12 12 16 14"></polyline>
           </svg>
-          <span>Last Updated: <strong class="last-updated-date">23|12|2026</strong></span>
+          <span>Last Updated: <strong class="last-updated-date">01|01|2027</strong></span>
         </div>
         <p class="footer-desc">The complete release-order Marvel screen tracker spanning live-action cinema &amp; series,
           animation, One-Shots &amp; shorts, LEGO crossovers, documentaries, and vintage archives up to today.</p>
@@ -29683,54 +29691,25 @@
     <div class="modal-dialog roadmap-builder-dialog">
       <div class="modal-header">
         <div>
-          <span class="builder-kicker" id="roadmapBuilderKicker">CUSTOM ROADMAPS</span>
-          <h3 class="modal-title" id="roadmapBuilderHeading">Create Your Own Roadmap</h3>
+          <span class="builder-kicker" id="roadmapBuilderKicker">CUSTOM ROADMAP</span>
+          <h3 class="modal-title" id="roadmapBuilderHeading">Create Custom Roadmap</h3>
         </div>
         <button type="button" class="modal-close-btn" id="closeRoadmapBuilderBtn" title="Close roadmap builder">&times;</button>
       </div>
 
-      <!-- Step 1: Mode Selection -->
-      <div class="modal-body roadmap-mode-step" id="roadmapModeStep">
-        <p class="builder-intro">Choose how titles in your custom roadmap should be ordered:</p>
-        <div class="roadmap-mode-cards">
-          <button type="button" class="roadmap-mode-card" id="pickCustomModeBtn">
-            <span class="mode-card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="8" y1="6" x2="21" y2="6"></line>
-                <line x1="8" y1="12" x2="21" y2="12"></line>
-                <line x1="8" y1="18" x2="21" y2="18"></line>
-                <polyline points="3 6 4 6"></polyline>
-                <polyline points="3 12 4 12"></polyline>
-                <polyline points="3 18 4 18"></polyline>
-              </svg>
-            </span>
-            <span class="mode-card-title">Custom Roadmap</span>
-            <span class="mode-card-desc">Add any movies &amp; series and reorder them however you want.</span>
-          </button>
-          <button type="button" class="roadmap-mode-card" id="pickWatchOrderModeBtn">
-            <span class="mode-card-icon mode-icon-order" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-            </span>
-            <span class="mode-card-title">Watch Order Custom Roadmap</span>
-            <span class="mode-card-desc">Add any movies &amp; series and they automatically sort in actual release/watch order.</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Step 2: Builder / Editor -->
-      <div class="modal-body roadmap-editor-step" id="roadmapEditorStep" hidden>
+      <div class="modal-body roadmap-editor-step" id="roadmapEditorStep">
         <div class="builder-meta-row">
           <div class="builder-name-wrap">
             <label for="roadmapNameInput" class="builder-label">Roadmap Name</label>
             <input type="text" id="roadmapNameInput" class="builder-input" maxlength="40" placeholder="e.g. Weekend Spider-Man Binge" autocomplete="off" />
           </div>
-          <div class="builder-mode-pill-wrap">
-            <span class="builder-label">Order Mode</span>
-            <span class="builder-mode-badge" id="builderModeBadge">Custom Order</span>
-          </div>
+          <button type="button" class="btn-organize-order" id="organizeWatchOrderBtn" title="Sort selected titles into actual release/watch order">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>Organize in Watch Order</span>
+          </button>
         </div>
 
         <div class="builder-columns">
@@ -29742,37 +29721,53 @@
             </div>
             <div class="builder-filter-bar">
               <input type="text" id="builderSearchInput" class="builder-search-input" placeholder="Search titles..." autocomplete="off" />
-              <select id="builderSectionFilter" class="builder-mini-select" aria-label="Filter catalog by section">
-                <option value="all">All Sections</option>
-                <option value="Core Timeline">Core Timeline</option>
-                <option value="Animation">Animation</option>
-                <option value="Shorts & Specials">Shorts &amp; Specials</option>
-                <option value="LEGO & Crossovers">LEGO &amp; Crossovers</option>
-                <option value="Documentaries & Extras">Documentaries &amp; Extras</option>
-                <option value="Legacy & Archive">Legacy &amp; Archive</option>
-              </select>
-              <select id="builderTypeFilter" class="builder-mini-select" aria-label="Filter catalog by type">
-                <option value="all">All Types</option>
-                <option value="movie">Movies</option>
-                <option value="series">Series</option>
-              </select>
+              <div class="builder-custom-dd" id="builderSectionDropdown">
+                <button type="button" class="builder-dd-trigger" id="builderSectionBtn" aria-haspopup="listbox" aria-expanded="false">
+                  <span id="builderSectionLabel">All Sections</span>
+                  <svg class="era-trigger-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div class="builder-dd-menu" id="builderSectionMenu" role="listbox" hidden>
+                  <button type="button" class="builder-dd-opt is-selected" role="option" data-value="all">All Sections</button>
+                  <button type="button" class="builder-dd-opt" role="option" data-value="Core Timeline">Core Timeline</button>
+                  <button type="button" class="builder-dd-opt" role="option" data-value="Animation">Animation</button>
+                  <button type="button" class="builder-dd-opt" role="option" data-value="Shorts & Specials">Shorts &amp; Specials</button>
+                  <button type="button" class="builder-dd-opt" role="option" data-value="LEGO & Crossovers">LEGO &amp; Crossovers</button>
+                  <button type="button" class="builder-dd-opt" role="option" data-value="Documentaries & Extras">Documentaries &amp; Extras</button>
+                  <button type="button" class="builder-dd-opt" role="option" data-value="Legacy & Archive">Legacy &amp; Archive</button>
+                </div>
+              </div>
+              <div class="builder-custom-dd" id="builderTypeDropdown">
+                <button type="button" class="builder-dd-trigger" id="builderTypeBtn" aria-haspopup="listbox" aria-expanded="false">
+                  <span id="builderTypeLabel">All Types</span>
+                  <svg class="era-trigger-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div class="builder-dd-menu" id="builderTypeMenu" role="listbox" hidden>
+                  <button type="button" class="builder-dd-opt is-selected" role="option" data-value="all">All Types</button>
+                  <button type="button" class="builder-dd-opt" role="option" data-value="movie">Movies</button>
+                  <button type="button" class="builder-dd-opt" role="option" data-value="series">Series</button>
+                </div>
+              </div>
             </div>
             <div class="builder-list" id="builderCatalogList"></div>
           </div>
 
-          <!-- Right: Selected List -->
+          <!-- Right: Selected List (Drag & Drop) -->
           <div class="builder-pane builder-selected-pane">
             <div class="builder-pane-head">
               <span class="builder-pane-title" id="builderSelectedTitle">Selected Titles (0)</span>
               <span class="builder-pane-time" id="builderSelectedTime">0h 00m</span>
             </div>
-            <p class="builder-order-note" id="builderOrderNote">Use arrows to arrange your custom order.</p>
+            <p class="builder-order-note">Drag any title to reorder, or click Organize in Watch Order.</p>
             <div class="builder-list" id="builderSelectedList"></div>
           </div>
         </div>
       </div>
 
-      <div class="modal-footer roadmap-builder-footer" id="roadmapBuilderFooter" hidden>
+      <div class="modal-footer roadmap-builder-footer" id="roadmapBuilderFooter">
         <button type="button" class="btn-clear-rating" id="deleteRoadmapBtn" hidden>Delete Roadmap</button>
         <div class="builder-footer-right">
           <button type="button" class="btn-action btn-ghost" id="builderBackOrCancelBtn">Cancel</button>
@@ -29808,7 +29803,7 @@
 
   <!-- Scripts -->
   <script src="data/data.js?v=16"></script>
-  <script src="scripts/app.js?v=24"></script>
+  <script src="scripts/app.js?v=25"></script>
 </body>
 
 </html>

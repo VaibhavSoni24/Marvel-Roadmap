@@ -38,8 +38,8 @@ const totalHours = Math.floor(totalRuntimeMins / 60);
 const totalMins = totalRuntimeMins % 60;
 const hudHoursFormatted = `${totalHours}h ${totalMins.toString().padStart(2, '0')}m`;
 
-const LAST_UPDATED_ISO = '2026-12-23';
-const LAST_UPDATED_DISPLAY = '23|12|2026';
+const LAST_UPDATED_ISO = '2027-01-01';
+const LAST_UPDATED_DISPLAY = '01|01|2027';
 const ASSET_VERSION = 'v=20261218_5';
 
 const nextUpcomingMovieDate = activeInitialItems.reduce((nextDate, item) => {
@@ -246,7 +246,7 @@ ${getWatchProvidersHtml(item, isUnreleased, isEager)}
 
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched${isUnreleased ? ' is-unreleased' : ''}" data-id="${item.id}" ${isUnreleased ? `disabled aria-disabled="true" title="Releases on ${item.release_date} - cannot mark as watched yet"` : 'title="Toggle watched status"'}>
-                  ${isUnreleased ? `${LOCK_ICON_SVG} Unreleased` : 'Mark watched'}
+                  ${isUnreleased ? `${LOCK_ICON_SVG} Unreleased` : 'Watched'}
                 </button>
                 <button type="button" class="btn-card btn-watching${isUnreleased ? ' is-unreleased' : ''}" data-id="${item.id}" ${isUnreleased ? `disabled aria-disabled="true" title="Releases on ${item.release_date} - cannot mark as watching yet"` : 'title="Mark as currently watching"'}>
                   ${isUnreleased ? `${LOCK_ICON_SVG} Watching` : 'Watching'}
@@ -300,8 +300,8 @@ const faqs = [
     a: 'Every confirmed upcoming movie and series (both dated releases and TBA titles marked Date Not Released Yet) stays locked until its watchable date arrives. Verified earlier territory openings can unlock watching without changing the displayed release date.'
   },
   {
-    q: 'Can I track my watch progress, calculate daily pace, and rate Marvel titles privately?',
-    a: 'Yes. The roadmap includes interactive "Mark Watched" and "Skip" toggles, a section-aware daily watch pace calculator HUD, and a compact 1-10 star personal rating modal unlocked after watching a title. Progress and ratings stay in this browser. Use Export Progress and Import Progress to move a backup between site addresses or browsers, because browser storage is isolated by origin.'
+    q: 'Can I track my watch progress, episode progress, custom roadmaps, and ratings privately?',
+    a: 'Yes. The roadmap includes Watched, Watching (with per-episode tracking for multi-episode series), and Skip toggles, a section-aware daily watch pace calculator HUD, drag-and-drop Custom Roadmaps with an Organize in Watch Order button, and a compact 1-10 star rating modal unlocked after watching a title. All data stays strictly in this browser. Use Export Progress and Import Progress to back up or move everything (including episodes and custom roadmaps) between site addresses or browsers.'
   }
 ];
 
@@ -445,9 +445,9 @@ html = html.replace(
 );
 
 // Style & Script cache busters
-html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=19');
+html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=20');
 html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=16');
-html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=24');
+html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=25');
 
 // Structured data replacement
 const structuredDataJson = JSON.stringify(structuredData, null, 2);

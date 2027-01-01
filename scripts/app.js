@@ -205,10 +205,7 @@
   function getScopedItems(includeSearch = false) {
     const customRm = getActiveCustomRoadmap();
     if (customRm) {
-      let orderedIds = Array.isArray(customRm.itemIds) ? customRm.itemIds.slice() : [];
-      if (customRm.mode === 'watch_order') {
-        orderedIds.sort((a, b) => a - b);
-      }
+      const orderedIds = Array.isArray(customRm.itemIds) ? customRm.itemIds.slice() : [];
       return orderedIds
         .map(id => itemsById.get(id))
         .filter(item => {
@@ -331,32 +328,39 @@
   let activeEpisodeItemId = null;
 
   // Custom Roadmaps Elements
+  const customRoadmapsStrip = document.getElementById('customRoadmapsStrip');
   const createRoadmapBtn = document.getElementById('createRoadmapBtn');
-  const customRoadmapChips = document.getElementById('customRoadmapChips');
+  const customRoadmapDropdown = document.getElementById('customRoadmapDropdown');
+  const customRoadmapDropdownBtn = document.getElementById('customRoadmapDropdownBtn');
+  const customRoadmapDropdownLabel = document.getElementById('customRoadmapDropdownLabel');
+  const customRoadmapDropdownMenu = document.getElementById('customRoadmapDropdownMenu');
   const roadmapBuilderModal = document.getElementById('roadmapBuilderModal');
   const roadmapBuilderKicker = document.getElementById('roadmapBuilderKicker');
   const roadmapBuilderHeading = document.getElementById('roadmapBuilderHeading');
   const closeRoadmapBuilderBtn = document.getElementById('closeRoadmapBuilderBtn');
-  const roadmapModeStep = document.getElementById('roadmapModeStep');
   const roadmapEditorStep = document.getElementById('roadmapEditorStep');
   const roadmapBuilderFooter = document.getElementById('roadmapBuilderFooter');
-  const pickCustomModeBtn = document.getElementById('pickCustomModeBtn');
-  const pickWatchOrderModeBtn = document.getElementById('pickWatchOrderModeBtn');
   const roadmapNameInput = document.getElementById('roadmapNameInput');
-  const builderModeBadge = document.getElementById('builderModeBadge');
+  const organizeWatchOrderBtn = document.getElementById('organizeWatchOrderBtn');
   const builderCatalogCount = document.getElementById('builderCatalogCount');
   const builderSearchInput = document.getElementById('builderSearchInput');
-  const builderSectionFilter = document.getElementById('builderSectionFilter');
-  const builderTypeFilter = document.getElementById('builderTypeFilter');
+  const builderSectionDropdown = document.getElementById('builderSectionDropdown');
+  const builderSectionBtn = document.getElementById('builderSectionBtn');
+  const builderSectionLabel = document.getElementById('builderSectionLabel');
+  const builderSectionMenu = document.getElementById('builderSectionMenu');
+  const builderTypeDropdown = document.getElementById('builderTypeDropdown');
+  const builderTypeBtn = document.getElementById('builderTypeBtn');
+  const builderTypeLabel = document.getElementById('builderTypeLabel');
+  const builderTypeMenu = document.getElementById('builderTypeMenu');
   const builderCatalogList = document.getElementById('builderCatalogList');
   const builderSelectedTitle = document.getElementById('builderSelectedTitle');
   const builderSelectedTime = document.getElementById('builderSelectedTime');
-  const builderOrderNote = document.getElementById('builderOrderNote');
   const builderSelectedList = document.getElementById('builderSelectedList');
   const deleteRoadmapBtn = document.getElementById('deleteRoadmapBtn');
   const builderBackOrCancelBtn = document.getElementById('builderBackOrCancelBtn');
   const saveRoadmapBtn = document.getElementById('saveRoadmapBtn');
-  let builderState = { editingId: null, mode: 'custom', itemIds: [] };
+  let builderState = { editingId: null, itemIds: [], section: 'all', type: 'all' };
+  let draggedBuilderId = null;
   const exportProgressBtn = document.getElementById('exportProgressBtn');
   const importProgressBtn = document.getElementById('importProgressBtn');
   const importProgressFile = document.getElementById('importProgressFile');
@@ -1075,10 +1079,10 @@
         btnWatched.title = 'Toggle watched status';
         if (isWatched) {
           btnWatched.classList.add('is-active');
-          btnWatched.textContent = '✓ Watched';
+          btnWatched.textContent = 'Watched';
         } else {
           btnWatched.classList.remove('is-active');
-          btnWatched.textContent = 'Mark watched';
+          btnWatched.textContent = 'Watched';
         }
       }
     }
@@ -1099,7 +1103,7 @@
         btnWatching.title = isWatching ? 'Currently watching (click to clear)' : 'Mark as currently watching';
         if (isWatching) {
           btnWatching.classList.add('is-active');
-          btnWatching.textContent = '● Watching';
+          btnWatching.textContent = 'Watching';
         } else {
           btnWatching.classList.remove('is-active');
           btnWatching.textContent = 'Watching';
@@ -1242,10 +1246,10 @@
 
           <div class="card-actions">
             <button type="button" class="btn-card btn-watched ${isWatched ? 'is-active' : ''} ${isUnreleased ? 'is-unreleased' : ''}" data-id="${item.id}" ${isUnreleased ? `disabled aria-disabled="true" title="Releases on ${item.release_date} - cannot mark as watched yet"` : 'title="Toggle watched status"'}>
-              ${isUnreleased ? `${LOCK_ICON_SVG} Unreleased` : (isWatched ? '✓ Watched' : 'Mark watched')}
+              ${isUnreleased ? `${LOCK_ICON_SVG} Unreleased` : 'Watched'}
             </button>
             <button type="button" class="btn-card btn-watching ${watchingSet.has(item.id) && !isWatched && !isSkipped && !isUnreleased ? 'is-active' : ''} ${isUnreleased ? 'is-unreleased' : ''}" data-id="${item.id}" ${isUnreleased ? `disabled aria-disabled="true" title="Releases on ${item.release_date} - cannot mark as watching yet"` : 'title="Mark as currently watching"'}>
-              ${isUnreleased ? `${LOCK_ICON_SVG} Watching` : (watchingSet.has(item.id) && !isWatched && !isSkipped ? '● Watching' : 'Watching')}
+              ${isUnreleased ? `${LOCK_ICON_SVG} Watching` : 'Watching'}
             </button>
             <button type="button" class="btn-card btn-skip ${isSkipped ? 'is-active' : ''}" data-id="${item.id}" title="Skip this title in watch time calculations">
               ${isSkipped ? 'Skipped' : 'Skip'}
@@ -1592,13 +1596,21 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
 
     // Custom Roadmaps Toolbar Events
     if (createRoadmapBtn) {
-      createRoadmapBtn.addEventListener('click', () => openRoadmapBuilder(null));
+      createRoadmapBtn.addEventListener('click', () => {
+        toggleCustomRoadmapDropdown(false);
+        openRoadmapBuilder(null);
+      });
     }
-    if (customRoadmapChips) {
-      customRoadmapChips.addEventListener('click', (e) => {
+    if (customRoadmapDropdownBtn && customRoadmapDropdownMenu) {
+      customRoadmapDropdownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleCustomRoadmapDropdown();
+      });
+      customRoadmapDropdownMenu.addEventListener('click', (e) => {
         const editBtn = e.target.closest('.custom-rm-edit');
         if (editBtn) {
           e.stopPropagation();
+          toggleCustomRoadmapDropdown(false);
           openRoadmapBuilder(editBtn.dataset.roadmapId);
           return;
         }
@@ -1620,8 +1632,14 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
             activeCustomRoadmapId = rid;
             document.querySelectorAll('#sectionFilters .chip-btn').forEach(b => b.classList.remove('active'));
           }
+          toggleCustomRoadmapDropdown(false);
           renderCustomRoadmapChips();
           refreshScopedTimeline(true);
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (customRoadmapDropdown && !customRoadmapDropdown.contains(e.target)) {
+          toggleCustomRoadmapDropdown(false);
         }
       });
     }
@@ -1674,13 +1692,54 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
     if (roadmapBuilderModal) {
       roadmapBuilderModal.addEventListener('click', (e) => {
         if (e.target === roadmapBuilderModal) closeRoadmapBuilder();
+        if (builderSectionDropdown && !builderSectionDropdown.contains(e.target)) {
+          toggleBuilderDropdown(builderSectionDropdown, builderSectionBtn, builderSectionMenu, false);
+        }
+        if (builderTypeDropdown && !builderTypeDropdown.contains(e.target)) {
+          toggleBuilderDropdown(builderTypeDropdown, builderTypeBtn, builderTypeMenu, false);
+        }
       });
     }
-    if (pickCustomModeBtn) pickCustomModeBtn.addEventListener('click', () => enterRoadmapEditor('custom'));
-    if (pickWatchOrderModeBtn) pickWatchOrderModeBtn.addEventListener('click', () => enterRoadmapEditor('watch_order'));
+    if (organizeWatchOrderBtn) {
+      organizeWatchOrderBtn.addEventListener('click', () => {
+        if (builderState.itemIds.length < 2) {
+          showToast('Add at least 2 titles to organize in watch order');
+          return;
+        }
+        builderState.itemIds.sort((a, b) => a - b);
+        renderBuilderSelected();
+        showToast('Organized in actual release/watch order');
+      });
+    }
     if (builderSearchInput) builderSearchInput.addEventListener('input', renderBuilderCatalog);
-    if (builderSectionFilter) builderSectionFilter.addEventListener('change', renderBuilderCatalog);
-    if (builderTypeFilter) builderTypeFilter.addEventListener('change', renderBuilderCatalog);
+    if (builderSectionBtn && builderSectionMenu) {
+      builderSectionBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleBuilderDropdown(builderTypeDropdown, builderTypeBtn, builderTypeMenu, false);
+        toggleBuilderDropdown(builderSectionDropdown, builderSectionBtn, builderSectionMenu);
+      });
+      builderSectionMenu.addEventListener('click', (e) => {
+        const opt = e.target.closest('.builder-dd-opt');
+        if (!opt) return;
+        setBuilderDropdownValue('section', opt.dataset.value, opt.textContent.trim());
+        toggleBuilderDropdown(builderSectionDropdown, builderSectionBtn, builderSectionMenu, false);
+        renderBuilderCatalog();
+      });
+    }
+    if (builderTypeBtn && builderTypeMenu) {
+      builderTypeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleBuilderDropdown(builderSectionDropdown, builderSectionBtn, builderSectionMenu, false);
+        toggleBuilderDropdown(builderTypeDropdown, builderTypeBtn, builderTypeMenu);
+      });
+      builderTypeMenu.addEventListener('click', (e) => {
+        const opt = e.target.closest('.builder-dd-opt');
+        if (!opt) return;
+        setBuilderDropdownValue('type', opt.dataset.value, opt.textContent.trim());
+        toggleBuilderDropdown(builderTypeDropdown, builderTypeBtn, builderTypeMenu, false);
+        renderBuilderCatalog();
+      });
+    }
     if (builderCatalogList) {
       builderCatalogList.addEventListener('click', (e) => {
         const btn = e.target.closest('.builder-add-btn');
@@ -1691,30 +1750,61 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
     }
     if (builderSelectedList) {
       builderSelectedList.addEventListener('click', (e) => {
-        const upBtn = e.target.closest('.builder-move-up');
-        if (upBtn) {
-          moveBuilderItem(parseInt(upBtn.dataset.id, 10), -1);
-          return;
-        }
-        const downBtn = e.target.closest('.builder-move-down');
-        if (downBtn) {
-          moveBuilderItem(parseInt(downBtn.dataset.id, 10), 1);
-          return;
-        }
         const rmBtn = e.target.closest('.builder-remove-btn');
         if (rmBtn) {
           toggleBuilderItem(parseInt(rmBtn.dataset.id, 10));
         }
       });
-    }
-    if (builderBackOrCancelBtn) {
-      builderBackOrCancelBtn.addEventListener('click', () => {
-        if (!builderState.editingId && roadmapEditorStep && !roadmapEditorStep.hidden) {
-          showRoadmapModeStep();
-        } else {
-          closeRoadmapBuilder();
+
+      // HTML5 Drag & Drop Reordering
+      builderSelectedList.addEventListener('dragstart', (e) => {
+        const row = e.target.closest('.is-selected-row');
+        if (!row) return;
+        draggedBuilderId = parseInt(row.dataset.id, 10);
+        row.classList.add('is-dragging');
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', String(draggedBuilderId));
         }
       });
+      builderSelectedList.addEventListener('dragover', (e) => {
+        if (!draggedBuilderId) return;
+        e.preventDefault();
+        const row = e.target.closest('.is-selected-row');
+        builderSelectedList.querySelectorAll('.is-drag-over').forEach(el => el.classList.remove('is-drag-over'));
+        if (row && parseInt(row.dataset.id, 10) !== draggedBuilderId) {
+          row.classList.add('is-drag-over');
+        }
+      });
+      builderSelectedList.addEventListener('dragleave', (e) => {
+        const row = e.target.closest('.is-selected-row');
+        if (row && !row.contains(e.relatedTarget)) {
+          row.classList.remove('is-drag-over');
+        }
+      });
+      builderSelectedList.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const targetRow = e.target.closest('.is-selected-row');
+        builderSelectedList.querySelectorAll('.is-drag-over').forEach(el => el.classList.remove('is-drag-over'));
+        if (!draggedBuilderId || !targetRow) return;
+        const targetId = parseInt(targetRow.dataset.id, 10);
+        if (targetId === draggedBuilderId) return;
+        const fromIdx = builderState.itemIds.indexOf(draggedBuilderId);
+        const toIdx = builderState.itemIds.indexOf(targetId);
+        if (fromIdx < 0 || toIdx < 0) return;
+        const [moved] = builderState.itemIds.splice(fromIdx, 1);
+        builderState.itemIds.splice(toIdx, 0, moved);
+        renderBuilderSelected();
+      });
+      builderSelectedList.addEventListener('dragend', () => {
+        draggedBuilderId = null;
+        builderSelectedList.querySelectorAll('.is-dragging, .is-drag-over').forEach(el => {
+          el.classList.remove('is-dragging', 'is-drag-over');
+        });
+      });
+    }
+    if (builderBackOrCancelBtn) {
+      builderBackOrCancelBtn.addEventListener('click', closeRoadmapBuilder);
     }
     if (saveRoadmapBtn) saveRoadmapBtn.addEventListener('click', saveCustomRoadmap);
     if (deleteRoadmapBtn) {
@@ -2202,70 +2292,123 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
     return `${h}h ${String(m).padStart(2, '0')}m`;
   }
 
-  function renderCustomRoadmapChips() {
-    if (!customRoadmapChips) return;
-    if (customRoadmaps.length === 0) {
-      customRoadmapChips.innerHTML = '';
-      return;
+  function toggleCustomRoadmapDropdown(forceOpen) {
+    if (!customRoadmapDropdown || !customRoadmapDropdownBtn || !customRoadmapDropdownMenu) return;
+    const willOpen = typeof forceOpen === 'boolean' ? forceOpen : customRoadmapDropdownMenu.hidden;
+    customRoadmapDropdown.classList.toggle('is-open', willOpen);
+    customRoadmapDropdownBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    customRoadmapDropdownMenu.hidden = !willOpen;
+    if (roadmapControls) {
+      roadmapControls.classList.toggle('has-open-dropdown', willOpen);
     }
-    customRoadmapChips.innerHTML = customRoadmaps.map(rm => {
-      const isActive = activeCustomRoadmapId === rm.id;
-      const modeTag = rm.mode === 'watch_order' ? 'Order' : 'Custom';
-      const safeName = escapeHtmlText(rm.name);
-      return `
-        <div class="custom-rm-chip${isActive ? ' active' : ''}" data-roadmap-id="${escapeHtmlText(rm.id)}">
-          <button type="button" class="custom-rm-select" data-roadmap-id="${escapeHtmlText(rm.id)}" title="${safeName} (${modeTag} · ${rm.itemIds.length} titles)">
-            <span class="custom-rm-name">${safeName}</span>
-            <span class="custom-rm-count">${rm.itemIds.length}</span>
-          </button>
-          <button type="button" class="custom-rm-icon-btn custom-rm-edit" data-roadmap-id="${escapeHtmlText(rm.id)}" title="Edit ${safeName}" aria-label="Edit ${safeName}">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-          </button>
-          <button type="button" class="custom-rm-icon-btn custom-rm-delete" data-roadmap-id="${escapeHtmlText(rm.id)}" title="Delete ${safeName}" aria-label="Delete ${safeName}">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-          </button>
-        </div>
-      `;
-    }).join('');
   }
 
-  function showRoadmapModeStep() {
-    if (roadmapBuilderKicker) roadmapBuilderKicker.textContent = 'CUSTOM ROADMAPS';
-    if (roadmapBuilderHeading) roadmapBuilderHeading.textContent = 'Create Your Own Roadmap';
-    if (roadmapModeStep) roadmapModeStep.hidden = false;
-    if (roadmapEditorStep) roadmapEditorStep.hidden = true;
-    if (roadmapBuilderFooter) roadmapBuilderFooter.hidden = true;
+  function toggleBuilderDropdown(wrap, btn, menu, forceOpen) {
+    if (!wrap || !btn || !menu) return;
+    const willOpen = typeof forceOpen === 'boolean' ? forceOpen : menu.hidden;
+    wrap.classList.toggle('is-open', willOpen);
+    btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    menu.hidden = !willOpen;
+  }
+
+  function setBuilderDropdownValue(kind, value, labelText) {
+    const isSec = kind === 'section';
+    const menu = isSec ? builderSectionMenu : builderTypeMenu;
+    const label = isSec ? builderSectionLabel : builderTypeLabel;
+    if (isSec) builderState.section = value || 'all';
+    else builderState.type = value || 'all';
+    if (label) label.textContent = labelText;
+    if (menu) {
+      menu.querySelectorAll('.builder-dd-opt').forEach(opt => {
+        opt.classList.toggle('is-selected', opt.dataset.value === (value || 'all'));
+      });
+    }
+  }
+
+  function renderCustomRoadmapChips() {
+    const hasCustom = customRoadmaps.length > 0;
+    if (customRoadmapsStrip) {
+      customRoadmapsStrip.classList.toggle('is-empty', !hasCustom);
+    }
+    if (customRoadmapDropdown) {
+      customRoadmapDropdown.hidden = !hasCustom;
+    }
+    if (!hasCustom) {
+      toggleCustomRoadmapDropdown(false);
+      if (customRoadmapDropdownMenu) customRoadmapDropdownMenu.innerHTML = '';
+      return;
+    }
+    const activeRm = getActiveCustomRoadmap();
+    if (customRoadmapDropdownLabel) {
+      customRoadmapDropdownLabel.textContent = activeRm ? activeRm.name : `My Roadmaps (${customRoadmaps.length})`;
+    }
+    if (customRoadmapDropdownBtn) {
+      customRoadmapDropdownBtn.classList.toggle('is-filtered', Boolean(activeRm));
+    }
+    if (customRoadmapDropdownMenu) {
+      customRoadmapDropdownMenu.innerHTML = customRoadmaps.map(rm => {
+        const isActive = activeCustomRoadmapId === rm.id;
+        const safeName = escapeHtmlText(rm.name);
+        const safeId = escapeHtmlText(rm.id);
+        return `
+          <div class="custom-rm-dd-row${isActive ? ' active' : ''}" data-roadmap-id="${safeId}">
+            <button type="button" class="custom-rm-select" role="option" aria-selected="${isActive ? 'true' : 'false'}" data-roadmap-id="${safeId}" title="${safeName} (${rm.itemIds.length} titles)">
+              <span class="custom-rm-name">${safeName}</span>
+              <span class="custom-rm-count">${rm.itemIds.length}</span>
+            </button>
+            <button type="button" class="custom-rm-icon-btn custom-rm-edit" data-roadmap-id="${safeId}" title="Edit ${safeName}" aria-label="Edit ${safeName}">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            </button>
+            <button type="button" class="custom-rm-icon-btn custom-rm-delete" data-roadmap-id="${safeId}" title="Delete ${safeName}" aria-label="Delete ${safeName}">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
   }
 
   function openRoadmapBuilder(editId) {
     if (!roadmapBuilderModal) return;
     lastActiveElement = document.activeElement;
     if (builderSearchInput) builderSearchInput.value = '';
-    if (builderSectionFilter) builderSectionFilter.value = 'all';
-    if (builderTypeFilter) builderTypeFilter.value = 'all';
+    setBuilderDropdownValue('section', 'all', 'All Sections');
+    setBuilderDropdownValue('type', 'all', 'All Types');
+    toggleBuilderDropdown(builderSectionDropdown, builderSectionBtn, builderSectionMenu, false);
+    toggleBuilderDropdown(builderTypeDropdown, builderTypeBtn, builderTypeMenu, false);
 
     if (editId) {
       const existing = customRoadmaps.find(r => r.id === editId);
       if (!existing) return;
-      builderState = {
-        editingId: existing.id,
-        mode: existing.mode,
-        itemIds: existing.itemIds.slice()
-      };
+      builderState.editingId = existing.id;
+      builderState.itemIds = existing.itemIds.slice();
       if (roadmapNameInput) roadmapNameInput.value = existing.name;
-      enterRoadmapEditor(existing.mode, true);
+      if (roadmapBuilderKicker) roadmapBuilderKicker.textContent = 'EDIT CUSTOM ROADMAP';
+      if (roadmapBuilderHeading) roadmapBuilderHeading.textContent = 'Customize Roadmap';
+      if (deleteRoadmapBtn) deleteRoadmapBtn.hidden = false;
     } else {
-      builderState = { editingId: null, mode: 'custom', itemIds: [] };
+      builderState.editingId = null;
+      builderState.itemIds = [];
       if (roadmapNameInput) roadmapNameInput.value = '';
-      showRoadmapModeStep();
+      if (roadmapBuilderKicker) roadmapBuilderKicker.textContent = 'CUSTOM ROADMAP';
+      if (roadmapBuilderHeading) roadmapBuilderHeading.textContent = 'Create Custom Roadmap';
+      if (deleteRoadmapBtn) deleteRoadmapBtn.hidden = true;
     }
+
+    renderBuilderCatalog();
+    renderBuilderSelected();
 
     roadmapBuilderModal.classList.add('open');
     roadmapBuilderModal.setAttribute('aria-hidden', 'false');
+    setTimeout(() => {
+      if (roadmapNameInput) roadmapNameInput.focus();
+    }, 40);
   }
 
   function closeRoadmapBuilder() {
     if (!roadmapBuilderModal) return;
+    toggleBuilderDropdown(builderSectionDropdown, builderSectionBtn, builderSectionMenu, false);
+    toggleBuilderDropdown(builderTypeDropdown, builderTypeBtn, builderTypeMenu, false);
     const wasOpen = roadmapBuilderModal.classList.contains('open');
     roadmapBuilderModal.classList.remove('open');
     roadmapBuilderModal.setAttribute('aria-hidden', 'true');
@@ -2275,42 +2418,11 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
     }
   }
 
-  function enterRoadmapEditor(mode, isEdit = false) {
-    builderState.mode = mode === 'watch_order' ? 'watch_order' : 'custom';
-    if (builderState.mode === 'watch_order') {
-      builderState.itemIds.sort((a, b) => a - b);
-    }
-    if (roadmapBuilderKicker) roadmapBuilderKicker.textContent = isEdit ? 'EDIT CUSTOM ROADMAP' : 'NEW CUSTOM ROADMAP';
-    if (roadmapBuilderHeading) {
-      roadmapBuilderHeading.textContent = isEdit ? 'Customize Roadmap' : (builderState.mode === 'watch_order' ? 'Watch Order Custom Roadmap' : 'Custom Roadmap');
-    }
-    if (builderModeBadge) {
-      builderModeBadge.textContent = builderState.mode === 'watch_order' ? 'Auto Watch Order' : 'Custom Order';
-      builderModeBadge.classList.toggle('is-watch-order', builderState.mode === 'watch_order');
-    }
-    if (builderOrderNote) {
-      builderOrderNote.textContent = builderState.mode === 'watch_order'
-        ? 'Auto-sorted in actual release/watch order.'
-        : 'Use arrow buttons to arrange your custom order.';
-    }
-    if (roadmapModeStep) roadmapModeStep.hidden = true;
-    if (roadmapEditorStep) roadmapEditorStep.hidden = false;
-    if (roadmapBuilderFooter) roadmapBuilderFooter.hidden = false;
-    if (deleteRoadmapBtn) deleteRoadmapBtn.hidden = !isEdit;
-    if (builderBackOrCancelBtn) builderBackOrCancelBtn.textContent = isEdit ? 'Cancel' : 'Back';
-
-    renderBuilderCatalog();
-    renderBuilderSelected();
-    setTimeout(() => {
-      if (roadmapNameInput) roadmapNameInput.focus();
-    }, 40);
-  }
-
   function renderBuilderCatalog() {
     if (!builderCatalogList) return;
     const q = builderSearchInput ? builderSearchInput.value.trim() : '';
-    const sec = builderSectionFilter ? builderSectionFilter.value : 'all';
-    const type = builderTypeFilter ? builderTypeFilter.value : 'all';
+    const sec = builderState.section || 'all';
+    const type = builderState.type || 'all';
     const selectedSet = new Set(builderState.itemIds);
 
     const matches = items.filter(it => {
@@ -2337,7 +2449,7 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
             <span class="builder-item-meta">${it.year} · ${it.type === 'series' ? `${it.episodes || 1} eps` : it.watch_time} · ${escapeHtmlText(it.category)}</span>
           </div>
           <button type="button" class="builder-add-btn${added ? ' is-added' : ''}" data-id="${it.id}">
-            ${added ? '✓ Added' : '+ Add'}
+            ${added ? 'Added' : '+ Add'}
           </button>
         </div>
       `;
@@ -2346,9 +2458,6 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
 
   function renderBuilderSelected() {
     if (!builderSelectedList) return;
-    if (builderState.mode === 'watch_order') {
-      builderState.itemIds.sort((a, b) => a - b);
-    }
     if (builderSelectedTitle) {
       builderSelectedTitle.textContent = `Selected Titles (${builderState.itemIds.length})`;
     }
@@ -2364,21 +2473,21 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       const it = itemsById.get(id);
       if (!it) return '';
       const safeTitle = escapeHtmlText(it.title);
-      const moveControls = builderState.mode === 'custom'
-        ? `
-            <button type="button" class="builder-ctrl-btn builder-move-up" data-id="${id}" title="Move up"${idx === 0 ? ' disabled' : ''}>↑</button>
-            <button type="button" class="builder-ctrl-btn builder-move-down" data-id="${id}" title="Move down"${idx === builderState.itemIds.length - 1 ? ' disabled' : ''}>↓</button>
-          `
-        : '';
       return `
-        <div class="builder-item-row is-selected-row">
+        <div class="builder-item-row is-selected-row" draggable="true" data-id="${id}">
+          <span class="builder-drag-handle" title="Drag to reorder" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="9" cy="6" r="1.8"></circle><circle cx="15" cy="6" r="1.8"></circle>
+              <circle cx="9" cy="12" r="1.8"></circle><circle cx="15" cy="12" r="1.8"></circle>
+              <circle cx="9" cy="18" r="1.8"></circle><circle cx="15" cy="18" r="1.8"></circle>
+            </svg>
+          </span>
           <span class="builder-order-num">${idx + 1}</span>
           <div class="builder-item-info">
             <span class="builder-item-title">${safeTitle}</span>
             <span class="builder-item-meta">${it.year} · ${it.watch_time}</span>
           </div>
           <div class="builder-row-actions">
-            ${moveControls}
             <button type="button" class="builder-ctrl-btn builder-remove-btn" data-id="${id}" title="Remove from roadmap">×</button>
           </div>
         </div>
@@ -2393,22 +2502,8 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       builderState.itemIds.splice(idx, 1);
     } else {
       builderState.itemIds.push(id);
-      if (builderState.mode === 'watch_order') {
-        builderState.itemIds.sort((a, b) => a - b);
-      }
     }
     renderBuilderCatalog();
-    renderBuilderSelected();
-  }
-
-  function moveBuilderItem(id, delta) {
-    if (builderState.mode !== 'custom') return;
-    const idx = builderState.itemIds.indexOf(id);
-    const nextIdx = idx + delta;
-    if (idx < 0 || nextIdx < 0 || nextIdx >= builderState.itemIds.length) return;
-    const temp = builderState.itemIds[idx];
-    builderState.itemIds[idx] = builderState.itemIds[nextIdx];
-    builderState.itemIds[nextIdx] = temp;
     renderBuilderSelected();
   }
 
@@ -2424,15 +2519,13 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       return;
     }
     const cleanName = rawName.slice(0, 40);
-    const orderedIds = builderState.mode === 'watch_order'
-      ? builderState.itemIds.slice().sort((a, b) => a - b)
-      : builderState.itemIds.slice();
+    const orderedIds = builderState.itemIds.slice();
 
     if (builderState.editingId) {
       const target = customRoadmaps.find(r => r.id === builderState.editingId);
       if (target) {
         target.name = cleanName;
-        target.mode = builderState.mode;
+        target.mode = 'custom';
         target.itemIds = orderedIds;
         activeCustomRoadmapId = target.id;
       }
@@ -2442,7 +2535,7 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       customRoadmaps.push({
         id: newId,
         name: cleanName,
-        mode: builderState.mode,
+        mode: 'custom',
         itemIds: orderedIds,
         createdAt: new Date().toISOString()
       });
@@ -2493,10 +2586,10 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       watchingSet.add(id);
       watchedSet.delete(id);
       skippedSet.delete(id);
-      let toastMsg = `● Marked #${id} as watching`;
+      let toastMsg = `Marked #${id} as watching`;
       if (ratingsMap[id]) {
         delete ratingsMap[id];
-        toastMsg = `● Marked #${id} as watching (rating removed)`;
+        toastMsg = `Marked #${id} as watching (rating removed)`;
       }
       showToast(toastMsg);
     }
@@ -2530,7 +2623,7 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       watchingSet.delete(id);
       delete episodesMap[id];
       skippedSet.delete(id); // cannot be both watched and skipped
-      showToast(`✓ Marked #${id} as watched`);
+      showToast(`Marked #${id} as watched`);
     }
     saveStorage();
     updateStats();
