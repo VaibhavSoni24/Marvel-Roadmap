@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yggdrasil Multiverse Tree (All 303 Titles) | Marvel Multiverse Roadmap</title>
   <meta name="description"
-    content="Pan and zoom a handcrafted Loki-inspired Yggdrasil World Tree mapping all 303 Marvel screen productions as razor-sharp glowing leaves with zero overlap." />
+    content="Explore an interactive Loki-inspired Yggdrasil World Tree mapping all 303 Marvel screen productions across 12 real Marvel universe branches, from Legacy Roots to Earth-616." />
   <meta name="keywords"
-    content="Yggdrasil tree Marvel, interactive Marvel timeline tree, Loki world tree, Marvel Multiverse Roadmap" />
+    content="Yggdrasil tree Marvel, interactive Marvel timeline tree, Loki world tree, Marvel universes, Marvel Multiverse Roadmap" />
   <meta name="author" content="Vaibhav Soni" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://marvelroadmap.gravitontva.dev/yggdrasil" />
@@ -18,7 +18,7 @@
   <meta property="og:url" content="https://marvelroadmap.gravitontva.dev/yggdrasil" />
   <meta property="og:title" content="Yggdrasil Multiverse Tree (All 303 Titles) | Marvel Multiverse Roadmap" />
   <meta property="og:description"
-    content="Drag, pan, and zoom a glowing Loki-inspired Yggdrasil World Tree featuring all 303 Marvel movies, series, animation, shorts, crossovers, documentaries, and archive roots." />
+    content="Drag, pan, and zoom a breathtaking Loki-inspired Yggdrasil World Tree featuring all 303 Marvel titles organized by actual Marvel universes." />
   <meta property="og:image" content="https://marvelroadmap.gravitontva.dev/og-image.jpg?v=20261218_2" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
@@ -28,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Yggdrasil Multiverse Tree (All 303 Titles) | Marvel Multiverse Roadmap" />
   <meta name="twitter:description"
-    content="Interactive pan-and-zoom Yggdrasil World Tree covering all 303 Marvel screen productions with live progress sync." />
+    content="Interactive pan-and-zoom Yggdrasil World Tree covering all 303 Marvel screen productions across 12 universe branches." />
   <meta name="twitter:image" content="https://marvelroadmap.gravitontva.dev/og-image.jpg?v=20261218_2" />
 
   <link rel="icon" type="image/svg+xml" href="/assets/icon.svg?v=2" />
@@ -40,112 +40,123 @@
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="/style/yggdrasil.css?v=4" />
+  <link rel="stylesheet" href="/style/yggdrasil.css?v=6" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://marvelroadmap.gravitontva.dev/yggdrasil#webpage",
+        "url": "https://marvelroadmap.gravitontva.dev/yggdrasil",
+        "name": "Yggdrasil Multiverse Tree (All 303 Titles) | Marvel Multiverse Roadmap",
+        "description": "Interactive pan-and-zoom Loki Yggdrasil World Tree mapping all 303 Marvel screen productions across 12 Marvel universe branches.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://marvelroadmap.gravitontva.dev/#website",
+          "url": "https://marvelroadmap.gravitontva.dev/",
+          "name": "Marvel Multiverse Roadmap"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 
 <body>
-  <!-- Deep Cosmic End-of-Time Backdrop -->
-  <div class="ygg-bg" aria-hidden="true">
-    <div class="ygg-nebula ygg-nebula-crown"></div>
-    <div class="ygg-nebula ygg-nebula-left"></div>
-    <div class="ygg-nebula ygg-nebula-right"></div>
-    <div class="ygg-nebula ygg-nebula-root"></div>
-    <div class="ygg-vignette"></div>
-  </div>
+  <!-- Deep Obsidian Cosmic Space -->
+  <div class="ygg-bg" aria-hidden="true"></div>
 
-  <!-- Interactive Pan & Zoom Tree Viewport -->
-  <div class="ygg-viewport" id="yggViewport" aria-label="Interactive Yggdrasil World Tree canvas. Drag to pan and scroll to zoom.">
+  <!-- Full-Screen Interactive Pan & Zoom World Tree -->
+  <div class="ygg-viewport" id="yggViewport" aria-label="Interactive Yggdrasil World Tree. Drag to pan and scroll to zoom.">
     <div class="ygg-world" id="yggWorld">
-      <svg class="ygg-tree-svg" id="yggTreeSvg" viewBox="0 0 3600 2600" width="3600" height="2600" aria-hidden="true"></svg>
+      <!-- Handcrafted Organic Yggdrasil Botanical Painting -->
+      <img class="ygg-tree-art" src="/assets/yggdrasil-tree-base.webp?v=1" alt="" width="3840" height="2160" draggable="false" />
+      <!-- Delicate Bioluminescent Energy Filaments & Leaf Twigs -->
+      <svg class="ygg-tree-svg" id="yggTreeSvg" viewBox="0 0 3840 2160" width="3840" height="2160" aria-hidden="true"></svg>
+      <!-- 303 High-DPI Poster Medallion Leaves -->
       <div class="ygg-leaves-layer" id="yggLeavesLayer"></div>
+      <!-- Minimal Universe Branch Labels -->
       <div class="ygg-labels-layer" id="yggLabelsLayer"></div>
     </div>
   </div>
 
-  <!-- Floating Top HUD Overlay -->
+  <!-- Ultra-Clean Luxury Floating Header (No title capsule, no right-side stats pill) -->
   <header class="ygg-hud-top">
-    <div class="ygg-hud-row">
-      <a href="/" class="ygg-btn ygg-back-btn" title="Back to Marvel Multiverse Roadmap">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <polyline points="15 18 9 12 15 6"></polyline>
-        </svg>
-        <span>Roadmap</span>
-      </a>
+    <a href="/" class="ygg-back-btn" title="Back to Marvel Multiverse Roadmap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>Roadmap</span>
+    </a>
 
-      <div class="ygg-brand-pill">
-        <span class="ygg-brand-dot"></span>
-        <h1>YGGDRASIL MULTIVERSE TREE</h1>
-        <span class="ygg-brand-count"><strong id="yggMatchCount">303</strong>/303</span>
-      </div>
+    <div class="ygg-header-center">
+      <h1 class="ygg-pure-title">YGGDRASIL MULTIVERSE TREE</h1>
 
-      <div class="ygg-stats-pill" title="Synced live with your roadmap progress">
-        <span class="ygg-stat-ok"><strong id="yggWatchedCount">0</strong> watched</span>
-        <span class="ygg-sep">·</span>
-        <span class="ygg-updated-inline">Updated <strong class="last-updated-date">01|01|2027</strong></span>
-      </div>
-    </div>
+      <div class="ygg-filter-bar" role="region" aria-label="Universe tree filters">
+        <div class="ygg-search-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="yggSearchInput" placeholder="Search 303 titles..." autocomplete="off" />
+          <button type="button" id="yggClearSearch" hidden title="Clear search">&times;</button>
+        </div>
 
-    <div class="ygg-filter-bar">
-      <div class="ygg-search-box">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input type="text" id="yggSearchInput" placeholder="Search 303 leaves..." autocomplete="off" />
-        <button type="button" id="yggClearSearch" hidden title="Clear search">&times;</button>
-      </div>
+        <span class="ygg-bar-sep" aria-hidden="true"></span>
 
-      <button type="button" class="ygg-ess-btn" id="yggEssentialBtn" aria-pressed="false" title="Highlight only Multiverse Saga &amp; Secret Wars essentials">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
-          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-        </svg>
-        <span>Essential Only</span>
-      </button>
+        <button type="button" class="ygg-ess-toggle" id="yggEssentialBtn" aria-pressed="false" title="Highlight Multiverse Saga &amp; Secret Wars essentials">
+          <span class="ygg-toggle-track"><span class="ygg-toggle-knob"></span></span>
+          <span>Essential Only</span>
+        </button>
 
-      <div class="ygg-chip-strip" id="yggBranchFilters" role="group" aria-label="Universe branches">
-        <button type="button" class="ygg-chip active" data-branch="all">All</button>
-        <button type="button" class="ygg-chip" data-branch="Core Timeline"><i class="dot dot-core"></i>Core Timeline</button>
-        <button type="button" class="ygg-chip" data-branch="Animation"><i class="dot dot-anim"></i>Animation</button>
-        <button type="button" class="ygg-chip" data-branch="Shorts & Specials"><i class="dot dot-short"></i>Shorts</button>
-        <button type="button" class="ygg-chip" data-branch="LEGO & Crossovers"><i class="dot dot-lego"></i>LEGO</button>
-        <button type="button" class="ygg-chip" data-branch="Documentaries & Extras"><i class="dot dot-doc"></i>Docs</button>
-        <button type="button" class="ygg-chip" data-branch="Legacy & Archive"><i class="dot dot-leg"></i>Archive Roots</button>
-      </div>
+        <span class="ygg-bar-sep" aria-hidden="true"></span>
 
-      <div class="ygg-chip-strip" id="yggStatusFilters" role="group" aria-label="Watch status">
-        <button type="button" class="ygg-chip ygg-chip-sm active" data-status="all">All</button>
-        <button type="button" class="ygg-chip ygg-chip-sm" data-status="remaining">Left</button>
-        <button type="button" class="ygg-chip ygg-chip-sm" data-status="watched">Watched</button>
-        <button type="button" class="ygg-chip ygg-chip-sm" data-status="watching">Watching</button>
-        <button type="button" class="ygg-chip ygg-chip-sm" data-status="skipped">Skipped</button>
+        <div class="ygg-universe-dd" id="yggUniverseDd">
+          <button type="button" class="ygg-dd-btn" id="yggUniverseBtn" aria-haspopup="listbox" aria-expanded="false">
+            <i class="ygg-dd-dot" id="yggUniverseDot"></i>
+            <span id="yggUniverseLabel">All Universes (303)</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="ygg-dd-menu" id="yggUniverseMenu" role="listbox" hidden></div>
+        </div>
+
+        <span class="ygg-bar-sep" aria-hidden="true"></span>
+
+        <div class="ygg-status-group" id="yggStatusFilters" role="group" aria-label="Watch status">
+          <button type="button" class="ygg-st-chip active" data-status="all">All</button>
+          <button type="button" class="ygg-st-chip" data-status="remaining">Left</button>
+          <button type="button" class="ygg-st-chip" data-status="watched">Watched</button>
+          <button type="button" class="ygg-st-chip" data-status="watching">Watching</button>
+          <button type="button" class="ygg-st-chip" data-status="skipped">Skipped</button>
+        </div>
       </div>
     </div>
+
+    <div class="ygg-header-spacer" aria-hidden="true"></div>
   </header>
 
-  <!-- Bottom Hints -->
-  <div class="ygg-hint-pill" aria-hidden="true">
-    <span>Drag to pan</span>
-    <span class="ygg-sep">·</span>
-    <span>Scroll to zoom</span>
-    <span class="ygg-sep">·</span>
-    <span>Hover leaf to preview</span>
-    <span class="ygg-sep">·</span>
-    <span>Click for full details</span>
+  <!-- Whispered Bottom-Left Navigation Hint -->
+  <div class="ygg-hint-text" aria-hidden="true">
+    Drag to pan &middot; Scroll to zoom &middot; Click a leaf
   </div>
 
-  <!-- Zoom Controls -->
-  <div class="ygg-zoom-controls" aria-label="Zoom controls">
-    <button type="button" class="ygg-zbtn" id="yggZoomOut" title="Zoom out (-)">&minus;</button>
-    <span class="ygg-zreadout" id="yggZoomReadout">40%</span>
-    <button type="button" class="ygg-zbtn" id="yggZoomIn" title="Zoom in (+)">+</button>
-    <button type="button" class="ygg-zbtn ygg-zfit" id="yggZoomFit" title="Fit full tree to screen">Fit Tree</button>
+  <!-- Minimal Bottom-Right Zoom Pill -->
+  <div class="ygg-zoom-pill" aria-label="Zoom controls">
+    <button type="button" class="ygg-zbtn" id="yggZoomOut" title="Zoom out">&minus;</button>
+    <span class="ygg-zreadout" id="yggZoomReadout">35%</span>
+    <button type="button" class="ygg-zbtn" id="yggZoomIn" title="Zoom in">+</button>
+    <button type="button" class="ygg-zbtn ygg-zfit" id="yggZoomFit" title="Fit full tree to viewport">Fit</button>
   </div>
 
-  <!-- Hover Preview Tooltip -->
+  <!-- Floating Hover Preview Card -->
   <div class="ygg-tooltip" id="yggTooltip" role="tooltip" hidden>
     <img class="ygg-tt-img" id="yggTtImg" src="" alt="" width="56" height="82" />
     <div class="ygg-tt-body">
-      <span class="ygg-tt-branch" id="yggTtBranch">Core Timeline</span>
+      <span class="ygg-tt-branch" id="yggTtBranch">Earth-616</span>
       <strong class="ygg-tt-title" id="yggTtTitle">Title</strong>
       <span class="ygg-tt-meta" id="yggTtMeta">2026 · 2h 00m</span>
       <span class="ygg-tt-status" id="yggTtStatus">Click for full details</span>
@@ -164,9 +175,9 @@
         <div class="ygg-modal-top">
           <img class="ygg-modal-poster" id="yggModalPoster" src="" alt="" width="90" height="134" />
           <div class="ygg-modal-head">
-            <span class="ygg-modal-badge" id="yggModalBadge">Core Timeline</span>
+            <span class="ygg-modal-badge" id="yggModalBadge">Earth-616 · MCU</span>
             <h2 class="ygg-modal-title" id="yggModalTitle">Title</h2>
-            <p class="ygg-modal-meta" id="yggModalMeta">2026 · 2h 00m · ★ 7.5/10</p>
+            <p class="ygg-modal-meta" id="yggModalMeta">2026 · 2h 00m · 7.5/10</p>
           </div>
         </div>
         <p class="ygg-modal-desc" id="yggModalDesc"></p>
@@ -180,10 +191,11 @@
     </div>
   </div>
 
+  <!-- Volumetric Green Loki Smoke Cursor Trail -->
   <canvas id="lokiSmokeCanvas" class="loki-smoke-canvas" aria-hidden="true"></canvas>
 
   <script src="/data/data.js?v=17"></script>
-  <script src="/scripts/yggdrasil.js?v=4"></script>
+  <script src="/scripts/yggdrasil.js?v=6"></script>
 </body>
 
 </html>
