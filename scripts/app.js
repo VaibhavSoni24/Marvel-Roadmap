@@ -2977,7 +2977,7 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
   }
 
   // -------------------------------------------------------------------------
-  // Loki Green Smoke Cursor Trail (GPU-friendly canvas, idle-pausing)
+  // Loki Volumetric Green Magic Smoke Trail (continuous ribbon + wisps + sparks)
   // -------------------------------------------------------------------------
   function initLokiSmokeTrail() {
     const canvas = document.getElementById('lokiSmokeCanvas');
@@ -2990,70 +2990,193 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
     if (!ctx) return;
 
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let vw = window.innerWidth;
+    let vh = window.innerHeight;
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(window.innerWidth * dpr);
-      canvas.height = Math.floor(window.innerHeight * dpr);
+      vw = window.innerWidth;
+      vh = window.innerHeight;
+      canvas.width = Math.floor(vw * dpr);
+      canvas.height = Math.floor(vh * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resize();
     window.addEventListener('resize', resize, { passive: true });
 
-    const particles = [];
-    const MAX_PARTICLES = 42;
-    let rafId = null;
-    let lastEmit = 0;
+    const wisps = [];
+    const sparks = [];
+    const ribbon = [];
+    const MAX_WISPS = 72;
+    const MAX_SPARKS = 26;
+    const MAX_RIBBON = 18;
+    const smokePalette = [
+      [132, 204, 22],  // lime
+      [34, 197, 94],   // emerald
+      [16, 185, 129],  // mystic jade
+      [5, 150, 105]    // deep TVA green
+    ];
 
-    function tick() {
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.radius += p.grow;
-        p.alpha -= p.fade;
-        if (p.alpha <= 0.01) {
-          particles.splice(i, 1);
+    let rafId = null;
+    let lastX = null;
+    let lastY = null;
+    let lastMoveTime = 0;
+
+    function spawnWisp(x, y, vx, vy, speed) {
+      const col = smokePalette[Math.floor(Math.random() * smokePalette.length)];
+      const spread = Math.min(1, speed * 0.04);
+      wisps.push({
+        x: x + (Math.random() - 0.5) * 3,
+        y: y + (Math.random() - 0.5) * 3,
+        vx: vx * 0.14 + (Math.random() - 0.5) * (0.45 + spread * 0.4),
+        vy: vy * 0.14 - 0.25 - Math.random() * 0.35,
+        radius: 6 + Math.random() * 5.5,
+        grow: 0.48 + Math.random() * 0.42,
+        life: 1,
+        decay: 0.022 + Math.random() * 0.014,
+        phase: Math.random() * Math.PI * 2,
+        swirl: (Math.random() - 0.5) * 0.08,
+        rgb: col
+      });
+      if (wisps.length > MAX_WISPS) wisps.splice(0, wisps.length - MAX_WISPS);
+    }
+
+    function spawnSpark(x, y, vx, vy) {
+      sparks.push({
+        x: x + (Math.random() - 0.5) * 6,
+        y: y + (Math.random() - 0.5) * 6,
+        vx: vx * 0.08 + (Math.random() - 0.5) * 1.1,
+        vy: vy * 0.08 - 0.4 - Math.random() * 0.9,
+        size: 1.1 + Math.random() * 1.4,
+        life: 1,
+        decay: 0.028 + Math.random() * 0.02,
+        gold: Math.random() > 0.62
+      });
+      if (sparks.length > MAX_SPARKS) sparks.splice(0, sparks.length - MAX_SPARKS);
+    }
+
+    function tick(now) {
+      ctx.clearRect(0, 0, vw, vh);
+      ctx.globalCompositeOperation = 'lighter';
+
+      // 1. Decay & render smooth tapered Loki energy ribbon
+      for (let i = ribbon.length - 1; i >= 0; i--) {
+        ribbon[i].life -= 0.055;
+        if (ribbon[i].life <= 0) ribbon.splice(i, 1);
+      }
+      if (ribbon.length >= 2) {
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        for (let i = 1; i < ribbon.length; i++) {
+          const a = ribbon[i - 1];
+          const b = ribbon[i];
+          const t = (i / ribbon.length) * b.life;
+          if (t <= 0.01) continue;
+          // Soft outer emerald halo
+          ctx.strokeStyle = `rgba(34, 197, 94, ${(t * 0.22).toFixed(3)})`;
+          ctx.lineWidth = Math.max(1.5, t * 11);
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+          // Crisp luminous chartreuse filament
+          ctx.strokeStyle = `rgba(217, 249, 157, ${(t * 0.34).toFixed(3)})`;
+          ctx.lineWidth = Math.max(0.7, t * 2.6);
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+
+      // 2. Render volumetric curling green smoke wisps
+      for (let i = wisps.length - 1; i >= 0; i--) {
+        const w = wisps[i];
+        w.life -= w.decay;
+        if (w.life <= 0) {
+          wisps.splice(i, 1);
           continue;
         }
-        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
-        grad.addColorStop(0, `rgba(${p.rgb}, ${p.alpha.toFixed(3)})`);
-        grad.addColorStop(0.55, `rgba(${p.rgb}, ${(p.alpha * 0.42).toFixed(3)})`);
-        grad.addColorStop(1, `rgba(${p.rgb}, 0)`);
+        w.phase += w.swirl;
+        w.x += w.vx + Math.sin(w.phase) * 0.38;
+        w.y += w.vy + Math.cos(w.phase * 0.8) * 0.18;
+        w.vx *= 0.96;
+        w.vy *= 0.97;
+        w.radius += w.grow;
+
+        const alpha = Math.pow(w.life, 1.55) * 0.19;
+        const [r, g, b] = w.rgb;
+        const grad = ctx.createRadialGradient(w.x, w.y, 0, w.x, w.y, w.radius);
+        grad.addColorStop(0, `rgba(${Math.min(255, r + 40)}, ${Math.min(255, g + 26)}, ${b}, ${alpha.toFixed(3)})`);
+        grad.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, ${(alpha * 0.55).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.arc(w.x, w.y, w.radius, 0, Math.PI * 2);
         ctx.fill();
       }
-      if (particles.length > 0) {
+
+      // 3. Render tiny drifting lime-gold magic embers
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.life -= s.decay;
+        if (s.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vx *= 0.95;
+        const a = Math.pow(s.life, 1.3) * 0.85;
+        ctx.fillStyle = s.gold
+          ? `rgba(254, 240, 138, ${a.toFixed(3)})`
+          : `rgba(190, 242, 100, ${a.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size * s.life, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.globalCompositeOperation = 'source-over';
+
+      if (wisps.length > 0 || sparks.length > 0 || ribbon.length > 0 || (now - lastMoveTime < 120)) {
         rafId = requestAnimationFrame(tick);
       } else {
         rafId = null;
+        lastX = null;
+        lastY = null;
       }
     }
 
-    const palette = ['132, 204, 22', '34, 197, 94', '16, 185, 129', '163, 230, 53'];
     document.addEventListener('pointermove', (e) => {
       if (e.pointerType && e.pointerType !== 'mouse') return;
-      const now = performance.now();
-      if (now - lastEmit < 22) return;
-      lastEmit = now;
+      const x = e.clientX;
+      const y = e.clientY;
+      lastMoveTime = performance.now();
 
-      const rgb = palette[Math.floor(Math.random() * palette.length)];
-      particles.push({
-        x: e.clientX + (Math.random() - 0.5) * 4,
-        y: e.clientY + (Math.random() - 0.5) * 4,
-        vx: (Math.random() - 0.5) * 0.55,
-        vy: -0.35 - Math.random() * 0.55,
-        radius: 5 + Math.random() * 5,
-        grow: 0.35 + Math.random() * 0.3,
-        alpha: 0.24 + Math.random() * 0.14,
-        fade: 0.014 + Math.random() * 0.008,
-        rgb
-      });
-      if (particles.length > MAX_PARTICLES) {
-        particles.splice(0, particles.length - MAX_PARTICLES);
+      if (lastX === null || lastY === null) {
+        lastX = x;
+        lastY = y;
       }
+
+      const dx = x - lastX;
+      const dy = y - lastY;
+      const dist = Math.hypot(dx, dy);
+
+      ribbon.push({ x, y, life: 1 });
+      if (ribbon.length > MAX_RIBBON) ribbon.shift();
+
+      if (dist > 1.5) {
+        const steps = Math.min(6, Math.max(1, Math.floor(dist / 7)));
+        for (let i = 1; i <= steps; i++) {
+          const t = i / steps;
+          spawnWisp(lastX + dx * t, lastY + dy * t, dx / steps, dy / steps, dist);
+        }
+        if (Math.random() < Math.min(0.65, dist * 0.035)) {
+          spawnSpark(x, y, dx * 0.15, dy * 0.15);
+        }
+        lastX = x;
+        lastY = y;
+      }
+
       if (rafId === null) {
         rafId = requestAnimationFrame(tick);
       }

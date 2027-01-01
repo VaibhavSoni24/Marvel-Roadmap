@@ -5340,7 +5340,7 @@ body {
 @media (hover: hover) and (pointer: fine) {
   html,
   body {
-    cursor: url('/assets/loki-cursor.svg') 4 3, auto;
+    cursor: url('/assets/loki-cursor.svg?v=2') 3 2, auto !important;
   }
 
   a,
@@ -5353,14 +5353,53 @@ body {
   select,
   .rating-num-btn,
   .ep-num-btn,
-  .builder-item-row.is-selected-row[draggable="true"] {
-    cursor: url('/assets/loki-cursor-pointer.svg') 4 3, pointer;
+  .chip-btn,
+  .btn-card,
+  .btn-action,
+  .create-roadmap-btn,
+  .builder-add-btn,
+  .builder-ctrl-btn,
+  .builder-dd-trigger,
+  .builder-dd-opt,
+  .custom-rm-dropdown-trigger,
+  .custom-rm-select,
+  .custom-rm-icon-btn,
+  .era-trigger-btn,
+  .era-opt,
+  .filter-menu-toggle-btn,
+  .faq-question,
+  .floating-fab {
+    cursor: url('/assets/loki-cursor-pointer.svg?v=2') 4 2, pointer !important;
   }
 
   input[type="text"],
   input[type="search"],
-  textarea {
-    cursor: text;
+  input[type="email"],
+  input[type="number"],
+  textarea,
+  [contenteditable="true"] {
+    cursor: url('/assets/loki-cursor-text.svg?v=2') 16 16, text !important;
+  }
+
+  .builder-item-row.is-selected-row[draggable="true"],
+  .builder-drag-handle {
+    cursor: url('/assets/loki-cursor-grab.svg?v=2') 16 16, grab !important;
+  }
+
+  .builder-item-row.is-selected-row[draggable="true"]:active,
+  .builder-item-row.is-dragging {
+    cursor: url('/assets/loki-cursor-grabbing.svg?v=2') 16 16, grabbing !important;
+  }
+
+  button:disabled,
+  button[aria-disabled="true"],
+  .is-locked,
+  .is-unreleased,
+  .btn-watched.is-unreleased,
+  .btn-watching.is-unreleased,
+  .user-rating-btn.is-locked,
+  .episode-tracker-btn.is-locked {
+    cursor: url('/assets/loki-cursor-not-allowed.svg?v=2') 16 16, not-allowed !important;
   }
 }
 

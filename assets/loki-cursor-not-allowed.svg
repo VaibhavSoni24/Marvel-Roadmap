@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="nEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fca5a5"/>
+      <stop offset="50%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <filter id="nShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.1" flood-color="#000000" flood-opacity="0.82"/>
+    </filter>
+  </defs>
+  <g filter="url(#nShadow)">
+    <!-- Locked crimson-gold obsidian seal (not-allowed) -->
+    <circle cx="16" cy="16" r="10" fill="#14090c" fill-opacity="0.92" stroke="url(#nEdge)" stroke-width="2"/>
+    <circle cx="16" cy="16" r="7.2" fill="none" stroke="#facc15" stroke-opacity="0.32" stroke-width="0.9"/>
+    <line x1="10.4" y1="10.4" x2="21.6" y2="21.6" stroke="#f87171" stroke-width="2.1" stroke-linecap="round"/>
+  </g>
+</svg>
