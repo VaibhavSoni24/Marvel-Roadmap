@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yggdrasil Multiverse Tree (All 303 Titles) | Marvel Multiverse Roadmap</title>
   <meta name="description"
-    content="Pan and zoom an interactive Loki-inspired Yggdrasil World Tree mapping all 303 Marvel screen productions as glowing leaves across branching universe timelines." />
+    content="Pan and zoom a handcrafted Loki-inspired Yggdrasil World Tree mapping all 303 Marvel screen productions as razor-sharp glowing leaves with zero overlap." />
   <meta name="keywords"
     content="Yggdrasil tree Marvel, interactive Marvel timeline tree, Loki world tree, Marvel Multiverse Roadmap" />
   <meta name="author" content="Vaibhav Soni" />
@@ -40,32 +40,11 @@
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="/style/yggdrasil.css?v=3" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://marvelroadmap.gravitontva.dev/yggdrasil#webpage",
-        "url": "https://marvelroadmap.gravitontva.dev/yggdrasil",
-        "name": "Yggdrasil Multiverse Tree (All 303 Titles) | Marvel Multiverse Roadmap",
-        "description": "Interactive pan-and-zoom Loki Yggdrasil World Tree mapping all 303 Marvel screen productions as glowing branch leaves.",
-        "isPartOf": {
-          "@type": "WebSite",
-          "@id": "https://marvelroadmap.gravitontva.dev/#website",
-          "url": "https://marvelroadmap.gravitontva.dev/",
-          "name": "Marvel Multiverse Roadmap"
-        }
-      }
-    ]
-  }
-  </script>
+  <link rel="stylesheet" href="/style/yggdrasil.css?v=4" />
 </head>
 
 <body>
-  <!-- Deep Cosmic Starfield Aura -->
+  <!-- Deep Cosmic End-of-Time Backdrop -->
   <div class="ygg-bg" aria-hidden="true">
     <div class="ygg-nebula ygg-nebula-crown"></div>
     <div class="ygg-nebula ygg-nebula-left"></div>
@@ -74,12 +53,12 @@
     <div class="ygg-vignette"></div>
   </div>
 
-  <!-- Full-Screen Interactive Pan & Zoom Tree Viewport -->
+  <!-- Interactive Pan & Zoom Tree Viewport -->
   <div class="ygg-viewport" id="yggViewport" aria-label="Interactive Yggdrasil World Tree canvas. Drag to pan and scroll to zoom.">
     <div class="ygg-world" id="yggWorld">
-      <svg class="ygg-tree-svg" id="yggTreeSvg" viewBox="0 0 2800 2050" width="2800" height="2050" aria-hidden="true"></svg>
-      <div class="ygg-labels-layer" id="yggLabelsLayer"></div>
+      <svg class="ygg-tree-svg" id="yggTreeSvg" viewBox="0 0 3600 2600" width="3600" height="2600" aria-hidden="true"></svg>
       <div class="ygg-leaves-layer" id="yggLeavesLayer"></div>
+      <div class="ygg-labels-layer" id="yggLabelsLayer"></div>
     </div>
   </div>
 
@@ -143,7 +122,7 @@
     </div>
   </header>
 
-  <!-- Floating Bottom-Left Hint -->
+  <!-- Bottom Hints -->
   <div class="ygg-hint-pill" aria-hidden="true">
     <span>Drag to pan</span>
     <span class="ygg-sep">·</span>
@@ -151,20 +130,20 @@
     <span class="ygg-sep">·</span>
     <span>Hover leaf to preview</span>
     <span class="ygg-sep">·</span>
-    <span>Click for details</span>
+    <span>Click for full details</span>
   </div>
 
-  <!-- Floating Bottom-Right Zoom Controls -->
+  <!-- Zoom Controls -->
   <div class="ygg-zoom-controls" aria-label="Zoom controls">
     <button type="button" class="ygg-zbtn" id="yggZoomOut" title="Zoom out (-)">&minus;</button>
-    <span class="ygg-zreadout" id="yggZoomReadout">55%</span>
+    <span class="ygg-zreadout" id="yggZoomReadout">40%</span>
     <button type="button" class="ygg-zbtn" id="yggZoomIn" title="Zoom in (+)">+</button>
     <button type="button" class="ygg-zbtn ygg-zfit" id="yggZoomFit" title="Fit full tree to screen">Fit Tree</button>
   </div>
 
-  <!-- Floating Hover Preview Tooltip -->
+  <!-- Hover Preview Tooltip -->
   <div class="ygg-tooltip" id="yggTooltip" role="tooltip" hidden>
-    <img class="ygg-tt-img" id="yggTtImg" src="" alt="" width="48" height="70" />
+    <img class="ygg-tt-img" id="yggTtImg" src="" alt="" width="56" height="82" />
     <div class="ygg-tt-body">
       <span class="ygg-tt-branch" id="yggTtBranch">Core Timeline</span>
       <strong class="ygg-tt-title" id="yggTtTitle">Title</strong>
@@ -183,7 +162,7 @@
       </div>
       <div class="ygg-modal-content">
         <div class="ygg-modal-top">
-          <img class="ygg-modal-poster" id="yggModalPoster" src="" alt="" width="86" height="128" />
+          <img class="ygg-modal-poster" id="yggModalPoster" src="" alt="" width="90" height="134" />
           <div class="ygg-modal-head">
             <span class="ygg-modal-badge" id="yggModalBadge">Core Timeline</span>
             <h2 class="ygg-modal-title" id="yggModalTitle">Title</h2>
@@ -201,11 +180,10 @@
     </div>
   </div>
 
-  <!-- Volumetric Green Loki Smoke Canvas -->
   <canvas id="lokiSmokeCanvas" class="loki-smoke-canvas" aria-hidden="true"></canvas>
 
   <script src="/data/data.js?v=17"></script>
-  <script src="/scripts/yggdrasil.js?v=3"></script>
+  <script src="/scripts/yggdrasil.js?v=4"></script>
 </body>
 
 </html>
