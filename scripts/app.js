@@ -1782,6 +1782,7 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
         if (!row) return;
         draggedBuilderId = parseInt(row.dataset.id, 10);
         row.classList.add('is-dragging');
+        document.body.classList.add('is-builder-dragging');
         if (e.dataTransfer) {
           e.dataTransfer.effectAllowed = 'move';
           e.dataTransfer.setData('text/plain', String(draggedBuilderId));
@@ -1804,6 +1805,7 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       });
       builderSelectedList.addEventListener('drop', (e) => {
         e.preventDefault();
+        document.body.classList.remove('is-builder-dragging');
         const targetRow = e.target.closest('.is-selected-row');
         builderSelectedList.querySelectorAll('.is-drag-over').forEach(el => el.classList.remove('is-drag-over'));
         if (!draggedBuilderId || !targetRow) return;
@@ -1818,6 +1820,7 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       });
       builderSelectedList.addEventListener('dragend', () => {
         draggedBuilderId = null;
+        document.body.classList.remove('is-builder-dragging');
         builderSelectedList.querySelectorAll('.is-dragging, .is-drag-over').forEach(el => {
           el.classList.remove('is-dragging', 'is-drag-over');
         });

@@ -5351,24 +5351,40 @@ body {
   label[for],
   input[type="file"],
   select,
-  .rating-num-btn,
-  .ep-num-btn,
-  .chip-btn,
-  .btn-card,
+  .upcoming-countdown-shell,
+  .upcoming-countdown-shell *,
+  .upcoming-card-cta,
   .btn-action,
+  .bottom-pill-btn,
+  .continue-pill-btn,
+  .clear-search-btn,
+  .filter-menu-btn,
+  .filter-reset-inline-btn,
+  .chip-btn,
+  .era-dropdown-trigger,
+  .era-option,
+  .user-rating-btn,
+  .btn-clear-rating,
+  .rating-num-btn,
+  .btn-card,
+  .modal-close-btn,
+  .floating-fab,
+  .footer-link-btn,
+  .faq-question,
+  .field-copy-btn,
+  .tab-btn,
+  .episode-tracker-btn,
+  .ep-step-btn,
+  .ep-num-btn,
   .create-roadmap-btn,
-  .builder-add-btn,
-  .builder-ctrl-btn,
-  .builder-dd-trigger,
-  .builder-dd-opt,
   .custom-rm-dropdown-trigger,
   .custom-rm-select,
   .custom-rm-icon-btn,
-  .era-trigger-btn,
-  .era-opt,
-  .filter-menu-toggle-btn,
-  .faq-question,
-  .floating-fab {
+  .btn-organize-order,
+  .builder-dd-trigger,
+  .builder-dd-opt,
+  .builder-add-btn,
+  .builder-ctrl-btn {
     cursor: url('/assets/loki-cursor-pointer.svg?v=3') 9 2, pointer !important;
   }
 
@@ -5382,12 +5398,22 @@ body {
   }
 
   .builder-item-row.is-selected-row[draggable="true"],
-  .builder-drag-handle {
+  .builder-item-row.is-selected-row[draggable="true"] .builder-drag-handle,
+  .builder-item-row.is-selected-row[draggable="true"] .builder-order-num,
+  .builder-item-row.is-selected-row[draggable="true"] .builder-item-info,
+  .builder-item-row.is-selected-row[draggable="true"] .builder-item-title,
+  .builder-item-row.is-selected-row[draggable="true"] .builder-item-meta {
     cursor: url('/assets/loki-cursor-grab.svg?v=3') 12 12, grab !important;
   }
 
   .builder-item-row.is-selected-row[draggable="true"]:active,
-  .builder-item-row.is-dragging {
+  .builder-item-row.is-selected-row[draggable="true"]:active *,
+  .builder-item-row.is-dragging,
+  .builder-item-row.is-dragging *,
+  body.is-builder-dragging,
+  body.is-builder-dragging *,
+  body.is-builder-dragging .builder-item-row.is-selected-row[draggable="true"],
+  body.is-builder-dragging .builder-item-row.is-selected-row[draggable="true"] * {
     cursor: url('/assets/loki-cursor-grabbing.svg?v=3') 12 12, grabbing !important;
   }
 
@@ -5398,7 +5424,9 @@ body {
   .btn-watched.is-unreleased,
   .btn-watching.is-unreleased,
   .user-rating-btn.is-locked,
-  .episode-tracker-btn.is-locked {
+  .episode-tracker-btn.is-locked,
+  .ep-step-btn:disabled,
+  .builder-ctrl-btn:disabled {
     cursor: url('/assets/loki-cursor-not-allowed.svg?v=3') 12 12, not-allowed !important;
   }
 }
