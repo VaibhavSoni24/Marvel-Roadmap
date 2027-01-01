@@ -66,7 +66,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="style/style.css?v=20" />
+  <link rel="stylesheet" href="style/style.css?v=21" />
 
   <!-- Structured Data: JSON-LD for Google Rich Results & Carousel -->
   <script type="application/ld+json">
@@ -26755,7 +26755,7 @@
 
               <div class="card-ratings-row">
                 <div class="official-score" title="Score">
-                  <span class="score-badge">★ 7.4/10</span>
+                  <span class="score-badge">★ 7.5/10</span>
                   <span class="score-sub">Score</span>
                 </div>
                 <div class="card-tracker-pills">
@@ -27304,7 +27304,7 @@
 
               <div class="card-ratings-row">
                 <div class="official-score" title="Score">
-                  <span class="score-badge">★ 7.8/10</span>
+                  <span class="score-badge">★ 8.2/10</span>
                   <span class="score-sub">Score</span>
                 </div>
                 <div class="card-tracker-pills">
@@ -27654,7 +27654,7 @@
 
               <div class="card-ratings-row">
                 <div class="official-score" title="Score">
-                  <span class="score-badge">★ 7.8/10</span>
+                  <span class="score-badge">★ 8.2/10</span>
                   <span class="score-sub">Score</span>
                 </div>
                 <div class="card-tracker-pills">
@@ -29777,6 +29777,26 @@
     </div>
   </div>
 
+  <!-- Custom Delete Roadmap Confirmation Modal -->
+  <div class="modal-overlay" id="deleteRoadmapModal" aria-hidden="true" role="dialog" aria-labelledby="deleteRoadmapTitle">
+    <div class="modal-dialog delete-roadmap-dialog">
+      <div class="modal-header delete-roadmap-header">
+        <div class="delete-roadmap-title-wrap">
+          <span class="delete-roadmap-kicker">CONFIRM DELETION</span>
+          <h3 class="modal-title" id="deleteRoadmapTitle">Delete Custom Roadmap?</h3>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeDeleteRoadmapBtn" title="Close confirmation">&times;</button>
+      </div>
+      <div class="modal-body delete-roadmap-body">
+        <p id="deleteRoadmapMsg">This will remove the custom roadmap from your browser storage. Your watched progress and ratings will stay safe.</p>
+      </div>
+      <div class="modal-footer delete-roadmap-footer">
+        <button type="button" class="btn-action btn-ghost" id="cancelDeleteRoadmapBtn">Cancel</button>
+        <button type="button" class="btn-action btn-danger" id="confirmDeleteRoadmapBtn">Delete Roadmap</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification Container -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
@@ -29801,9 +29821,12 @@
     </svg>
   </button>
 
+  <!-- Green Loki Smoke Cursor Trail -->
+  <canvas id="lokiSmokeCanvas" class="loki-smoke-canvas" aria-hidden="true"></canvas>
+
   <!-- Scripts -->
-  <script src="data/data.js?v=16"></script>
-  <script src="scripts/app.js?v=25"></script>
+  <script src="data/data.js?v=17"></script>
+  <script src="scripts/app.js?v=26"></script>
 </body>
 
 </html>
