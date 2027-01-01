@@ -357,6 +357,12 @@
   const builderSelectedTime = document.getElementById('builderSelectedTime');
   const builderSelectedList = document.getElementById('builderSelectedList');
   const deleteRoadmapBtn = document.getElementById('deleteRoadmapBtn');
+  const deleteRoadmapModal = document.getElementById('deleteRoadmapModal');
+  const deleteRoadmapMsg = document.getElementById('deleteRoadmapMsg');
+  const closeDeleteRoadmapBtn = document.getElementById('closeDeleteRoadmapBtn');
+  const cancelDeleteRoadmapBtn = document.getElementById('cancelDeleteRoadmapBtn');
+  const confirmDeleteRoadmapBtn = document.getElementById('confirmDeleteRoadmapBtn');
+  let pendingDeleteRoadmapId = null;
   const builderBackOrCancelBtn = document.getElementById('builderBackOrCancelBtn');
   const saveRoadmapBtn = document.getElementById('saveRoadmapBtn');
   let builderState = { editingId: null, itemIds: [], section: 'all', type: 'all' };
@@ -1711,7 +1717,13 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
         showToast('Organized in actual release/watch order');
       });
     }
-    if (builderSearchInput) builderSearchInput.addEventListener('input', renderBuilderCatalog);
+    if (builderSearchInput) {
+      let builderSearchTimer = null;
+      builderSearchInput.addEventListener('input', () => {
+        if (builderSearchTimer) clearTimeout(builderSearchTimer);
+        builderSearchTimer = setTimeout(renderBuilderCatalog, 60);
+      });
+    }
     if (builderSectionBtn && builderSectionMenu) {
       builderSectionBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -1723,7 +1735,7 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
         if (!opt) return;
         setBuilderDropdownValue('section', opt.dataset.value, opt.textContent.trim());
         toggleBuilderDropdown(builderSectionDropdown, builderSectionBtn, builderSectionMenu, false);
-        renderBuilderCatalog();
+        requestAnimationFrame(renderBuilderCatalog);
       });
     }
     if (builderTypeBtn && builderTypeMenu) {
@@ -1737,9 +1749,17 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
         if (!opt) return;
         setBuilderDropdownValue('type', opt.dataset.value, opt.textContent.trim());
         toggleBuilderDropdown(builderTypeDropdown, builderTypeBtn, builderTypeMenu, false);
-        renderBuilderCatalog();
+        requestAnimationFrame(renderBuilderCatalog);
       });
     }
+    if (deleteRoadmapModal) {
+      deleteRoadmapModal.addEventListener('click', (e) => {
+        if (e.target === deleteRoadmapModal) closeDeleteRoadmapModal();
+      });
+    }
+    if (closeDeleteRoadmapBtn) closeDeleteRoadmapBtn.addEventListener('click', closeDeleteRoadmapModal);
+    if (cancelDeleteRoadmapBtn) cancelDeleteRoadmapBtn.addEventListener('click', closeDeleteRoadmapModal);
+    if (confirmDeleteRoadmapBtn) confirmDeleteRoadmapBtn.addEventListener('click', confirmDeleteRoadmap);
     if (builderCatalogList) {
       builderCatalogList.addEventListener('click', (e) => {
         const btn = e.target.closest('.builder-add-btn');
@@ -2031,9 +2051,11 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       if (e.key === 'Escape') {
         if (upcomingCountdownShell) upcomingCountdownShell.classList.remove('is-expanded');
         toggleEraDropdown(false);
+        toggleCustomRoadmapDropdown(false);
         toggleFilterMenu(false);
         closeTrailer();
         closeEpisodeModal();
+        closeDeleteRoadmapModal();
         closeRoadmapBuilder();
         closeAllRatingPopovers();
         return;
@@ -2550,10 +2572,39 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
     refreshScopedTimeline(true);
   }
 
-  function deleteCustomRoadmap(rmId) {
+  function openDeleteRoadmapModal(rmId) {
     const target = customRoadmaps.find(r => r.id === rmId);
     if (!target) return;
-    if (!window.confirm(`Delete custom roadmap "${target.name}"?`)) return;
+    if (!deleteRoadmapModal) {
+      pendingDeleteRoadmapId = rmId;
+      confirmDeleteRoadmap();
+      return;
+    }
+    toggleCustomRoadmapDropdown(false);
+    pendingDeleteRoadmapId = rmId;
+    if (deleteRoadmapMsg) {
+      deleteRoadmapMsg.innerHTML = `Remove <strong>"${escapeHtmlText(target.name)}"</strong> (${target.itemIds.length} title${target.itemIds.length === 1 ? '' : 's'})? Your watched progress and ratings will stay safe.`;
+    }
+    deleteRoadmapModal.classList.add('open');
+    deleteRoadmapModal.setAttribute('aria-hidden', 'false');
+    if (confirmDeleteRoadmapBtn) {
+      setTimeout(() => confirmDeleteRoadmapBtn.focus(), 40);
+    }
+  }
+
+  function closeDeleteRoadmapModal() {
+    if (!deleteRoadmapModal) return;
+    deleteRoadmapModal.classList.remove('open');
+    deleteRoadmapModal.setAttribute('aria-hidden', 'true');
+    pendingDeleteRoadmapId = null;
+  }
+
+  function confirmDeleteRoadmap() {
+    const rmId = pendingDeleteRoadmapId;
+    if (!rmId) return;
+    const target = customRoadmaps.find(r => r.id === rmId);
+    closeDeleteRoadmapModal();
+    if (!target) return;
     customRoadmaps = customRoadmaps.filter(r => r.id !== rmId);
     if (activeCustomRoadmapId === rmId) {
       activeCustomRoadmapId = null;
@@ -2565,6 +2616,10 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
     renderCustomRoadmapChips();
     refreshScopedTimeline(true);
     showToast(`Deleted "${target.name}"`);
+  }
+
+  function deleteCustomRoadmap(rmId) {
+    openDeleteRoadmapModal(rmId);
   }
 
   // -------------------------------------------------------------------------
@@ -2921,11 +2976,96 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
     }, 2800);
   }
 
+  // -------------------------------------------------------------------------
+  // Loki Green Smoke Cursor Trail (GPU-friendly canvas, idle-pausing)
+  // -------------------------------------------------------------------------
+  function initLokiSmokeTrail() {
+    const canvas = document.getElementById('lokiSmokeCanvas');
+    if (!canvas || typeof window.matchMedia !== 'function') return;
+    const isFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isFine || reduced) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    const particles = [];
+    const MAX_PARTICLES = 42;
+    let rafId = null;
+    let lastEmit = 0;
+
+    function tick() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.radius += p.grow;
+        p.alpha -= p.fade;
+        if (p.alpha <= 0.01) {
+          particles.splice(i, 1);
+          continue;
+        }
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
+        grad.addColorStop(0, `rgba(${p.rgb}, ${p.alpha.toFixed(3)})`);
+        grad.addColorStop(0.55, `rgba(${p.rgb}, ${(p.alpha * 0.42).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${p.rgb}, 0)`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (particles.length > 0) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    const palette = ['132, 204, 22', '34, 197, 94', '16, 185, 129', '163, 230, 53'];
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      const now = performance.now();
+      if (now - lastEmit < 22) return;
+      lastEmit = now;
+
+      const rgb = palette[Math.floor(Math.random() * palette.length)];
+      particles.push({
+        x: e.clientX + (Math.random() - 0.5) * 4,
+        y: e.clientY + (Math.random() - 0.5) * 4,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: -0.35 - Math.random() * 0.55,
+        radius: 5 + Math.random() * 5,
+        grow: 0.35 + Math.random() * 0.3,
+        alpha: 0.24 + Math.random() * 0.14,
+        fade: 0.014 + Math.random() * 0.008,
+        rgb
+      });
+      if (particles.length > MAX_PARTICLES) {
+        particles.splice(0, particles.length - MAX_PARTICLES);
+      }
+      if (rafId === null) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }, { passive: true });
+  }
+
   // Run on DOM ready
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+    document.addEventListener('DOMContentLoaded', () => { init(); initLokiSmokeTrail(); });
   } else {
     init();
+    initLokiSmokeTrail();
   }
 
 })();

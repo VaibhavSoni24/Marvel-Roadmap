@@ -48,6 +48,31 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(132, 204, 22, 0.42) #090b10;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+  background: #090b10;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(132, 204, 22, 0.52), rgba(16, 185, 129, 0.45));
+  border-radius: 999px;
+  border: 2px solid #090b10;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #a3e635, #22c55e);
 }
 
 body {
@@ -1858,33 +1883,34 @@ body {
   letter-spacing: 0.25px;
 }
 
-.rating-modal-dialog {
-  max-width: 440px;
-  border-color: rgba(250, 204, 21, 0.25);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 32px rgba(250, 204, 21, 0.08);
+.modal-dialog.rating-modal-dialog {
+  max-width: 368px;
+  border-color: rgba(250, 204, 21, 0.24);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78), 0 0 24px rgba(250, 204, 21, 0.07);
 }
 
 .rating-modal-header {
   align-items: center;
-  gap: 14px;
+  gap: 10px;
+  padding: 13px 16px;
   background: linear-gradient(180deg, rgba(250, 204, 21, 0.06) 0%, rgba(15, 18, 26, 0) 100%);
 }
 
 .rating-modal-identity {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   min-width: 0;
 }
 
 .rating-modal-poster {
-  width: 44px;
-  height: 64px;
+  width: 36px;
+  height: 52px;
   object-fit: cover;
-  border-radius: 7px;
+  border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
 }
 
 .rating-modal-title-group {
@@ -1893,38 +1919,38 @@ body {
 
 .rating-modal-kicker {
   display: block;
-  font-size: 0.64rem;
+  font-size: 0.6rem;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 0.9px;
   color: var(--accent-gold);
-  margin-bottom: 2px;
+  margin-bottom: 1px;
 }
 
 .rating-modal-sub {
-  margin-top: 3px;
-  font-size: 0.76rem;
+  margin-top: 2px;
+  font-size: 0.72rem;
   color: var(--text-muted);
 }
 
 .rating-modal-body {
-  padding: 16px 20px 18px;
+  padding: 12px 16px 14px;
 }
 
 .rating-modal-tier {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 14px;
-  padding: 6px 12px;
+  margin-bottom: 10px;
+  padding: 4px 10px;
   border-radius: var(--radius-full);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   font-family: var(--font-brand);
-  font-size: 0.92rem;
+  font-size: 0.84rem;
   font-weight: 800;
-  letter-spacing: 0.35px;
+  letter-spacing: 0.3px;
   color: var(--text-muted);
-  transition: all 0.16s ease;
+  transition: all 0.14s ease;
 }
 
 .rating-modal-tier.is-active {
@@ -1936,13 +1962,14 @@ body {
 .rating-modal-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
+  gap: 6px;
 }
 
 .rating-modal-footer {
   justify-content: space-between;
   align-items: center;
-  min-height: 22px;
+  padding: 10px 16px;
+  min-height: 20px;
 }
 
 .rating-modal-hint {
@@ -1970,11 +1997,11 @@ body {
 .rating-num-btn {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
+  border-radius: 9px;
   color: #e2e8f0;
-  padding: 11px 0 9px;
+  padding: 7px 0 6px;
   font-family: var(--font-brand);
-  font-size: 0.98rem;
+  font-size: 0.88rem;
   font-weight: 800;
   cursor: pointer;
   display: flex;
@@ -4381,7 +4408,7 @@ body {
 }
 
 /* Episode Progress Modal */
-.episode-modal-dialog {
+.modal-dialog.episode-modal-dialog {
   max-width: 440px;
   border-color: rgba(56, 189, 248, 0.28);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 32px rgba(56, 189, 248, 0.1);
@@ -4901,20 +4928,34 @@ body {
   position: absolute;
   top: calc(100% + 5px);
   left: 0;
-  min-width: 170px;
-  max-height: 220px;
+  min-width: 175px;
+  max-height: 270px;
   overflow-y: auto;
   padding: 5px;
   border-radius: 10px;
-  background: rgba(12, 15, 24, 0.98);
+  background: #0d111b;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.78);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72);
   z-index: 220;
   display: flex;
   flex-direction: column;
   gap: 2px;
+  transform-origin: top left;
+  will-change: transform, opacity;
+  animation: builderDdIn 140ms cubic-bezier(0.16, 1, 0.3, 1);
   scrollbar-width: thin;
   scrollbar-color: rgba(148, 163, 184, 0.36) rgba(12, 16, 26, 0.65);
+}
+
+@keyframes builderDdIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .builder-dd-menu[hidden] {
@@ -5024,6 +5065,8 @@ body {
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.07);
+  content-visibility: auto;
+  contain-intrinsic-size: 52px;
 }
 
 .builder-item-row.is-added {
@@ -5247,5 +5290,91 @@ body {
   .episode-tracker-btn {
     padding: 4px 8px;
     font-size: 0.7rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Custom Delete Roadmap Confirmation Modal
+   -------------------------------------------------------------------------- */
+.modal-dialog.delete-roadmap-dialog {
+  max-width: 400px;
+  border-color: rgba(239, 68, 68, 0.35);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.8), 0 0 28px rgba(239, 68, 68, 0.12);
+}
+
+.delete-roadmap-header {
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.09) 0%, rgba(15, 18, 26, 0) 100%);
+  padding: 15px 18px;
+}
+
+.delete-roadmap-kicker {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #f87171;
+  margin-bottom: 2px;
+}
+
+.delete-roadmap-body {
+  padding: 14px 18px 16px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.delete-roadmap-body strong {
+  color: #fff;
+}
+
+.delete-roadmap-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 18px;
+}
+
+/* --------------------------------------------------------------------------
+   Loki Yggdrasil Custom Cursor & Green Smoke Trail
+   -------------------------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body {
+    cursor: url('/assets/loki-cursor.svg') 4 3, auto;
+  }
+
+  a,
+  button,
+  [role="button"],
+  [role="option"],
+  summary,
+  label[for],
+  input[type="file"],
+  select,
+  .rating-num-btn,
+  .ep-num-btn,
+  .builder-item-row.is-selected-row[draggable="true"] {
+    cursor: url('/assets/loki-cursor-pointer.svg') 4 3, pointer;
+  }
+
+  input[type="text"],
+  input[type="search"],
+  textarea {
+    cursor: text;
+  }
+}
+
+.loki-smoke-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .loki-smoke-canvas {
+    display: none;
   }
 }
