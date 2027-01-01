@@ -8,8 +8,11 @@
 
   // Constants
   const STORAGE_KEY_WATCHED = 'marvel_roadmap_watched_v1';
+  const STORAGE_KEY_WATCHING = 'marvel_roadmap_watching_v1';
   const STORAGE_KEY_SKIPPED = 'marvel_roadmap_skipped_v1';
   const STORAGE_KEY_RATINGS = 'marvel_roadmap_ratings_v1';
+  const STORAGE_KEY_EPISODES = 'marvel_roadmap_episodes_v1';
+  const STORAGE_KEY_CUSTOM_ROADMAPS = 'marvel_roadmap_custom_roadmaps_v1';
   const STORAGE_KEY_VIEW_MODE = 'marvel_roadmap_view_mode_v1';
   const STORAGE_KEY_MIGRATED_V2 = 'marvel_roadmap_migrated_v2_284';
   const ASSET_VERSION = 'v=20261218_5';
@@ -145,8 +148,12 @@
   const itemsById = new Map(items.map(item => [item.id, item]));
   const cardRefsById = new Map();
   let watchedSet = new Set();
+  let watchingSet = new Set();
   let skippedSet = new Set();
   let ratingsMap = {}; // { [id]: number }
+  let episodesMap = {}; // { [id]: episodeNumber }
+  let customRoadmaps = []; // [{ id, name, mode: 'custom'|'watch_order', itemIds: number[], createdAt }]
+  let activeCustomRoadmapId = null;
   let activeSection = 'Core Timeline';
   let activeStatus = 'all';
   let activeQuick = 'all';
@@ -190,7 +197,29 @@
     return matchTitle || matchYear || matchUniv || matchCat || matchDesc;
   }
 
+  function getActiveCustomRoadmap() {
+    if (!activeCustomRoadmapId) return null;
+    return customRoadmaps.find(r => r.id === activeCustomRoadmapId) || null;
+  }
+
   function getScopedItems(includeSearch = false) {
+    const customRm = getActiveCustomRoadmap();
+    if (customRm) {
+      let orderedIds = Array.isArray(customRm.itemIds) ? customRm.itemIds.slice() : [];
+      if (customRm.mode === 'watch_order') {
+        orderedIds.sort((a, b) => a - b);
+      }
+      return orderedIds
+        .map(id => itemsById.get(id))
+        .filter(item => {
+          if (!item) return false;
+          if (!matchesQuickFilter(item, activeQuick)) return false;
+          if (!matchesEraFilter(item, activeEra)) return false;
+          if (includeSearch && !matchesSearchQuery(item, searchQuery)) return false;
+          return true;
+        });
+    }
+
     return items.filter(item => {
       if (activeSection !== 'all' && item.category !== activeSection) return false;
       if (!matchesQuickFilter(item, activeQuick)) return false;
@@ -287,6 +316,47 @@
   const closeRatingBtn = document.getElementById('closeRatingBtn');
   const clearRatingModalBtn = document.getElementById('clearRatingModalBtn');
   let activeRatingItemId = null;
+
+  // Episode Progress Modal Elements
+  const episodeModal = document.getElementById('episodeModal');
+  const episodeModalPoster = document.getElementById('episodeModalPoster');
+  const episodeModalTitle = document.getElementById('episodeModalTitle');
+  const episodeModalSub = document.getElementById('episodeModalSub');
+  const episodeCurrentReadout = document.getElementById('episodeCurrentReadout');
+  const episodeModalGrid = document.getElementById('episodeModalGrid');
+  const closeEpisodeBtn = document.getElementById('closeEpisodeBtn');
+  const epPrevBtn = document.getElementById('epPrevBtn');
+  const epNextBtn = document.getElementById('epNextBtn');
+  const clearEpisodeModalBtn = document.getElementById('clearEpisodeModalBtn');
+  let activeEpisodeItemId = null;
+
+  // Custom Roadmaps Elements
+  const createRoadmapBtn = document.getElementById('createRoadmapBtn');
+  const customRoadmapChips = document.getElementById('customRoadmapChips');
+  const roadmapBuilderModal = document.getElementById('roadmapBuilderModal');
+  const roadmapBuilderKicker = document.getElementById('roadmapBuilderKicker');
+  const roadmapBuilderHeading = document.getElementById('roadmapBuilderHeading');
+  const closeRoadmapBuilderBtn = document.getElementById('closeRoadmapBuilderBtn');
+  const roadmapModeStep = document.getElementById('roadmapModeStep');
+  const roadmapEditorStep = document.getElementById('roadmapEditorStep');
+  const roadmapBuilderFooter = document.getElementById('roadmapBuilderFooter');
+  const pickCustomModeBtn = document.getElementById('pickCustomModeBtn');
+  const pickWatchOrderModeBtn = document.getElementById('pickWatchOrderModeBtn');
+  const roadmapNameInput = document.getElementById('roadmapNameInput');
+  const builderModeBadge = document.getElementById('builderModeBadge');
+  const builderCatalogCount = document.getElementById('builderCatalogCount');
+  const builderSearchInput = document.getElementById('builderSearchInput');
+  const builderSectionFilter = document.getElementById('builderSectionFilter');
+  const builderTypeFilter = document.getElementById('builderTypeFilter');
+  const builderCatalogList = document.getElementById('builderCatalogList');
+  const builderSelectedTitle = document.getElementById('builderSelectedTitle');
+  const builderSelectedTime = document.getElementById('builderSelectedTime');
+  const builderOrderNote = document.getElementById('builderOrderNote');
+  const builderSelectedList = document.getElementById('builderSelectedList');
+  const deleteRoadmapBtn = document.getElementById('deleteRoadmapBtn');
+  const builderBackOrCancelBtn = document.getElementById('builderBackOrCancelBtn');
+  const saveRoadmapBtn = document.getElementById('saveRoadmapBtn');
+  let builderState = { editingId: null, mode: 'custom', itemIds: [] };
   const exportProgressBtn = document.getElementById('exportProgressBtn');
   const importProgressBtn = document.getElementById('importProgressBtn');
   const importProgressFile = document.getElementById('importProgressFile');
@@ -345,7 +415,8 @@
   }
 
   function updateFilterSummaryUi() {
-    const parts = [activeSection === 'all' ? 'All Sections' : activeSection];
+    const activeCustom = getActiveCustomRoadmap();
+    const parts = [activeCustom ? activeCustom.name : (activeSection === 'all' ? 'All Sections' : activeSection)];
     if (activeQuick !== 'all') {
       const quickBtn = document.querySelector(`#quickFilters .chip-btn[data-quick="${activeQuick}"]`);
       parts.push(quickBtn ? quickBtn.textContent.trim() : activeQuick);
@@ -357,7 +428,7 @@
       const statusBtn = document.querySelector(`#statusFilters .chip-btn[data-status="${activeStatus}"]`);
       parts.push(statusBtn ? statusBtn.textContent.trim() : activeStatus);
     }
-    const isCustomized = activeSection !== 'Core Timeline' || activeQuick !== 'all' || activeEra !== 'all' || activeStatus !== 'all';
+    const isCustomized = Boolean(activeCustom) || activeSection !== 'Core Timeline' || activeQuick !== 'all' || activeEra !== 'all' || activeStatus !== 'all';
     if (filterSummaryPill) {
       filterSummaryPill.textContent = parts.join(' · ');
     }
@@ -372,6 +443,7 @@
   function init() {
     loadStorage();
     applyViewMode(activeViewMode);
+    renderCustomRoadmapChips();
     updateFilterSummaryUi();
     setupEventListeners();
     hydrateInitialTimeline();
@@ -401,6 +473,10 @@
       if (watched) {
         watchedSet = new Set(JSON.parse(watched));
       }
+      const watching = localStorage.getItem(STORAGE_KEY_WATCHING);
+      if (watching) {
+        watchingSet = new Set(JSON.parse(watching));
+      }
       const skipped = localStorage.getItem(STORAGE_KEY_SKIPPED);
       if (skipped) {
         skippedSet = new Set(JSON.parse(skipped));
@@ -408,6 +484,28 @@
       const ratings = localStorage.getItem(STORAGE_KEY_RATINGS);
       if (ratings) {
         ratingsMap = JSON.parse(ratings);
+      }
+      const episodes = localStorage.getItem(STORAGE_KEY_EPISODES);
+      if (episodes) {
+        const parsedEps = JSON.parse(episodes);
+        if (parsedEps && typeof parsedEps === 'object' && !Array.isArray(parsedEps)) {
+          episodesMap = parsedEps;
+        }
+      }
+      const savedRoadmaps = localStorage.getItem(STORAGE_KEY_CUSTOM_ROADMAPS);
+      if (savedRoadmaps) {
+        const parsedRm = JSON.parse(savedRoadmaps);
+        if (Array.isArray(parsedRm)) {
+          customRoadmaps = parsedRm
+            .filter(r => r && typeof r.id === 'string' && typeof r.name === 'string' && (r.mode === 'custom' || r.mode === 'watch_order') && Array.isArray(r.itemIds))
+            .map(r => ({
+              id: r.id,
+              name: r.name.trim().slice(0, 40),
+              mode: r.mode,
+              itemIds: [...new Set(r.itemIds.filter(id => Number.isInteger(id) && itemsById.has(id)))],
+              createdAt: r.createdAt || new Date().toISOString()
+            }));
+        }
       }
       const savedView = localStorage.getItem(STORAGE_KEY_VIEW_MODE);
       if (savedView === 'compact' || savedView === 'detailed') {
@@ -432,10 +530,10 @@
         localStorage.setItem(STORAGE_KEY_MIGRATED_V2, '1');
       }
 
-      // Sanitize: unreleased titles cannot be marked as watched
+      // Sanitize: unreleased titles cannot be marked as watched or watching
       let watchedCleaned = false;
       for (const id of [...watchedSet]) {
-        const item = items.find(it => it.id === id);
+        const item = itemsById.get(id);
         if (isTitleUnreleased(item)) {
           watchedSet.delete(id);
           watchedCleaned = true;
@@ -444,17 +542,42 @@
       if (watchedCleaned) {
         localStorage.setItem(STORAGE_KEY_WATCHED, JSON.stringify([...watchedSet]));
       }
-      // Sanitize: only watched and unskipped titles may have personal ratings
+      let watchingCleaned = false;
+      for (const id of [...watchingSet]) {
+        const item = itemsById.get(id);
+        if (isTitleUnreleased(item) || watchedSet.has(id) || skippedSet.has(id)) {
+          watchingSet.delete(id);
+          watchingCleaned = true;
+        }
+      }
+      if (watchingCleaned) {
+        localStorage.setItem(STORAGE_KEY_WATCHING, JSON.stringify([...watchingSet]));
+      }
+      // Sanitize: only watched, unskipped, non-watching titles may have personal ratings
       let ratingsCleaned = false;
       for (const idStr of Object.keys(ratingsMap)) {
         const idNum = parseInt(idStr, 10);
-        if (!watchedSet.has(idNum) || skippedSet.has(idNum)) {
+        if (!watchedSet.has(idNum) || skippedSet.has(idNum) || watchingSet.has(idNum)) {
           delete ratingsMap[idStr];
           ratingsCleaned = true;
         }
       }
       if (ratingsCleaned) {
         localStorage.setItem(STORAGE_KEY_RATINGS, JSON.stringify(ratingsMap));
+      }
+      // Sanitize: episode progress only kept while watching multi-episode series
+      let episodesCleaned = false;
+      for (const idStr of Object.keys(episodesMap)) {
+        const idNum = parseInt(idStr, 10);
+        const item = itemsById.get(idNum);
+        const epVal = Number(episodesMap[idStr]);
+        if (!item || item.type !== 'series' || (item.episodes || 1) <= 1 || !watchingSet.has(idNum) || !Number.isInteger(epVal) || epVal < 1 || epVal > item.episodes) {
+          delete episodesMap[idStr];
+          episodesCleaned = true;
+        }
+      }
+      if (episodesCleaned) {
+        localStorage.setItem(STORAGE_KEY_EPISODES, JSON.stringify(episodesMap));
       }
     } catch (e) {
       console.warn('Failed to load progress from localStorage:', e);
@@ -464,8 +587,11 @@
   function saveStorage() {
     try {
       localStorage.setItem(STORAGE_KEY_WATCHED, JSON.stringify([...watchedSet]));
+      localStorage.setItem(STORAGE_KEY_WATCHING, JSON.stringify([...watchingSet]));
       localStorage.setItem(STORAGE_KEY_SKIPPED, JSON.stringify([...skippedSet]));
       localStorage.setItem(STORAGE_KEY_RATINGS, JSON.stringify(ratingsMap));
+      localStorage.setItem(STORAGE_KEY_EPISODES, JSON.stringify(episodesMap));
+      localStorage.setItem(STORAGE_KEY_CUSTOM_ROADMAPS, JSON.stringify(customRoadmaps));
     } catch (e) {
       console.warn('Failed to save progress to localStorage:', e);
     }
@@ -477,8 +603,11 @@
       dataVersion: 2,
       exportedAt: new Date().toISOString(),
       watched: [...watchedSet],
+      watching: [...watchingSet],
       skipped: [...skippedSet],
-      ratings: ratingsMap
+      ratings: ratingsMap,
+      episodes: episodesMap,
+      customRoadmaps
     };
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
     const downloadUrl = URL.createObjectURL(blob);
@@ -512,8 +641,10 @@
       const knownIds = new Set(items.map(item => item.id));
       const validIds = values => new Set(values.filter(id => Number.isInteger(id) && knownIds.has(id)));
       const importedWatched = validIds(backup.watched);
+      const importedWatching = Array.isArray(backup.watching) ? validIds(backup.watching) : new Set();
       const importedSkipped = validIds(backup.skipped);
       const importedRatings = {};
+      const importedEpisodes = {};
 
       for (const [idString, value] of Object.entries(backup.ratings)) {
         const id = Number(idString);
@@ -522,12 +653,44 @@
         }
       }
 
-      const invalidWatchedIds = [...importedWatched].filter(id => isTitleUnreleased(items.find(item => item.id === id)));
+      const invalidWatchedIds = [...importedWatched].filter(id => isTitleUnreleased(itemsById.get(id)));
       invalidWatchedIds.forEach(id => importedWatched.delete(id));
       importedSkipped.forEach(id => importedWatched.delete(id));
+      for (const id of [...importedWatching]) {
+        if (isTitleUnreleased(itemsById.get(id)) || importedWatched.has(id) || importedSkipped.has(id)) {
+          importedWatching.delete(id);
+        }
+      }
       for (const idString of Object.keys(importedRatings)) {
         const id = Number(idString);
-        if (!importedWatched.has(id) || importedSkipped.has(id)) delete importedRatings[idString];
+        if (!importedWatched.has(id) || importedSkipped.has(id) || importedWatching.has(id)) delete importedRatings[idString];
+      }
+
+      if (backup.episodes && typeof backup.episodes === 'object' && !Array.isArray(backup.episodes)) {
+        for (const [idString, value] of Object.entries(backup.episodes)) {
+          const id = Number(idString);
+          const item = itemsById.get(id);
+          if (item && item.type === 'series' && (item.episodes || 1) > 1 && importedWatching.has(id) && Number.isInteger(value) && value >= 1 && value <= item.episodes) {
+            importedEpisodes[id] = value;
+          }
+        }
+      }
+
+      let importedRoadmaps = customRoadmaps;
+      if (Array.isArray(backup.customRoadmaps)) {
+        importedRoadmaps = backup.customRoadmaps
+          .filter(r => r && typeof r.id === 'string' && typeof r.name === 'string' && (r.mode === 'custom' || r.mode === 'watch_order') && Array.isArray(r.itemIds))
+          .map(r => {
+            const cleanIds = [...new Set(r.itemIds.filter(id => Number.isInteger(id) && knownIds.has(id)))];
+            if (r.mode === 'watch_order') cleanIds.sort((a, b) => a - b);
+            return {
+              id: r.id,
+              name: r.name.trim().slice(0, 40),
+              mode: r.mode,
+              itemIds: cleanIds,
+              createdAt: r.createdAt || new Date().toISOString()
+            };
+          });
       }
 
       if (!window.confirm('Importing this backup will replace the progress currently saved on this domain. Continue?')) {
@@ -535,10 +698,19 @@
       }
 
       watchedSet = importedWatched;
+      watchingSet = importedWatching;
       skippedSet = importedSkipped;
       ratingsMap = importedRatings;
+      episodesMap = importedEpisodes;
+      customRoadmaps = importedRoadmaps;
+      if (activeCustomRoadmapId && !customRoadmaps.some(r => r.id === activeCustomRoadmapId)) {
+        activeCustomRoadmapId = null;
+      }
       localStorage.setItem(STORAGE_KEY_MIGRATED_V2, '1');
       saveStorage();
+      renderCustomRoadmapChips();
+      updateFilterSummaryUi();
+      items.forEach(it => syncSingleCardState(it.id));
       renderTimeline();
       updateStats();
       updateContinueButton();
@@ -827,6 +999,46 @@
     `;
   }
 
+  function getEpisodeTrackerHtml(item, isWatching) {
+    if (!item || item.type !== 'series' || (item.episodes || 1) <= 1) return '';
+    const totalEps = item.episodes || 1;
+    const currentEp = episodesMap[item.id] || 1;
+    if (!isWatching) {
+      return `
+        <button type="button" class="episode-tracker-btn is-locked" data-id="${item.id}" aria-disabled="true" title="Mark as watching to track episodes">
+          <svg class="rating-lock-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span class="ep-tracker-value">Ep 1/${totalEps}</span>
+        </button>
+      `;
+    }
+    return `
+      <button type="button" class="episode-tracker-btn is-unlocked" data-id="${item.id}" aria-haspopup="dialog" title="Update episode progress (${currentEp} of ${totalEps})">
+        <svg class="ep-tracker-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <span class="ep-tracker-value">Ep ${currentEp}/${totalEps}</span>
+      </button>
+    `;
+  }
+
+  function updateSingleEpisodeTracker(id) {
+    const ref = cardRefsById.get(id);
+    const card = ref ? ref.li : document.getElementById(`title-card-${id}`);
+    if (!card) return;
+    const item = itemsById.get(id);
+    if (!item || item.type !== 'series' || (item.episodes || 1) <= 1) return;
+    const btn = card.querySelector('.episode-tracker-btn');
+    if (!btn) return;
+    const isWatching = watchingSet.has(id) && !watchedSet.has(id) && !skippedSet.has(id) && !isTitleUnreleased(item);
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = getEpisodeTrackerHtml(item, isWatching).trim();
+    const newBtn = tempDiv.firstElementChild;
+    if (newBtn) btn.replaceWith(newBtn);
+  }
+
   // -------------------------------------------------------------------------
   // In-Place Card Cache & Sync (Zero Rebuild on Filter/Toggle)
   // -------------------------------------------------------------------------
@@ -838,11 +1050,13 @@
     const item = itemsById.get(id);
     const isUnreleased = isTitleUnreleased(item);
     const isWatched = !isUnreleased && watchedSet.has(id) && !skippedSet.has(id);
+    const isWatching = !isUnreleased && watchingSet.has(id) && !watchedSet.has(id) && !skippedSet.has(id);
     const isSkipped = skippedSet.has(id);
     const userRating = ratingsMap[id] || null;
 
     card.classList.toggle('is-unreleased', isUnreleased);
     card.classList.toggle('is-watched', isWatched);
+    card.classList.toggle('is-watching', isWatching);
     card.classList.toggle('is-skipped', isSkipped);
 
     const btnWatched = ref ? ref.btnWatched : card.querySelector('.btn-watched');
@@ -869,6 +1083,30 @@
       }
     }
 
+    const btnWatching = ref ? ref.btnWatching : card.querySelector('.btn-watching');
+    if (btnWatching) {
+      if (isUnreleased) {
+        btnWatching.classList.remove('is-active');
+        btnWatching.classList.add('is-unreleased');
+        btnWatching.disabled = true;
+        btnWatching.setAttribute('aria-disabled', 'true');
+        btnWatching.title = `Releases on ${item.release_date} - cannot mark as watching yet`;
+        btnWatching.innerHTML = `${LOCK_ICON_SVG} Watching`;
+      } else {
+        btnWatching.classList.remove('is-unreleased');
+        btnWatching.disabled = false;
+        btnWatching.removeAttribute('aria-disabled');
+        btnWatching.title = isWatching ? 'Currently watching (click to clear)' : 'Mark as currently watching';
+        if (isWatching) {
+          btnWatching.classList.add('is-active');
+          btnWatching.textContent = '● Watching';
+        } else {
+          btnWatching.classList.remove('is-active');
+          btnWatching.textContent = 'Watching';
+        }
+      }
+    }
+
     const btnSkip = ref ? ref.btnSkip : card.querySelector('.btn-skip');
     if (btnSkip) {
       if (isSkipped) {
@@ -880,6 +1118,7 @@
       }
     }
 
+    updateSingleEpisodeTracker(id);
     updateSingleRatingWidget(id, isWatched, userRating);
   }
 
@@ -897,6 +1136,7 @@
         nodeSpan: card.querySelector('.timeline-node span'),
         indexSpan: card.querySelector('.card-index'),
         btnWatched: card.querySelector('.btn-watched'),
+        btnWatching: card.querySelector('.btn-watching'),
         btnSkip: card.querySelector('.btn-skip')
       });
       syncSingleCardState(id);
@@ -992,8 +1232,10 @@
               <span class="score-badge">★ ${item.rating}</span>
               <span class="score-sub">${item.rating_source || 'Score'}${item.rating_secondary ? ` · ${item.rating_secondary}` : ''}</span>
             </div>
-
-            ${ratingWidgetMarkup}
+            <div class="card-tracker-pills">
+              ${getEpisodeTrackerHtml(item, !isUnreleased && watchingSet.has(item.id) && !isWatched && !isSkipped)}
+              ${ratingWidgetMarkup}
+            </div>
           </div>
 
           ${getWatchProvidersHtml(item, isUnreleased)}
@@ -1001,6 +1243,9 @@
           <div class="card-actions">
             <button type="button" class="btn-card btn-watched ${isWatched ? 'is-active' : ''} ${isUnreleased ? 'is-unreleased' : ''}" data-id="${item.id}" ${isUnreleased ? `disabled aria-disabled="true" title="Releases on ${item.release_date} - cannot mark as watched yet"` : 'title="Toggle watched status"'}>
               ${isUnreleased ? `${LOCK_ICON_SVG} Unreleased` : (isWatched ? '✓ Watched' : 'Mark watched')}
+            </button>
+            <button type="button" class="btn-card btn-watching ${watchingSet.has(item.id) && !isWatched && !isSkipped && !isUnreleased ? 'is-active' : ''} ${isUnreleased ? 'is-unreleased' : ''}" data-id="${item.id}" ${isUnreleased ? `disabled aria-disabled="true" title="Releases on ${item.release_date} - cannot mark as watching yet"` : 'title="Mark as currently watching"'}>
+              ${isUnreleased ? `${LOCK_ICON_SVG} Watching` : (watchingSet.has(item.id) && !isWatched && !isSkipped ? '● Watching' : 'Watching')}
             </button>
             <button type="button" class="btn-card btn-skip ${isSkipped ? 'is-active' : ''}" data-id="${item.id}" title="Skip this title in watch time calculations">
               ${isSkipped ? 'Skipped' : 'Skip'}
@@ -1019,6 +1264,7 @@
       nodeSpan: li.querySelector('.timeline-node span'),
       indexSpan: li.querySelector('.card-index'),
       btnWatched: li.querySelector('.btn-watched'),
+      btnWatching: li.querySelector('.btn-watching'),
       btnSkip: li.querySelector('.btn-skip')
     };
     cardRefsById.set(item.id, ref);
@@ -1094,8 +1340,10 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
 
     const filteredItems = scopedBaseItems.filter(item => {
       const isWatched = watchedSet.has(item.id);
+      const isWatching = watchingSet.has(item.id) && !isWatched && !skippedSet.has(item.id);
       const isSkipped = skippedSet.has(item.id);
       if (activeStatus === 'remaining' && (isWatched || isSkipped)) return false;
+      if (activeStatus === 'watching' && !isWatching) return false;
       if (activeStatus === 'watched' && !isWatched) return false;
       if (activeStatus === 'skipped' && !isSkipped) return false;
       if (!matchesSearchQuery(item, searchQuery)) return false;
@@ -1250,11 +1498,32 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
         return;
       }
 
+      // 1b. Watching Button
+      const watchingBtn = e.target.closest('.btn-watching');
+      if (watchingBtn) {
+        const id = parseInt(watchingBtn.dataset.id, 10);
+        toggleWatching(id);
+        return;
+      }
+
       // 2. Skip Button
       const skipBtn = e.target.closest('.btn-skip');
       if (skipBtn) {
         const id = parseInt(skipBtn.dataset.id, 10);
         toggleSkip(id);
+        return;
+      }
+
+      // 2b. Episode Progress Tracker Button
+      const epBtn = e.target.closest('.episode-tracker-btn');
+      if (epBtn) {
+        e.stopPropagation();
+        const id = parseInt(epBtn.dataset.id, 10);
+        if (!watchingSet.has(id) || watchedSet.has(id) || skippedSet.has(id)) {
+          showToast('Mark as watching first to track episodes');
+          return;
+        }
+        openEpisodeModal(id);
         return;
       }
 
@@ -1273,7 +1542,7 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       if (ratingBtn) {
         e.stopPropagation();
         const id = parseInt(ratingBtn.dataset.id, 10);
-        if (!watchedSet.has(id) || skippedSet.has(id)) {
+        if (!watchedSet.has(id) || skippedSet.has(id) || watchingSet.has(id)) {
           showToast('Mark as watched first to rate');
           return;
         }
@@ -1310,11 +1579,150 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       sectionFiltersEl.addEventListener('click', (e) => {
         const btn = e.target.closest('.chip-btn');
         if (btn && btn.dataset.section) {
+          activeCustomRoadmapId = null;
+          renderCustomRoadmapChips();
           document.querySelectorAll('#sectionFilters .chip-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           activeSection = btn.dataset.section;
           updateUpcomingCountdownTarget();
           refreshScopedTimeline(true);
+        }
+      });
+    }
+
+    // Custom Roadmaps Toolbar Events
+    if (createRoadmapBtn) {
+      createRoadmapBtn.addEventListener('click', () => openRoadmapBuilder(null));
+    }
+    if (customRoadmapChips) {
+      customRoadmapChips.addEventListener('click', (e) => {
+        const editBtn = e.target.closest('.custom-rm-edit');
+        if (editBtn) {
+          e.stopPropagation();
+          openRoadmapBuilder(editBtn.dataset.roadmapId);
+          return;
+        }
+        const delBtn = e.target.closest('.custom-rm-delete');
+        if (delBtn) {
+          e.stopPropagation();
+          deleteCustomRoadmap(delBtn.dataset.roadmapId);
+          return;
+        }
+        const selectBtn = e.target.closest('.custom-rm-select');
+        if (selectBtn) {
+          const rid = selectBtn.dataset.roadmapId;
+          if (activeCustomRoadmapId === rid) {
+            activeCustomRoadmapId = null;
+            document.querySelectorAll('#sectionFilters .chip-btn').forEach(b => {
+              b.classList.toggle('active', b.dataset.section === activeSection);
+            });
+          } else {
+            activeCustomRoadmapId = rid;
+            document.querySelectorAll('#sectionFilters .chip-btn').forEach(b => b.classList.remove('active'));
+          }
+          renderCustomRoadmapChips();
+          refreshScopedTimeline(true);
+        }
+      });
+    }
+
+    // Episode Progress Modal Events
+    if (closeEpisodeBtn) closeEpisodeBtn.addEventListener('click', closeEpisodeModal);
+    if (episodeModal) {
+      episodeModal.addEventListener('click', (e) => {
+        if (e.target === episodeModal) closeEpisodeModal();
+      });
+    }
+    if (episodeModalGrid) {
+      episodeModalGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('.ep-num-btn');
+        if (!btn || !activeEpisodeItemId) return;
+        const ep = parseInt(btn.dataset.ep, 10);
+        if (ep) setEpisodeProgress(activeEpisodeItemId, ep);
+      });
+    }
+    if (epPrevBtn) {
+      epPrevBtn.addEventListener('click', () => {
+        if (!activeEpisodeItemId) return;
+        const cur = episodesMap[activeEpisodeItemId] || 1;
+        if (cur > 1) setEpisodeProgress(activeEpisodeItemId, cur - 1, false);
+      });
+    }
+    if (epNextBtn) {
+      epNextBtn.addEventListener('click', () => {
+        if (!activeEpisodeItemId) return;
+        const item = itemsById.get(activeEpisodeItemId);
+        if (!item) return;
+        const cur = episodesMap[activeEpisodeItemId] || 1;
+        const maxEp = item.episodes || 1;
+        if (cur < maxEp) setEpisodeProgress(activeEpisodeItemId, cur + 1, false);
+      });
+    }
+    if (clearEpisodeModalBtn) {
+      clearEpisodeModalBtn.addEventListener('click', () => {
+        if (!activeEpisodeItemId) return;
+        delete episodesMap[activeEpisodeItemId];
+        saveStorage();
+        updateSingleEpisodeTracker(activeEpisodeItemId);
+        renderEpisodeModalContent(activeEpisodeItemId);
+        showToast('Episode progress reset to Ep 1');
+      });
+    }
+
+    // Custom Roadmap Builder Modal Events
+    if (closeRoadmapBuilderBtn) closeRoadmapBuilderBtn.addEventListener('click', closeRoadmapBuilder);
+    if (roadmapBuilderModal) {
+      roadmapBuilderModal.addEventListener('click', (e) => {
+        if (e.target === roadmapBuilderModal) closeRoadmapBuilder();
+      });
+    }
+    if (pickCustomModeBtn) pickCustomModeBtn.addEventListener('click', () => enterRoadmapEditor('custom'));
+    if (pickWatchOrderModeBtn) pickWatchOrderModeBtn.addEventListener('click', () => enterRoadmapEditor('watch_order'));
+    if (builderSearchInput) builderSearchInput.addEventListener('input', renderBuilderCatalog);
+    if (builderSectionFilter) builderSectionFilter.addEventListener('change', renderBuilderCatalog);
+    if (builderTypeFilter) builderTypeFilter.addEventListener('change', renderBuilderCatalog);
+    if (builderCatalogList) {
+      builderCatalogList.addEventListener('click', (e) => {
+        const btn = e.target.closest('.builder-add-btn');
+        if (!btn) return;
+        const id = parseInt(btn.dataset.id, 10);
+        toggleBuilderItem(id);
+      });
+    }
+    if (builderSelectedList) {
+      builderSelectedList.addEventListener('click', (e) => {
+        const upBtn = e.target.closest('.builder-move-up');
+        if (upBtn) {
+          moveBuilderItem(parseInt(upBtn.dataset.id, 10), -1);
+          return;
+        }
+        const downBtn = e.target.closest('.builder-move-down');
+        if (downBtn) {
+          moveBuilderItem(parseInt(downBtn.dataset.id, 10), 1);
+          return;
+        }
+        const rmBtn = e.target.closest('.builder-remove-btn');
+        if (rmBtn) {
+          toggleBuilderItem(parseInt(rmBtn.dataset.id, 10));
+        }
+      });
+    }
+    if (builderBackOrCancelBtn) {
+      builderBackOrCancelBtn.addEventListener('click', () => {
+        if (!builderState.editingId && roadmapEditorStep && !roadmapEditorStep.hidden) {
+          showRoadmapModeStep();
+        } else {
+          closeRoadmapBuilder();
+        }
+      });
+    }
+    if (saveRoadmapBtn) saveRoadmapBtn.addEventListener('click', saveCustomRoadmap);
+    if (deleteRoadmapBtn) {
+      deleteRoadmapBtn.addEventListener('click', () => {
+        if (builderState.editingId) {
+          const rid = builderState.editingId;
+          closeRoadmapBuilder();
+          deleteCustomRoadmap(rid);
         }
       });
     }
@@ -1411,6 +1819,8 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       searchInput.value = '';
       searchQuery = '';
       clearSearchBtn.style.display = 'none';
+      activeCustomRoadmapId = null;
+      renderCustomRoadmapChips();
       activeSection = 'Core Timeline';
       activeStatus = 'all';
       activeQuick = 'all';
@@ -1533,6 +1943,8 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
         toggleEraDropdown(false);
         toggleFilterMenu(false);
         closeTrailer();
+        closeEpisodeModal();
+        closeRoadmapBuilder();
         closeAllRatingPopovers();
         return;
       }
@@ -1659,7 +2071,7 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
   }
 
   function setPersonalRating(id, rating) {
-    if (!watchedSet.has(id) || skippedSet.has(id)) {
+    if (!watchedSet.has(id) || skippedSet.has(id) || watchingSet.has(id)) {
       closeAllRatingPopovers();
       showToast('Mark as watched first to rate');
       return;
@@ -1687,7 +2099,7 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
 
     const item = items.find(it => it.id === id);
     const userRating = ratingsMap[id] || null;
-    const isWatched = watchedSet.has(id) && !skippedSet.has(id);
+    const isWatched = watchedSet.has(id) && !skippedSet.has(id) && !watchingSet.has(id);
     const title = item ? item.title : `Title #${id}`;
 
     const tempDiv = document.createElement('div');
@@ -1697,11 +2109,410 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
   }
 
   // -------------------------------------------------------------------------
+  // Episode Progress Modal Handlers
+  // -------------------------------------------------------------------------
+  function renderEpisodeModalContent(id) {
+    const item = itemsById.get(id);
+    if (!item) return;
+    const totalEps = item.episodes || 1;
+    const currentEp = episodesMap[id] || 1;
+    if (episodeCurrentReadout) {
+      episodeCurrentReadout.textContent = `Episode ${currentEp} of ${totalEps}`;
+    }
+    if (epPrevBtn) epPrevBtn.disabled = currentEp <= 1;
+    if (epNextBtn) epNextBtn.disabled = currentEp >= totalEps;
+    if (episodeModalGrid) {
+      let html = '';
+      for (let ep = 1; ep <= totalEps; ep++) {
+        const cls = ep === currentEp ? ' is-current' : (ep < currentEp ? ' is-past' : '');
+        html += `<button type="button" class="ep-num-btn${cls}" data-ep="${ep}" title="Episode ${ep}">Ep ${ep}</button>`;
+      }
+      episodeModalGrid.innerHTML = html;
+    }
+  }
+
+  function openEpisodeModal(id) {
+    if (!episodeModal) return;
+    const item = itemsById.get(id);
+    if (!item || item.type !== 'series' || (item.episodes || 1) <= 1) return;
+    lastActiveElement = document.activeElement;
+    activeEpisodeItemId = id;
+
+    if (episodeModalPoster) {
+      episodeModalPoster.src = `${item.poster_portrait}?${ASSET_VERSION}`;
+      episodeModalPoster.onerror = function () {
+        this.onerror = null;
+        this.src = `${item.poster_portrait_fallback || `poster/portrait/${item.id}.jpg`}?${ASSET_VERSION}`;
+      };
+      episodeModalPoster.alt = `${formatTitleWithYear(item)} poster`;
+    }
+    if (episodeModalTitle) episodeModalTitle.textContent = item.title;
+    if (episodeModalSub) episodeModalSub.textContent = `${item.release_date} · ${item.episodes} episodes`;
+    renderEpisodeModalContent(id);
+
+    episodeModal.classList.add('open');
+    episodeModal.setAttribute('aria-hidden', 'false');
+    setTimeout(() => {
+      const targetBtn = episodeModalGrid && (episodeModalGrid.querySelector('.ep-num-btn.is-current') || episodeModalGrid.querySelector('.ep-num-btn'));
+      if (targetBtn) targetBtn.focus();
+    }, 40);
+  }
+
+  function closeEpisodeModal() {
+    if (!episodeModal) return;
+    const wasOpen = episodeModal.classList.contains('open');
+    episodeModal.classList.remove('open');
+    episodeModal.setAttribute('aria-hidden', 'true');
+    activeEpisodeItemId = null;
+    if (wasOpen && lastActiveElement && typeof lastActiveElement.focus === 'function') {
+      lastActiveElement.focus();
+      lastActiveElement = null;
+    }
+  }
+
+  function setEpisodeProgress(id, epNum, closeAfter = true) {
+    const item = itemsById.get(id);
+    if (!item || !watchingSet.has(id)) return;
+    const clamped = Math.max(1, Math.min(item.episodes || 1, epNum));
+    episodesMap[id] = clamped;
+    saveStorage();
+    updateSingleEpisodeTracker(id);
+    renderEpisodeModalContent(id);
+    showToast(`Saved: ${item.title} - Ep ${clamped}/${item.episodes}`);
+    if (closeAfter) {
+      closeEpisodeModal();
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Custom Roadmaps Management & Builder Modal
+  // -------------------------------------------------------------------------
+  function escapeHtmlText(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function formatRuntimeSummary(itemIds) {
+    let mins = 0;
+    itemIds.forEach(id => {
+      const it = itemsById.get(id);
+      if (it) mins += (it.runtime_mins || 120);
+    });
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    return `${h}h ${String(m).padStart(2, '0')}m`;
+  }
+
+  function renderCustomRoadmapChips() {
+    if (!customRoadmapChips) return;
+    if (customRoadmaps.length === 0) {
+      customRoadmapChips.innerHTML = '';
+      return;
+    }
+    customRoadmapChips.innerHTML = customRoadmaps.map(rm => {
+      const isActive = activeCustomRoadmapId === rm.id;
+      const modeTag = rm.mode === 'watch_order' ? 'Order' : 'Custom';
+      const safeName = escapeHtmlText(rm.name);
+      return `
+        <div class="custom-rm-chip${isActive ? ' active' : ''}" data-roadmap-id="${escapeHtmlText(rm.id)}">
+          <button type="button" class="custom-rm-select" data-roadmap-id="${escapeHtmlText(rm.id)}" title="${safeName} (${modeTag} · ${rm.itemIds.length} titles)">
+            <span class="custom-rm-name">${safeName}</span>
+            <span class="custom-rm-count">${rm.itemIds.length}</span>
+          </button>
+          <button type="button" class="custom-rm-icon-btn custom-rm-edit" data-roadmap-id="${escapeHtmlText(rm.id)}" title="Edit ${safeName}" aria-label="Edit ${safeName}">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+          </button>
+          <button type="button" class="custom-rm-icon-btn custom-rm-delete" data-roadmap-id="${escapeHtmlText(rm.id)}" title="Delete ${safeName}" aria-label="Delete ${safeName}">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function showRoadmapModeStep() {
+    if (roadmapBuilderKicker) roadmapBuilderKicker.textContent = 'CUSTOM ROADMAPS';
+    if (roadmapBuilderHeading) roadmapBuilderHeading.textContent = 'Create Your Own Roadmap';
+    if (roadmapModeStep) roadmapModeStep.hidden = false;
+    if (roadmapEditorStep) roadmapEditorStep.hidden = true;
+    if (roadmapBuilderFooter) roadmapBuilderFooter.hidden = true;
+  }
+
+  function openRoadmapBuilder(editId) {
+    if (!roadmapBuilderModal) return;
+    lastActiveElement = document.activeElement;
+    if (builderSearchInput) builderSearchInput.value = '';
+    if (builderSectionFilter) builderSectionFilter.value = 'all';
+    if (builderTypeFilter) builderTypeFilter.value = 'all';
+
+    if (editId) {
+      const existing = customRoadmaps.find(r => r.id === editId);
+      if (!existing) return;
+      builderState = {
+        editingId: existing.id,
+        mode: existing.mode,
+        itemIds: existing.itemIds.slice()
+      };
+      if (roadmapNameInput) roadmapNameInput.value = existing.name;
+      enterRoadmapEditor(existing.mode, true);
+    } else {
+      builderState = { editingId: null, mode: 'custom', itemIds: [] };
+      if (roadmapNameInput) roadmapNameInput.value = '';
+      showRoadmapModeStep();
+    }
+
+    roadmapBuilderModal.classList.add('open');
+    roadmapBuilderModal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeRoadmapBuilder() {
+    if (!roadmapBuilderModal) return;
+    const wasOpen = roadmapBuilderModal.classList.contains('open');
+    roadmapBuilderModal.classList.remove('open');
+    roadmapBuilderModal.setAttribute('aria-hidden', 'true');
+    if (wasOpen && lastActiveElement && typeof lastActiveElement.focus === 'function') {
+      lastActiveElement.focus();
+      lastActiveElement = null;
+    }
+  }
+
+  function enterRoadmapEditor(mode, isEdit = false) {
+    builderState.mode = mode === 'watch_order' ? 'watch_order' : 'custom';
+    if (builderState.mode === 'watch_order') {
+      builderState.itemIds.sort((a, b) => a - b);
+    }
+    if (roadmapBuilderKicker) roadmapBuilderKicker.textContent = isEdit ? 'EDIT CUSTOM ROADMAP' : 'NEW CUSTOM ROADMAP';
+    if (roadmapBuilderHeading) {
+      roadmapBuilderHeading.textContent = isEdit ? 'Customize Roadmap' : (builderState.mode === 'watch_order' ? 'Watch Order Custom Roadmap' : 'Custom Roadmap');
+    }
+    if (builderModeBadge) {
+      builderModeBadge.textContent = builderState.mode === 'watch_order' ? 'Auto Watch Order' : 'Custom Order';
+      builderModeBadge.classList.toggle('is-watch-order', builderState.mode === 'watch_order');
+    }
+    if (builderOrderNote) {
+      builderOrderNote.textContent = builderState.mode === 'watch_order'
+        ? 'Auto-sorted in actual release/watch order.'
+        : 'Use arrow buttons to arrange your custom order.';
+    }
+    if (roadmapModeStep) roadmapModeStep.hidden = true;
+    if (roadmapEditorStep) roadmapEditorStep.hidden = false;
+    if (roadmapBuilderFooter) roadmapBuilderFooter.hidden = false;
+    if (deleteRoadmapBtn) deleteRoadmapBtn.hidden = !isEdit;
+    if (builderBackOrCancelBtn) builderBackOrCancelBtn.textContent = isEdit ? 'Cancel' : 'Back';
+
+    renderBuilderCatalog();
+    renderBuilderSelected();
+    setTimeout(() => {
+      if (roadmapNameInput) roadmapNameInput.focus();
+    }, 40);
+  }
+
+  function renderBuilderCatalog() {
+    if (!builderCatalogList) return;
+    const q = builderSearchInput ? builderSearchInput.value.trim() : '';
+    const sec = builderSectionFilter ? builderSectionFilter.value : 'all';
+    const type = builderTypeFilter ? builderTypeFilter.value : 'all';
+    const selectedSet = new Set(builderState.itemIds);
+
+    const matches = items.filter(it => {
+      if (sec !== 'all' && it.category !== sec) return false;
+      if (type !== 'all' && it.type !== type) return false;
+      if (!matchesSearchQuery(it, q)) return false;
+      return true;
+    });
+
+    if (builderCatalogCount) builderCatalogCount.textContent = `${matches.length}`;
+    if (matches.length === 0) {
+      builderCatalogList.innerHTML = '<div class="builder-empty">No matching titles.</div>';
+      return;
+    }
+
+    builderCatalogList.innerHTML = matches.map(it => {
+      const added = selectedSet.has(it.id);
+      const safeTitle = escapeHtmlText(it.title);
+      return `
+        <div class="builder-item-row${added ? ' is-added' : ''}">
+          <img class="builder-thumb" src="${it.poster_portrait}?${ASSET_VERSION}" alt="" width="28" height="40" loading="lazy" decoding="async" />
+          <div class="builder-item-info">
+            <span class="builder-item-title">${safeTitle}</span>
+            <span class="builder-item-meta">${it.year} · ${it.type === 'series' ? `${it.episodes || 1} eps` : it.watch_time} · ${escapeHtmlText(it.category)}</span>
+          </div>
+          <button type="button" class="builder-add-btn${added ? ' is-added' : ''}" data-id="${it.id}">
+            ${added ? '✓ Added' : '+ Add'}
+          </button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderBuilderSelected() {
+    if (!builderSelectedList) return;
+    if (builderState.mode === 'watch_order') {
+      builderState.itemIds.sort((a, b) => a - b);
+    }
+    if (builderSelectedTitle) {
+      builderSelectedTitle.textContent = `Selected Titles (${builderState.itemIds.length})`;
+    }
+    if (builderSelectedTime) {
+      builderSelectedTime.textContent = formatRuntimeSummary(builderState.itemIds);
+    }
+    if (builderState.itemIds.length === 0) {
+      builderSelectedList.innerHTML = '<div class="builder-empty">Add movies or series from the left to build your roadmap.</div>';
+      return;
+    }
+
+    builderSelectedList.innerHTML = builderState.itemIds.map((id, idx) => {
+      const it = itemsById.get(id);
+      if (!it) return '';
+      const safeTitle = escapeHtmlText(it.title);
+      const moveControls = builderState.mode === 'custom'
+        ? `
+            <button type="button" class="builder-ctrl-btn builder-move-up" data-id="${id}" title="Move up"${idx === 0 ? ' disabled' : ''}>↑</button>
+            <button type="button" class="builder-ctrl-btn builder-move-down" data-id="${id}" title="Move down"${idx === builderState.itemIds.length - 1 ? ' disabled' : ''}>↓</button>
+          `
+        : '';
+      return `
+        <div class="builder-item-row is-selected-row">
+          <span class="builder-order-num">${idx + 1}</span>
+          <div class="builder-item-info">
+            <span class="builder-item-title">${safeTitle}</span>
+            <span class="builder-item-meta">${it.year} · ${it.watch_time}</span>
+          </div>
+          <div class="builder-row-actions">
+            ${moveControls}
+            <button type="button" class="builder-ctrl-btn builder-remove-btn" data-id="${id}" title="Remove from roadmap">×</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function toggleBuilderItem(id) {
+    if (!itemsById.has(id)) return;
+    const idx = builderState.itemIds.indexOf(id);
+    if (idx >= 0) {
+      builderState.itemIds.splice(idx, 1);
+    } else {
+      builderState.itemIds.push(id);
+      if (builderState.mode === 'watch_order') {
+        builderState.itemIds.sort((a, b) => a - b);
+      }
+    }
+    renderBuilderCatalog();
+    renderBuilderSelected();
+  }
+
+  function moveBuilderItem(id, delta) {
+    if (builderState.mode !== 'custom') return;
+    const idx = builderState.itemIds.indexOf(id);
+    const nextIdx = idx + delta;
+    if (idx < 0 || nextIdx < 0 || nextIdx >= builderState.itemIds.length) return;
+    const temp = builderState.itemIds[idx];
+    builderState.itemIds[idx] = builderState.itemIds[nextIdx];
+    builderState.itemIds[nextIdx] = temp;
+    renderBuilderSelected();
+  }
+
+  function saveCustomRoadmap() {
+    const rawName = roadmapNameInput ? roadmapNameInput.value.trim() : '';
+    if (!rawName) {
+      showToast('Please enter a name for your roadmap');
+      if (roadmapNameInput) roadmapNameInput.focus();
+      return;
+    }
+    if (builderState.itemIds.length === 0) {
+      showToast('Add at least one movie or series first');
+      return;
+    }
+    const cleanName = rawName.slice(0, 40);
+    const orderedIds = builderState.mode === 'watch_order'
+      ? builderState.itemIds.slice().sort((a, b) => a - b)
+      : builderState.itemIds.slice();
+
+    if (builderState.editingId) {
+      const target = customRoadmaps.find(r => r.id === builderState.editingId);
+      if (target) {
+        target.name = cleanName;
+        target.mode = builderState.mode;
+        target.itemIds = orderedIds;
+        activeCustomRoadmapId = target.id;
+      }
+      showToast(`Updated "${cleanName}"`);
+    } else {
+      const newId = `rm_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      customRoadmaps.push({
+        id: newId,
+        name: cleanName,
+        mode: builderState.mode,
+        itemIds: orderedIds,
+        createdAt: new Date().toISOString()
+      });
+      activeCustomRoadmapId = newId;
+      document.querySelectorAll('#sectionFilters .chip-btn').forEach(b => b.classList.remove('active'));
+      showToast(`Created "${cleanName}"`);
+    }
+
+    saveStorage();
+    renderCustomRoadmapChips();
+    closeRoadmapBuilder();
+    refreshScopedTimeline(true);
+  }
+
+  function deleteCustomRoadmap(rmId) {
+    const target = customRoadmaps.find(r => r.id === rmId);
+    if (!target) return;
+    if (!window.confirm(`Delete custom roadmap "${target.name}"?`)) return;
+    customRoadmaps = customRoadmaps.filter(r => r.id !== rmId);
+    if (activeCustomRoadmapId === rmId) {
+      activeCustomRoadmapId = null;
+      document.querySelectorAll('#sectionFilters .chip-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.section === activeSection);
+      });
+    }
+    saveStorage();
+    renderCustomRoadmapChips();
+    refreshScopedTimeline(true);
+    showToast(`Deleted "${target.name}"`);
+  }
+
+  // -------------------------------------------------------------------------
   // State Toggle Handlers
   // -------------------------------------------------------------------------
+  function toggleWatching(id) {
+    closeAllRatingPopovers();
+    closeEpisodeModal();
+    const item = itemsById.get(id);
+    if (isTitleUnreleased(item)) {
+      showToast(`🔒 "${item.title}" releases on ${item.release_date} and cannot be marked as watching yet.`);
+      return;
+    }
+    if (watchingSet.has(id)) {
+      watchingSet.delete(id);
+      delete episodesMap[id];
+      showToast(`Removed #${id} from watching`);
+    } else {
+      watchingSet.add(id);
+      watchedSet.delete(id);
+      skippedSet.delete(id);
+      let toastMsg = `● Marked #${id} as watching`;
+      if (ratingsMap[id]) {
+        delete ratingsMap[id];
+        toastMsg = `● Marked #${id} as watching (rating removed)`;
+      }
+      showToast(toastMsg);
+    }
+    saveStorage();
+    updateStats();
+    updateContinueButton();
+    syncSingleCardState(id);
+    if (activeStatus !== 'all') {
+      renderTimeline();
+    }
+  }
+
   function toggleWatched(id) {
     closeAllRatingPopovers();
-    const item = items.find(it => it.id === id);
+    closeEpisodeModal();
+    const item = itemsById.get(id);
     if (isTitleUnreleased(item)) {
       showToast(`🔒 "${item.title}" releases on ${item.release_date} and cannot be marked watched yet.`);
       return;
@@ -1716,6 +2527,8 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
       showToast(toastMsg);
     } else {
       watchedSet.add(id);
+      watchingSet.delete(id);
+      delete episodesMap[id];
       skippedSet.delete(id); // cannot be both watched and skipped
       showToast(`✓ Marked #${id} as watched`);
     }
@@ -1730,12 +2543,15 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
 
   function toggleSkip(id) {
     closeAllRatingPopovers();
+    closeEpisodeModal();
     if (skippedSet.has(id)) {
       skippedSet.delete(id);
       showToast(`Removed skip on #${id}`);
     } else {
       skippedSet.add(id);
       watchedSet.delete(id);
+      watchingSet.delete(id);
+      delete episodesMap[id];
       let toastMsg = `Skipped #${id}`;
       if (ratingsMap[id]) {
         delete ratingsMap[id];
@@ -1827,12 +2643,16 @@ function getWatchProvidersHtml(item, isUnreleased = false) {
   // Reset Progress
   // -------------------------------------------------------------------------
   function handleResetProgress() {
-    if (confirm('Are you sure you want to reset all your watched, skipped, and rating progress? This cannot be undone.')) {
+    if (confirm('Are you sure you want to reset all your watched, watching, skipped, episode, and rating progress? Your custom roadmaps will be kept.')) {
       closeAllRatingPopovers();
+      closeEpisodeModal();
       watchedSet.clear();
+      watchingSet.clear();
       skippedSet.clear();
       ratingsMap = {};
+      episodesMap = {};
       saveStorage();
+      items.forEach(it => syncSingleCardState(it.id));
       updateStats();
       updateContinueButton();
       updateBottomButton();

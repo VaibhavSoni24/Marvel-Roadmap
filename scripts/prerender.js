@@ -72,10 +72,22 @@ function formatTitleWithYear(item) {
 }
 
 // 2. Generate Compact Card Rating Trigger HTML (shared modal picker avoids 3,000+ inline buttons)
-function getRatingWidgetHtml(itemId, title) {
-  return `
-                  <div class="user-rating-widget" data-id="${itemId}">
-                    <button type="button" class="user-rating-btn is-locked" data-id="${itemId}" aria-disabled="true" title="Mark as watched to rate">
+function getRatingWidgetHtml(item, title) {
+  const isSeriesMulti = item.type === 'series' && (item.episodes || 1) > 1;
+  const totalEps = item.episodes || 1;
+  const epHtml = isSeriesMulti
+    ? `
+                  <button type="button" class="episode-tracker-btn is-locked" data-id="${item.id}" aria-disabled="true" title="Mark as watching to track episodes">
+                    <svg class="rating-lock-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <span class="ep-tracker-value">Ep 1/${totalEps}</span>
+                  </button>`
+    : '';
+  return `${epHtml}
+                  <div class="user-rating-widget" data-id="${item.id}">
+                    <button type="button" class="user-rating-btn is-locked" data-id="${item.id}" aria-disabled="true" title="Mark as watched to rate">
                       <svg class="rating-lock-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                         <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
@@ -187,7 +199,7 @@ const cardsHtml = items.map((item, index) => {
                     </div>`;
   }
 
-  const ratingWidget = getRatingWidgetHtml(item.id, item.title.replace(/"/g, '&quot;'));
+  const ratingWidget = getRatingWidgetHtml(item, item.title.replace(/"/g, '&quot;'));
 
   return `        <li class="timeline-item ${sideClass}${isUnreleased ? ' is-unreleased' : ''}" id="title-card-${item.id}" data-id="${item.id}">
           <div class="timeline-node" aria-hidden="true">
@@ -225,7 +237,9 @@ const cardsHtml = items.map((item, index) => {
                   <span class="score-badge">★ ${item.rating}</span>
                   <span class="score-sub">${item.rating_source || 'Score'}${item.rating_secondary ? ` · ${item.rating_secondary}` : ''}</span>
                 </div>
+                <div class="card-tracker-pills">
 ${ratingWidget}
+                </div>
               </div>
 
 ${getWatchProvidersHtml(item, isUnreleased, isEager)}
@@ -233,6 +247,9 @@ ${getWatchProvidersHtml(item, isUnreleased, isEager)}
               <div class="card-actions">
                 <button type="button" class="btn-card btn-watched${isUnreleased ? ' is-unreleased' : ''}" data-id="${item.id}" ${isUnreleased ? `disabled aria-disabled="true" title="Releases on ${item.release_date} - cannot mark as watched yet"` : 'title="Toggle watched status"'}>
                   ${isUnreleased ? `${LOCK_ICON_SVG} Unreleased` : 'Mark watched'}
+                </button>
+                <button type="button" class="btn-card btn-watching${isUnreleased ? ' is-unreleased' : ''}" data-id="${item.id}" ${isUnreleased ? `disabled aria-disabled="true" title="Releases on ${item.release_date} - cannot mark as watching yet"` : 'title="Mark as currently watching"'}>
+                  ${isUnreleased ? `${LOCK_ICON_SVG} Watching` : 'Watching'}
                 </button>
                 <button type="button" class="btn-card btn-skip" data-id="${item.id}" title="Skip this title in watch time calculations">
                   Skip
@@ -428,9 +445,9 @@ html = html.replace(
 );
 
 // Style & Script cache busters
-html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=18');
+html = html.replace(/(?:style\/)?style\.css(\?v=\d+)?/, 'style/style.css?v=19');
 html = html.replace(/(?:data\/)?data\.js(\?v=\d+)?/, 'data/data.js?v=16');
-html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=23');
+html = html.replace(/(?:scripts\/)?app\.js(\?v=\d+)?/, 'scripts/app.js?v=24');
 
 // Structured data replacement
 const structuredDataJson = JSON.stringify(structuredData, null, 2);
