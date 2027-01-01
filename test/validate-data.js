@@ -166,11 +166,11 @@ check(indexHtml.includes('href="/assets/icon.svg?v=2"') && indexHtml.includes('h
 check(!indexHtml.includes("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23e50914'"), 'index.html must not contain legacy red M favicon');
 
 check(indexHtml.includes('<title>Marvel Multiverse Roadmap | MCU Watch Order &amp; Tracker</title>'), 'index.html missing targeted consistent SEO <title>');
-check(indexHtml.includes('href="style/style.css?v=21"'), 'index.html must use style/style.css?v=21');
+check(indexHtml.includes('href="style/style.css?v=22"'), 'index.html must use style/style.css?v=22');
 check(indexHtml.includes('src="data/data.js?v=17"'), 'index.html must use data/data.js?v=17');
-check(indexHtml.includes('src="scripts/app.js?v=26"'), 'index.html must use scripts/app.js?v=26');
+check(indexHtml.includes('src="scripts/app.js?v=27"'), 'index.html must use scripts/app.js?v=27');
 check(indexHtml.includes('id="deleteRoadmapModal"') && indexHtml.includes('id="lokiSmokeCanvas"'), 'index.html must include custom #deleteRoadmapModal and #lokiSmokeCanvas');
-check(fs.existsSync(path.resolve(__dirname, '../assets/loki-cursor.svg')) && fs.existsSync(path.resolve(__dirname, '../assets/loki-cursor-pointer.svg')), 'Custom Loki SVG cursor assets must exist');
+check(['loki-cursor.svg', 'loki-cursor-pointer.svg', 'loki-cursor-text.svg', 'loki-cursor-grab.svg', 'loki-cursor-grabbing.svg', 'loki-cursor-not-allowed.svg'].every(f => fs.existsSync(path.resolve(__dirname, '../assets', f))), 'All 6 custom Loki SVG cursor assets must exist');
 check(indexHtml.includes('id="episodeModal"') && indexHtml.includes('id="roadmapBuilderModal"') && indexHtml.includes('id="createRoadmapBtn"') && indexHtml.includes('id="customRoadmapDropdown"') && indexHtml.includes('id="organizeWatchOrderBtn"') && indexHtml.includes('id="builderSectionDropdown"') && indexHtml.includes('id="builderTypeDropdown"') && indexHtml.includes('class="btn-card btn-watching'), 'index.html must include Watching controls, Episode tracker modal, Custom Roadmap dropdown, Organize in Watch Order, and custom builder dropdowns');
 check(!indexHtml.includes('pickWatchOrderModeBtn') && !indexHtml.includes('roadmapModeStep'), 'index.html must not contain removed Watch Order mode picker');
 check(indexHtml.includes('data-status="watching"'), 'index.html must include Watching status filter chip');
@@ -492,7 +492,7 @@ if (fs.existsSync(supportPath)) {
   const supportUpdateDates = [...supportHtml.matchAll(/class="last-updated-date">([^<]+)</g)].map(match => match[1]);
   check(supportUpdateDates.length === 2, 'support.html must show Last Updated in both header and footer');
   check(supportUpdateDates.every(date => date === homepageUpdateDates[0]), 'support.html Last Updated dates must match the homepage');
-  check(supportHtml.includes('href="/style/style.css?v=21"'), 'support.html must use /style/style.css?v=21');
+  check(supportHtml.includes('href="/style/style.css?v=22"'), 'support.html must use /style/style.css?v=22');
   check(/303 Marvel screen productions/.test(supportHtml), 'support.html must reference 303 Marvel screen productions consistently in meta and copy');
   check(supportHtml.includes('"@type": "BreadcrumbList"') || supportHtml.includes('"@type":"BreadcrumbList"'), 'support.html missing BreadcrumbList JSON-LD');
 }
@@ -518,7 +518,7 @@ if (fs.existsSync(supportersPath)) {
   const supportersUpdateDates = [...supportersHtml.matchAll(/class="last-updated-date">([^<]+)</g)].map(match => match[1]);
   check(supportersUpdateDates.length === 2, 'supporters.html must show Last Updated in both header and footer');
   check(supportersUpdateDates.every(date => date === homepageUpdateDates[0]), 'supporters.html Last Updated dates must match the homepage');
-  check(supportersHtml.includes('href="/style/style.css?v=21"'), 'supporters.html must use /style/style.css?v=21');
+  check(supportersHtml.includes('href="/style/style.css?v=22"'), 'supporters.html must use /style/style.css?v=22');
   check(supportersHtml.includes('"@type": "BreadcrumbList"') || supportersHtml.includes('"@type":"BreadcrumbList"'), 'supporters.html missing BreadcrumbList JSON-LD');
 }
 
@@ -534,7 +534,7 @@ if (fs.existsSync(privacyPolicyPath)) {
   const privacyUpdateDates = [...privacyHtml.matchAll(/class="last-updated-date">([^<]+)</g)].map(match => match[1]);
   check(privacyUpdateDates.length === 2, 'privacy-policy.html must show Last Updated in both header and footer');
   check(privacyUpdateDates.every(date => date === homepageUpdateDates[0]), 'privacy-policy.html Last Updated dates must match the homepage');
-  check(privacyHtml.includes('href="/style/style.css?v=21"'), 'privacy-policy.html must use /style/style.css?v=21');
+  check(privacyHtml.includes('href="/style/style.css?v=22"'), 'privacy-policy.html must use /style/style.css?v=22');
   check(privacyHtml.includes('marvel_roadmap_watching_v1') && privacyHtml.includes('marvel_roadmap_episodes_v1') && privacyHtml.includes('marvel_roadmap_custom_roadmaps_v1'), 'privacy-policy.html must document watching, episodes, and custom roadmaps storage keys');
   check(privacyHtml.includes('marvel_roadmap_view_mode_v1'), 'privacy-policy.html must document marvel_roadmap_view_mode_v1 storage key');
   check(privacyHtml.includes('marvel_roadmap_migrated_v2_284'), 'privacy-policy.html must document marvel_roadmap_migrated_v2_284 storage key');

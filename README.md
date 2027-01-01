@@ -63,7 +63,7 @@
 - **🕒 Transparent Last Updated Stamp**: Header and footer pills display the exact dataset update date (`DD|MM|YYYY`).
 - **🎨 Dynamic Ambient Landscape Backdrop & Loki Yggdrasil Theme**:
   - Full-screen high-definition backdrop automatically transitions as you scroll or hover over movie cards.
-  - Dark cinematic vignette preserves high contrast and legibility, paired with custom dark Yggdrasil lime-green scrollbars, custom Loki-inspired SVG cursors (`assets/loki-cursor.svg`), and a lightweight idle-pausing green smoke cursor trail (automatically disabled on touch and reduced-motion devices).
+  - Dark cinematic vignette preserves high contrast and legibility, paired with custom dark Yggdrasil lime-green scrollbars, a full suite of 6 custom Loki-inspired SVG cursors (default, pointer, text, grab, grabbing, and locked/not-allowed), and an additive-blended volumetric green smoke cursor ribbon with drifting embers (auto-disabled on touch and reduced-motion devices).
 - **🖼️ High-Quality Compressed Posters**:
   - Every title includes local high-resolution portrait posters and landscape backdrops stored in `./poster/`.
   - Served in ultra-fast, compressed WebP format with JPEG fallbacks.
