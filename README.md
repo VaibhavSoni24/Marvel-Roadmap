@@ -35,7 +35,7 @@
 
 ## ✨ Features
 
-- **🎯 303-Title Marvel and Avengers Roadmap**: Browse the chronological release-order catalogue from *Captain America (1944)* through the confirmed 2027-2029 and TBA slate (*Spider-Man: Beyond the Spider-Verse*, *Avengers: Secret Wars*, *X-Men*, *Ghost Rider*, *Black Panther 3*, *Daredevil: Born Again S3*, *Zodiac*, *YFNSM S2-S4*, *X-Men '97 S3-S4*, *Marvel Zombies* specials, *Shang-Chi 2*, *Armor Wars*, and *Nova*), including live-action, animated, short-form, LEGO crossover, documentary, and archival titles.
+- **🎯 303-Title Marvel and Avengers Roadmap + Yggdrasil Tree View**: Browse the chronological release-order catalogue from *Captain America (1944)* through the confirmed 2027-2029 and TBA slate (*Spider-Man: Beyond the Spider-Verse*, *Avengers: Secret Wars*, *X-Men*, *Ghost Rider*, *Black Panther 3*, *Daredevil: Born Again S3*, *Zodiac*, *YFNSM S2-S4*, *X-Men '97 S3-S4*, *Marvel Zombies* specials, *Shang-Chi 2*, *Armor Wars*, and *Nova*), including live-action, animated, short-form, LEGO crossover, documentary, and archival titles. Switch anytime to the interactive top-to-bottom **[Yggdrasil Tree](/yggdrasil)** view with glowing SVG timeline branches, hover previews, full-detail modals, live `localStorage` progress sync, and a one-click **Essential Only** preset for casual *Secret Wars* catch-up!
 
 ### 🧭 Seven Primary Navigation Sections
 

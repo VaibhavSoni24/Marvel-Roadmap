@@ -134,16 +134,24 @@ jobs:
             echo "::error::Production HUD total count does not match Core Timeline (125)!"
             exit 1
           }
-          echo "$PROD_HTML" | grep -F 'href="style/style.css?v=24"' > /dev/null || {
-            echo "::error::Production homepage missing style.css?v=24!"
+          echo "$PROD_HTML" | grep -F 'href="style/style.css?v=25"' > /dev/null || {
+            echo "::error::Production homepage missing style.css?v=25!"
             exit 1
           }
           echo "$PROD_HTML" | grep -F 'src="data/data.js?v=17"' > /dev/null || {
             echo "::error::Production homepage missing data.js?v=17!"
             exit 1
           }
-          echo "$PROD_HTML" | grep -F 'src="scripts/app.js?v=28"' > /dev/null || {
-            echo "::error::Production homepage missing app.js?v=28!"
+          echo "$PROD_HTML" | grep -F 'src="scripts/app.js?v=29"' > /dev/null || {
+            echo "::error::Production homepage missing app.js?v=29!"
+            exit 1
+          }
+          echo "$PROD_HTML" | grep -F 'id="essentialOnlyBtn"' > /dev/null || {
+            echo "::error::Production homepage missing essentialOnlyBtn!"
+            exit 1
+          }
+          echo "$PROD_HTML" | grep -F 'href="/yggdrasil"' > /dev/null || {
+            echo "::error::Production homepage missing /yggdrasil link!"
             exit 1
           }
           echo "$PROD_HTML" | grep -F 'id="deleteRoadmapModal"' > /dev/null || {
@@ -300,8 +308,8 @@ jobs:
             echo "::error::Production /support missing script tag for /scripts/support.js!"
             exit 1
           }
-          echo "$SUPPORT_HTML" | grep -F 'href="/style/style.css?v=24"' > /dev/null || {
-            echo "::error::Production /support missing style.css?v=24!"
+          echo "$SUPPORT_HTML" | grep -F 'href="/style/style.css?v=25"' > /dev/null || {
+            echo "::error::Production /support missing style.css?v=25!"
             exit 1
           }
           echo "$SUPPORT_HTML" | grep -F "303 Marvel screen productions" > /dev/null || {
@@ -322,8 +330,8 @@ jobs:
             echo "::error::Production /supporters missing script tag for /scripts/supporters.js!"
             exit 1
           }
-          echo "$SUPPORTERS_HTML" | grep -F 'href="/style/style.css?v=24"' > /dev/null || {
-            echo "::error::Production /supporters missing style.css?v=24!"
+          echo "$SUPPORTERS_HTML" | grep -F 'href="/style/style.css?v=25"' > /dev/null || {
+            echo "::error::Production /supporters missing style.css?v=25!"
             exit 1
           }
 
@@ -348,8 +356,13 @@ jobs:
             echo "::error::Production /privacy-policy missing v2 migration key disclosure!"
             exit 1
           }
-          echo "$PRIVACY_HTML" | grep -F 'href="/style/style.css?v=24"' > /dev/null || {
-            echo "::error::Production /privacy-policy missing style.css?v=24!"
+          echo "$PRIVACY_HTML" | grep -F 'href="/style/style.css?v=25"' > /dev/null || {
+            echo "::error::Production /privacy-policy missing style.css?v=25!"
+            exit 1
+          }
+          YGG_HTML=$(curl -sSL --fail https://marvelroadmap.gravitontva.dev/yggdrasil)
+          echo "$YGG_HTML" | grep -F "YGGDRASIL MULTIVERSE TREE" > /dev/null || {
+            echo "::error::Production /yggdrasil missing heading!"
             exit 1
           }
 
@@ -397,6 +410,12 @@ jobs:
           REDIRECT_PRIVACY=$(curl -s -o /dev/null -w "%{http_code}" https://marvelroadmap.gravitontva.dev/privacy-policy.html)
           if [ "$REDIRECT_PRIVACY" -ne 308 ]; then
             echo "::error::/privacy-policy.html returned HTTP $REDIRECT_PRIVACY instead of 308 redirect!"
+            exit 1
+          fi
+
+          REDIRECT_YGG=$(curl -s -o /dev/null -w "%{http_code}" https://marvelroadmap.gravitontva.dev/yggdrasil.html)
+          if [ "$REDIRECT_YGG" -ne 308 ]; then
+            echo "::error::/yggdrasil.html returned HTTP $REDIRECT_YGG instead of 308 redirect!"
             exit 1
           fi
 
