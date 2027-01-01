@@ -5340,7 +5340,7 @@ body {
 @media (hover: hover) and (pointer: fine) {
   html,
   body {
-    cursor: url('/assets/loki-cursor.svg?v=2') 3 2, auto !important;
+    cursor: url('/assets/loki-cursor.svg?v=3') 4 2, auto !important;
   }
 
   a,
@@ -5369,7 +5369,7 @@ body {
   .filter-menu-toggle-btn,
   .faq-question,
   .floating-fab {
-    cursor: url('/assets/loki-cursor-pointer.svg?v=2') 4 2, pointer !important;
+    cursor: url('/assets/loki-cursor-pointer.svg?v=3') 9 2, pointer !important;
   }
 
   input[type="text"],
@@ -5378,17 +5378,17 @@ body {
   input[type="number"],
   textarea,
   [contenteditable="true"] {
-    cursor: url('/assets/loki-cursor-text.svg?v=2') 16 16, text !important;
+    cursor: url('/assets/loki-cursor-text.svg?v=3') 12 12, text !important;
   }
 
   .builder-item-row.is-selected-row[draggable="true"],
   .builder-drag-handle {
-    cursor: url('/assets/loki-cursor-grab.svg?v=2') 16 16, grab !important;
+    cursor: url('/assets/loki-cursor-grab.svg?v=3') 12 12, grab !important;
   }
 
   .builder-item-row.is-selected-row[draggable="true"]:active,
   .builder-item-row.is-dragging {
-    cursor: url('/assets/loki-cursor-grabbing.svg?v=2') 16 16, grabbing !important;
+    cursor: url('/assets/loki-cursor-grabbing.svg?v=3') 12 12, grabbing !important;
   }
 
   button:disabled,
@@ -5399,7 +5399,7 @@ body {
   .btn-watching.is-unreleased,
   .user-rating-btn.is-locked,
   .episode-tracker-btn.is-locked {
-    cursor: url('/assets/loki-cursor-not-allowed.svg?v=2') 16 16, not-allowed !important;
+    cursor: url('/assets/loki-cursor-not-allowed.svg?v=3') 12 12, not-allowed !important;
   }
 }
 
