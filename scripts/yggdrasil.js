@@ -322,6 +322,9 @@
 
   let scale = 0.32, panX = 0, panY = 0;
   let isPanning = false, dragStartX = 0, dragStartY = 0, panStartX = 0, panStartY = 0;
+  let transformRaf = null;
+  let interactTimer = null;
+  let lastZoomPct = -1;
 
   const yggViewport = document.getElementById('yggViewport');
   const yggWorld = document.getElementById('yggWorld');
@@ -386,9 +389,31 @@
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  function applyTransform() {
+  function flushTransform() {
+    transformRaf = null;
     yggWorld.style.transform = `translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-    yggZoomReadout.textContent = `${Math.round(scale * 100)}%`;
+    const pct = Math.round(scale * 100);
+    if (pct !== lastZoomPct) {
+      lastZoomPct = pct;
+      yggZoomReadout.textContent = `${pct}%`;
+    }
+  }
+
+  function applyTransform(immediate) {
+    if (immediate) {
+      if (transformRaf) { cancelAnimationFrame(transformRaf); transformRaf = null; }
+      flushTransform();
+      return;
+    }
+    if (!transformRaf) transformRaf = requestAnimationFrame(flushTransform);
+  }
+
+  function markInteracting() {
+    yggViewport.classList.add('is-interacting');
+    if (interactTimer) clearTimeout(interactTimer);
+    interactTimer = setTimeout(() => {
+      if (!isPanning) yggViewport.classList.remove('is-interacting');
+    }, 120);
   }
 
   function fitTree() {
@@ -400,7 +425,7 @@
     scale = Math.max(minScale, Math.min((vw - 20) / WORLD_W, usableH / WORLD_H, 0.72));
     panX = (vw - WORLD_W * scale) / 2;
     panY = padTop + (usableH - WORLD_H * scale) / 2;
-    applyTransform();
+    applyTransform(true);
   }
 
   function zoomAt(cx, cy, factor) {
@@ -410,7 +435,8 @@
     panX = cx - (cx - panX) * ratio;
     panY = cy - (cy - panY) * ratio;
     scale = next;
-    applyTransform();
+    markInteracting();
+    applyTransform(false);
   }
 
   function buildTree() {
@@ -451,7 +477,8 @@
       const poly = taperedSplinePolygon(sp.samples, rd.w0, rd.w1, 0.35, idx * 1.4);
       const stroke = splineStrokePath(sp.segs);
       barkPaths.push(`<path d="${poly}" fill="url(#rootBarkGrad)"/>`);
-      auraPaths.push(`<path d="${stroke}" stroke="#ca8a04" stroke-width="${(rd.w0 * 0.55).toFixed(1)}" opacity="0.16"/>`);
+      auraPaths.push(`<path d="${stroke}" stroke="#ca8a04" stroke-width="${(rd.w0 * 0.62).toFixed(1)}" opacity="0.09"/>`);
+      auraPaths.push(`<path d="${stroke}" stroke="#eab308" stroke-width="${(rd.w0 * 0.28).toFixed(1)}" opacity="0.16"/>`);
       veinPaths.push(`<path class="ygg-vein" data-univ="Legacy &amp; Archive Roots" d="${stroke}" stroke="url(#rootVeinGrad)" stroke-width="${(Math.max(2.2, 5.2 - idx * 0.25)).toFixed(1)}" opacity="0.72"/>`);
       sp.samples.forEach(s => { if (s.t >= 0.22 && s.t <= 0.94) rootSkel.push(s); });
 
@@ -498,7 +525,8 @@
       const sp = sampleSpline(bs.pts, 46);
       const st = splineStrokePath(sp.segs);
       barkPaths.push(`<path d="${taperedSplinePolygon(sp.samples, bs.w, 8, 0.25, idx * 2.1)}" fill="url(#barkGrad)" opacity="0.88"/>`);
-      auraPaths.push(`<path d="${st}" stroke="${bs.c}" stroke-width="${(bs.w * 0.6).toFixed(1)}" opacity="0.14"/>`);
+      auraPaths.push(`<path d="${st}" stroke="${bs.c}" stroke-width="${(bs.w * 0.68).toFixed(1)}" opacity="0.08"/>`);
+      auraPaths.push(`<path d="${st}" stroke="${bs.c}" stroke-width="${(bs.w * 0.3).toFixed(1)}" opacity="0.15"/>`);
       veinPaths.push(`<path d="${st}" stroke="${bs.c}" stroke-width="${bs.vw}" opacity="${idx === 4 ? 0.78 : 0.68}"/>`);
     });
 
@@ -518,7 +546,8 @@
       const primaryStroke = splineStrokePath(primarySp.segs);
 
       barkPaths.push(`<path d="${primaryPoly}" fill="url(#barkGrad)"/>`);
-      auraPaths.push(`<path d="${primaryStroke}" stroke="${cfg.color}" stroke-width="${(cfg.w0 * 0.72).toFixed(1)}" opacity="0.16"/>`);
+      auraPaths.push(`<path d="${primaryStroke}" stroke="${cfg.color}" stroke-width="${(cfg.w0 * 0.78).toFixed(1)}" opacity="0.09"/>`);
+      auraPaths.push(`<path d="${primaryStroke}" stroke="${cfg.color}" stroke-width="${(cfg.w0 * 0.32).toFixed(1)}" opacity="0.16"/>`);
       veinPaths.push(`<path class="ygg-vein" data-univ="${escapeHtml(univName)}" d="${primaryStroke}" stroke="${cfg.color}" stroke-width="${Math.max(2.6, cfg.w1 * 0.75).toFixed(1)}" opacity="0.82"/>`);
       primarySp.samples.forEach(s => { if (s.t >= 0.2 && s.t <= 0.98) skel.push(s); });
 
@@ -527,9 +556,11 @@
       if (cfg.mode === 'crown') {
         crownArms.forEach((arm, ai) => {
           const asp = sampleSpline(arm.pts, 28);
+          const ast = splineStrokePath(asp.segs);
           barkPaths.push(`<path d="${taperedSplinePolygon(asp.samples, arm.w0, arm.w1, 0.36, ai * 1.3)}" fill="url(#barkGrad)"/>`);
-          auraPaths.push(`<path d="${splineStrokePath(asp.segs)}" stroke="${cfg.color}" stroke-width="${(arm.w0 * 0.7).toFixed(1)}" opacity="0.15"/>`);
-          veinPaths.push(`<path class="ygg-vein" data-univ="${escapeHtml(univName)}" d="${splineStrokePath(asp.segs)}" stroke="${cfg.vein}" stroke-width="3.0" opacity="0.72"/>`);
+          auraPaths.push(`<path d="${ast}" stroke="${cfg.color}" stroke-width="${(arm.w0 * 0.78).toFixed(1)}" opacity="0.09"/>`);
+          auraPaths.push(`<path d="${ast}" stroke="${cfg.color}" stroke-width="${(arm.w0 * 0.34).toFixed(1)}" opacity="0.16"/>`);
+          veinPaths.push(`<path class="ygg-vein" data-univ="${escapeHtml(univName)}" d="${ast}" stroke="${cfg.vein}" stroke-width="3.0" opacity="0.72"/>`);
           asp.samples.forEach(s => { if (s.t >= 0.2 && s.t <= 0.98) skel.push(s); });
           allLimbsForSubs.push(asp);
         });
@@ -684,17 +715,6 @@
     const svg = [];
     svg.push(`
       <defs>
-        <filter id="yggGlow" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="6.5" result="b"/>
-          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-        <filter id="yggAuraBlur" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="16"/>
-        </filter>
-        <filter id="yggSoft" x="-35%" y="-35%" width="170%" height="170%">
-          <feGaussianBlur stdDeviation="3.5" result="b"/>
-          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
         <linearGradient id="trunkBarkGrad" x1="50%" y1="100%" x2="50%" y2="0%">
           <stop offset="0%" stop-color="#35260c"/>
           <stop offset="18%" stop-color="#14331f"/>
@@ -773,8 +793,8 @@
     svg.push('<circle cx="1800" cy="700" r="460" stroke="#bef264" stroke-opacity="0.05" stroke-width="1.4" stroke-dasharray="6 14"/>');
     svg.push('</g>');
 
-    // Layer 1: Wide Soft Bioluminescent Back-Aura Around Tree Limbs
-    svg.push(`<g class="ygg-aura" filter="url(#yggAuraBlur)" fill="none" stroke-linecap="round">${auraPaths.join('')}</g>`);
+    // Layer 1: GPU-Free Layered Bioluminescent Back-Aura (zero feGaussianBlur lag!)
+    svg.push(`<g class="ygg-aura" fill="none" stroke-linecap="round">${auraPaths.join('')}</g>`);
 
     // Layer 2: Delicate Layered Botanical Foliage Leaves
     svg.push(`<g class="ygg-foliage">${foliage.join('')}</g>`);
@@ -782,12 +802,12 @@
     // Layer 3: Sculpted Tapered Bark Polygons (Roots + Braided Trunk + Boughs + Sub-Branches)
     svg.push(`<g class="ygg-bark" stroke="#2c6f48" stroke-opacity="0.14" stroke-width="1" stroke-linejoin="round">${barkPaths.join('')}</g>`);
 
-    // Layer 4: Luminous Loki Timeline Energy Veins + Outer Curling Cosmic Tendrils
-    svg.push(`<g class="ygg-veins-layer" filter="url(#yggGlow)" fill="none" stroke-linecap="round">${veinPaths.join('')}${tendrilPaths.join('')}</g>`);
+    // Layer 4: Luminous Loki Timeline Energy Veins + Outer Curling Cosmic Tendrils (filter-free!)
+    svg.push(`<g class="ygg-veins-layer" fill="none" stroke-linecap="round">${veinPaths.join('')}${tendrilPaths.join('')}</g>`);
 
-    // Crown Apex Star Burst
-    svg.push('<circle class="ygg-apex-pulse" cx="1800" cy="235" r="105" fill="url(#apexStar)"/>');
-    svg.push('<path d="M 1800 194 L 1807 228 L 1842 235 L 1807 242 L 1800 276 L 1793 242 L 1758 235 L 1793 228 Z" fill="#fefce8" filter="url(#yggSoft)"/>');
+    // Crown Apex Star Burst (pure radial gradient - zero SVG filter overhead!)
+    svg.push('<circle class="ygg-apex-pulse" cx="1800" cy="235" r="115" fill="url(#apexStar)"/>');
+    svg.push('<path d="M 1800 194 L 1807 228 L 1842 235 L 1807 242 L 1800 276 L 1793 242 L 1758 235 L 1793 228 Z" fill="#fefce8"/>');
 
     // Layer 5: Short Curved Botanical Twigs Linking Each Medallion Straight to Its Branch!
     const twigs = [];
@@ -812,8 +832,8 @@
     });
     svg.push(`<g class="ygg-twigs-layer">${twigs.join('')}</g>`);
 
-    // Subtle rising cosmic firefly motes in foreground sky
-    svg.push('<g class="ygg-motes" filter="url(#yggSoft)">');
+    // Subtle rising cosmic firefly motes in foreground sky (filter-free!)
+    svg.push('<g class="ygg-motes">');
     for (let m = 0; m < 44; m++) {
       const mx = Math.round(380 + hash(m * 13 + 7) * 2840);
       const my = Math.round(280 + hash(m * 29 + 11) * 1950);
@@ -1041,16 +1061,19 @@
       isPanning = true;
       dragStartX = e.clientX; dragStartY = e.clientY;
       panStartX = panX; panStartY = panY;
-      yggViewport.classList.add('is-panning');
+      yggViewport.classList.add('is-panning', 'is-interacting');
       yggViewport.setPointerCapture(e.pointerId);
     });
     yggViewport.addEventListener('pointermove', e => {
       if (!isPanning) return;
       panX = panStartX + (e.clientX - dragStartX);
       panY = panStartY + (e.clientY - dragStartY);
-      applyTransform();
+      applyTransform(false);
     });
-    const endPan = () => { isPanning = false; yggViewport.classList.remove('is-panning'); };
+    const endPan = () => {
+      isPanning = false;
+      yggViewport.classList.remove('is-panning', 'is-interacting');
+    };
     yggViewport.addEventListener('pointerup', endPan);
     yggViewport.addEventListener('pointercancel', endPan);
 

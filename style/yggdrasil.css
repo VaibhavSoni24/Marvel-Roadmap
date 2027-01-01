@@ -39,23 +39,20 @@ html, body {
 
 .ygg-glow-crown {
   position: absolute;
-  width: 980px; height: 520px; top: -150px; left: 50%; transform: translateX(-50%);
-  background: radial-gradient(circle, rgba(163, 230, 53, 0.24) 0%, rgba(16, 185, 129, 0.08) 55%, transparent 100%);
-  filter: blur(90px);
+  width: 1180px; height: 680px; top: -210px; left: 50%; transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(163, 230, 53, 0.22) 0%, rgba(16, 185, 129, 0.08) 42%, transparent 72%);
 }
 
 .ygg-glow-core {
   position: absolute;
-  width: 780px; height: 680px; top: 34%; left: 50%; transform: translateX(-50%);
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, transparent 72%);
-  filter: blur(110px);
+  width: 980px; height: 860px; top: 24%; left: 50%; transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.14) 0%, transparent 68%);
 }
 
 .ygg-glow-roots {
   position: absolute;
-  width: 1080px; height: 340px; bottom: -140px; left: 50%; transform: translateX(-50%);
-  background: radial-gradient(circle, rgba(202, 138, 4, 0.18) 0%, rgba(6, 78, 59, 0.14) 55%, transparent 100%);
-  filter: blur(100px);
+  width: 1320px; height: 500px; bottom: -210px; left: 50%; transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(202, 138, 4, 0.18) 0%, rgba(6, 78, 59, 0.12) 45%, transparent 74%);
 }
 
 .ygg-vignette {
@@ -79,6 +76,9 @@ html, body {
   width: 3600px;
   height: 2480px;
   transform-origin: 0 0;
+  will-change: transform;
+  contain: layout style size;
+  backface-visibility: hidden;
 }
 
 .ygg-tree-svg {
@@ -90,8 +90,13 @@ html, body {
   z-index: 2;
 }
 
-.ygg-leaves-layer { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
-.ygg-labels-layer { position: absolute; inset: 0; pointer-events: none; z-index: 25; }
+.ygg-leaves-layer { position: absolute; inset: 0; pointer-events: none; z-index: 10; contain: layout style; }
+.ygg-labels-layer { position: absolute; inset: 0; pointer-events: none; z-index: 25; contain: layout style; }
+
+/* Pause hover hit-testing & pulse animation while actively panning/zooming */
+.ygg-viewport.is-interacting .ygg-leaves-layer,
+.ygg-viewport.is-interacting .ygg-leaf { pointer-events: none; }
+.ygg-viewport.is-interacting .ygg-apex-pulse { animation-play-state: paused; }
 
 /* Subtle Living World Tree Glow */
 @keyframes yggApexPulse {
@@ -118,10 +123,9 @@ html, body {
   gap: 9px;
   padding: 8px 19px;
   border-radius: 999px;
-  background: rgba(3, 12, 8, 0.9);
+  background: rgba(3, 12, 8, 0.94);
   border: 1.5px solid color-mix(in srgb, var(--bc, #a3e635) 58%, rgba(254, 240, 138, 0.35));
-  box-shadow: 0 0 22px color-mix(in srgb, var(--bc, #a3e635) 24%, transparent), 0 8px 20px rgba(0, 0, 0, 0.84);
-  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.78);
   color: #f4fbf0;
   font-family: var(--font-brand);
   font-size: 1.88rem;
@@ -163,16 +167,13 @@ html, body {
   padding: 2.2px;
   border-radius: 50%;
   border: 2px solid color-mix(in srgb, var(--bc) 82%, #f5e6a8);
-  background: radial-gradient(circle at 30% 25%, #163022, #030b07);
-  box-shadow:
-    inset 0 0 0 1px rgba(254, 249, 195, 0.22),
-    0 0 13px color-mix(in srgb, var(--bc) 42%, transparent),
-    0 5px 13px rgba(0, 0, 0, 0.82);
+  background: #0a1f15;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.72);
   pointer-events: auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.2s ease, filter 0.2s ease;
+  transition: transform 0.14s ease, opacity 0.18s ease;
 }
 
 .ygg-leaf:hover {
@@ -321,22 +322,35 @@ html, body {
 }
 .ygg-search-box button { background: none; border: none; color: var(--ygg-muted); font-size: 1rem; line-height: 1; }
 
-.ygg-ess-toggle {
-  display: inline-flex; align-items: center; gap: 7px; background: none; border: none;
-  color: #e7e5d6; font-family: inherit; font-size: 0.75rem; font-weight: 700; white-space: nowrap; padding: 2px 4px;
+.essential-preset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.08);
+  border: 1px solid rgba(250, 204, 21, 0.3);
+  color: #fde68a;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.16s ease;
 }
-.ygg-toggle-track {
-  position: relative; width: 30px; height: 17px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.18);
-  transition: background 0.18s ease, border-color 0.18s ease;
+
+.essential-preset-btn:hover {
+  background: rgba(250, 204, 21, 0.16);
+  border-color: rgba(250, 204, 21, 0.55);
+  color: #fef9c3;
+  transform: translateY(-1px);
 }
-.ygg-toggle-knob {
-  position: absolute; top: 2px; left: 2px; width: 11px; height: 11px; border-radius: 50%;
-  background: #d6d3c4; transition: transform 0.18s ease, background 0.18s ease;
+
+.essential-preset-btn.active {
+  background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+  border-color: #fef08a;
+  color: #1c1917;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.38);
 }
-.ygg-ess-toggle.active { color: #fef08a; }
-.ygg-ess-toggle.active .ygg-toggle-track { background: rgba(234, 179, 8, 0.35); border-color: #facc15; }
-.ygg-ess-toggle.active .ygg-toggle-knob { transform: translateX(13px); background: #fef08a; box-shadow: 0 0 8px #facc15; }
 
 .ygg-universe-dd { position: relative; }
 .ygg-dd-btn {
@@ -451,7 +465,7 @@ html, body {
   html, body { cursor: url('/assets/loki-cursor.svg?v=3') 4 2, auto !important; }
   .ygg-viewport { cursor: url('/assets/loki-cursor-grab.svg?v=3') 12 12, grab !important; }
   .ygg-viewport.is-panning, .ygg-viewport.is-panning * { cursor: url('/assets/loki-cursor-grabbing.svg?v=3') 12 12, grabbing !important; }
-  a, button, .ygg-leaf, .ygg-dd-btn, .ygg-dd-opt, .ygg-st-chip, .ygg-ess-toggle, .ygg-act-btn, .ygg-zbtn, .ygg-modal-close { cursor: url('/assets/loki-cursor-pointer.svg?v=3') 9 2, pointer !important; }
+  a, button, .ygg-leaf, .ygg-dd-btn, .ygg-dd-opt, .ygg-st-chip, .essential-preset-btn, .ygg-act-btn, .ygg-zbtn, .ygg-modal-close { cursor: url('/assets/loki-cursor-pointer.svg?v=3') 9 2, pointer !important; }
   input[type="text"] { cursor: url('/assets/loki-cursor-text.svg?v=3') 12 12, text !important; }
   button:disabled { cursor: url('/assets/loki-cursor-not-allowed.svg?v=3') 12 12, not-allowed !important; }
 }
