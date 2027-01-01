@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yggdrasil Multiverse Tree (All 303 Titles) | Marvel Multiverse Roadmap</title>
   <meta name="description"
-    content="Explore an interactive Loki-inspired Yggdrasil World Tree mapping all 303 Marvel screen productions across 12 real Marvel universe branches, from Legacy Roots to Earth-616." />
+    content="Explore a pure-vector interactive Loki-inspired Yggdrasil World Tree mapping all 303 Marvel screen productions across 12 real Marvel universe branches, from Legacy Roots to Earth-616." />
   <meta name="keywords"
     content="Yggdrasil tree Marvel, interactive Marvel timeline tree, Loki world tree, Marvel universes, Marvel Multiverse Roadmap" />
   <meta name="author" content="Vaibhav Soni" />
@@ -18,7 +18,7 @@
   <meta property="og:url" content="https://marvelroadmap.gravitontva.dev/yggdrasil" />
   <meta property="og:title" content="Yggdrasil Multiverse Tree (All 303 Titles) | Marvel Multiverse Roadmap" />
   <meta property="og:description"
-    content="Drag, pan, and zoom a breathtaking Loki-inspired Yggdrasil World Tree featuring all 303 Marvel titles organized by actual Marvel universes." />
+    content="Drag, pan, and zoom a pure-code botanical Yggdrasil World Tree featuring all 303 Marvel titles organized by actual Marvel universes." />
   <meta property="og:image" content="https://marvelroadmap.gravitontva.dev/og-image.jpg?v=20261218_2" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
@@ -40,7 +40,7 @@
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="/style/yggdrasil.css?v=6" />
+  <link rel="stylesheet" href="/style/yggdrasil.css?v=9" />
 
   <script type="application/ld+json">
   {
@@ -51,7 +51,7 @@
         "@id": "https://marvelroadmap.gravitontva.dev/yggdrasil#webpage",
         "url": "https://marvelroadmap.gravitontva.dev/yggdrasil",
         "name": "Yggdrasil Multiverse Tree (All 303 Titles) | Marvel Multiverse Roadmap",
-        "description": "Interactive pan-and-zoom Loki Yggdrasil World Tree mapping all 303 Marvel screen productions across 12 Marvel universe branches.",
+        "description": "Interactive pan-and-zoom procedural vector Yggdrasil World Tree mapping all 303 Marvel screen productions across 12 Marvel universe branches.",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://marvelroadmap.gravitontva.dev/#website",
@@ -65,24 +65,24 @@
 </head>
 
 <body>
-  <!-- Deep Obsidian Cosmic Space -->
-  <div class="ygg-bg" aria-hidden="true"></div>
+  <!-- Deep Obsidian-Emerald Cosmic End-of-Time Backdrop -->
+  <div class="ygg-bg" aria-hidden="true">
+    <div class="ygg-glow-crown"></div>
+    <div class="ygg-glow-core"></div>
+    <div class="ygg-glow-roots"></div>
+    <div class="ygg-vignette"></div>
+  </div>
 
-  <!-- Full-Screen Interactive Pan & Zoom World Tree -->
+  <!-- Full-Screen Interactive Pan & Zoom Procedural Vector World Tree -->
   <div class="ygg-viewport" id="yggViewport" aria-label="Interactive Yggdrasil World Tree. Drag to pan and scroll to zoom.">
     <div class="ygg-world" id="yggWorld">
-      <!-- Handcrafted Organic Yggdrasil Botanical Painting -->
-      <img class="ygg-tree-art" src="/assets/yggdrasil-tree-base.webp?v=1" alt="" width="3840" height="2160" draggable="false" />
-      <!-- Delicate Bioluminescent Energy Filaments & Leaf Twigs -->
-      <svg class="ygg-tree-svg" id="yggTreeSvg" viewBox="0 0 3840 2160" width="3840" height="2160" aria-hidden="true"></svg>
-      <!-- 303 High-DPI Poster Medallion Leaves -->
+      <svg class="ygg-tree-svg" id="yggTreeSvg" viewBox="0 0 3600 2480" width="3600" height="2480" aria-hidden="true"></svg>
       <div class="ygg-leaves-layer" id="yggLeavesLayer"></div>
-      <!-- Minimal Universe Branch Labels -->
       <div class="ygg-labels-layer" id="yggLabelsLayer"></div>
     </div>
   </div>
 
-  <!-- Ultra-Clean Luxury Floating Header (No title capsule, no right-side stats pill) -->
+  <!-- Ultra-Clean Minimal Luxury Header (No title capsule, no right-side stats pill) -->
   <header class="ygg-hud-top">
     <a href="/" class="ygg-back-btn" title="Back to Marvel Multiverse Roadmap">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -139,15 +139,13 @@
     <div class="ygg-header-spacer" aria-hidden="true"></div>
   </header>
 
-  <!-- Whispered Bottom-Left Navigation Hint -->
   <div class="ygg-hint-text" aria-hidden="true">
     Drag to pan &middot; Scroll to zoom &middot; Click a leaf
   </div>
 
-  <!-- Minimal Bottom-Right Zoom Pill -->
   <div class="ygg-zoom-pill" aria-label="Zoom controls">
     <button type="button" class="ygg-zbtn" id="yggZoomOut" title="Zoom out">&minus;</button>
-    <span class="ygg-zreadout" id="yggZoomReadout">35%</span>
+    <span class="ygg-zreadout" id="yggZoomReadout">32%</span>
     <button type="button" class="ygg-zbtn" id="yggZoomIn" title="Zoom in">+</button>
     <button type="button" class="ygg-zbtn ygg-zfit" id="yggZoomFit" title="Fit full tree to viewport">Fit</button>
   </div>
@@ -191,11 +189,10 @@
     </div>
   </div>
 
-  <!-- Volumetric Green Loki Smoke Cursor Trail -->
   <canvas id="lokiSmokeCanvas" class="loki-smoke-canvas" aria-hidden="true"></canvas>
 
   <script src="/data/data.js?v=17"></script>
-  <script src="/scripts/yggdrasil.js?v=6"></script>
+  <script src="/scripts/yggdrasil.js?v=10"></script>
 </body>
 
 </html>

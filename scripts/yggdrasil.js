@@ -1,9 +1,11 @@
 (function () {
   'use strict';
 
-  const WORLD_W = 3840;
-  const WORLD_H = 2160;
-  const MIN_DIST = 68; // 58px leaves => guaranteed >= 10px crisp breathing gap everywhere!
+  const WORLD_W = 3600;
+  const WORLD_H = 2480;
+  const CX = 1800;
+  const LEAF_SIZE = 54;
+  const MIN_DIST = 64; // 54px circular medallions => >= 10px guaranteed crisp spacing
 
   const STORAGE_KEY_WATCHED = 'marvel_roadmap_watched_v1';
   const STORAGE_KEY_WATCHING = 'marvel_roadmap_watching_v1';
@@ -17,20 +19,113 @@
     264, 265, 266, 268, 274, 277, 279, 282, 284, 288, 290
   ]);
 
-  // 12 REAL Marvel Universe Branches mapped onto the exact painted boughs of yggdrasil-tree-base.webp
+  // 12 REAL Marvel Universe Limbs - grown purely with organic Catmull-Rom botanical splines.
+  // Left flank: 111 titles | Center crown: 61 titles | Right flank: 94 titles | Roots: 37 titles
   const UNIVERSES = {
-    'Earth-616 · MCU':          { color: '#bef264', anchor: [1920, 880],  label: 'Earth-616 · MCU',          labelPos: [1920, 118],  zone: [1430, 220, 2410, 790] },
-    'Animated Multiverse':      { color: '#84cc16', anchor: [1460, 760],  label: 'Animated Multiverse',      labelPos: [1085, 215],  zone: [895, 290, 1345, 675] },
-    'Multiverse Variants':      { color: '#fde047', anchor: [2360, 760],  label: 'Multiverse Variants',      labelPos: [2720, 245],  zone: [2505, 325, 2935, 610] },
-    'Earth-10005 · X-Men':      { color: '#34d399', anchor: [1100, 920],  label: 'Earth-10005 · X-Men',      labelPos: [545, 420],   zone: [285, 495, 815, 835] },
-    'Sony & Spider-Man':        { color: '#2dd4bf', anchor: [2710, 880],  label: 'Sony & Spider-Man',        labelPos: [3245, 420],  zone: [2985, 495, 3535, 800] },
-    'Classic & 90s Animation':  { color: '#10b981', anchor: [1140, 1120], label: 'Classic & 90s Animation',  labelPos: [470, 895],   zone: [190, 955, 895, 1195] },
-    'Marvel TV & Defenders':    { color: '#a3e635', anchor: [2620, 1140], label: 'Marvel TV & Defenders',    labelPos: [3170, 890],  zone: [2820, 955, 3600, 1250] },
-    'One-Shots & Specials':     { color: '#d9f99d', anchor: [1480, 1160], label: 'One-Shots & Specials',     labelPos: [1295, 818],  zone: [975, 895, 1615, 1315] },
-    'LEGO & Crossovers':        { color: '#5eead4', anchor: [2320, 1080], label: 'LEGO & Crossovers',        labelPos: [2615, 655],  zone: [2240, 745, 2750, 1010] },
-    'Modern Animation & Anime': { color: '#22c55e', anchor: [1280, 1400], label: 'Modern Animation & Anime', labelPos: [620, 1600],  zone: [200, 1265, 1320, 1545] },
-    'Documentaries & Extras':   { color: '#65a30d', anchor: [2480, 1370], label: 'Documentaries & Extras',   labelPos: [3155, 1535], zone: [2430, 1315, 3440, 1495] },
-    'Legacy & Archive Roots':   { color: '#eab308', anchor: [1920, 1680], label: 'Legacy & Archive Roots',   labelPos: [1920, 2085], zone: [420, 1705, 3420, 2020] }
+    'Earth-616 · MCU': {
+      color: '#bef264', vein: '#ecfccb', w0: 54, w1: 6, label: 'Earth-616 · MCU',
+      mode: 'crown', side: 0,
+      pts: [[1800, 1290], [1786, 1010], [1814, 720], [1794, 460], [1800, 245]],
+      labelAnchor: [1800, 138],
+      labelDir: [0, -1]
+    },
+    'Animated Multiverse': {
+      color: '#84cc16', vein: '#d9f99d', w0: 36, w1: 5, label: 'Animated Multiverse',
+      mode: 'bough', side: -1,
+      pts: [[1796, 1180], [1660, 955], [1485, 730], [1265, 535], [1035, 425]],
+      labelAnchor: [770, 345],
+      labelDir: [-1, -0.35],
+      subAngleBias: -0.22,
+      spread: 118
+    },
+    'Multiverse Variants': {
+      color: '#fde047', vein: '#fef9c3', w0: 30, w1: 4.5, label: 'Multiverse Variants',
+      mode: 'bough', side: 1,
+      pts: [[1804, 1180], [1945, 955], [2125, 730], [2340, 540], [2560, 435]],
+      labelAnchor: [2820, 355],
+      labelDir: [1, -0.35],
+      subAngleBias: 0.22,
+      spread: 98
+    },
+    'Earth-10005 · X-Men': {
+      color: '#34d399', vein: '#a7f3d0', w0: 40, w1: 5, label: 'Earth-10005 · X-Men',
+      mode: 'bough', side: -1,
+      pts: [[1792, 1280], [1545, 1135], [1240, 945], [885, 770], [585, 675]],
+      labelAnchor: [345, 595],
+      labelDir: [-1, -0.25],
+      subAngleBias: -0.18,
+      spread: 120
+    },
+    'Sony & Spider-Man': {
+      color: '#2dd4bf', vein: '#99f6e4', w0: 34, w1: 4.5, label: 'Sony & Spider-Man',
+      mode: 'bough', side: 1,
+      pts: [[1808, 1280], [2060, 1130], [2360, 945], [2715, 775], [3010, 680]],
+      labelAnchor: [3245, 595],
+      labelDir: [1, -0.25],
+      subAngleBias: 0.18,
+      spread: 105
+    },
+    'Classic & 90s Animation': {
+      color: '#10b981', vein: '#6ee7b7', w0: 38, w1: 4.8, label: 'Classic & 90s Animation',
+      mode: 'bough', side: -1,
+      pts: [[1790, 1385], [1500, 1285], [1160, 1165], [785, 1065], [450, 1020]],
+      labelAnchor: [235, 955],
+      labelDir: [-0.85, -0.45],
+      subAngleBias: -0.1,
+      spread: 120
+    },
+    'Marvel TV & Defenders': {
+      color: '#a3e635', vein: '#d9f99d', w0: 38, w1: 4.8, label: 'Marvel TV & Defenders',
+      mode: 'bough', side: 1,
+      pts: [[1810, 1385], [2100, 1280], [2440, 1155], [2815, 1055], [3145, 1015]],
+      labelAnchor: [3365, 895],
+      labelDir: [0.35, -1],
+      subAngleBias: 0.1,
+      spread: 118
+    },
+    'Modern Animation & Anime': {
+      color: '#22c55e', vein: '#86efac', w0: 42, w1: 5, label: 'Modern Animation & Anime',
+      mode: 'bough', side: -1,
+      pts: [[1790, 1510], [1485, 1505], [1130, 1455], [755, 1390], [435, 1365]],
+      labelAnchor: [290, 1650],
+      labelDir: [-0.35, 1],
+      subAngleBias: 0.12,
+      spread: 145
+    },
+    'One-Shots & Specials': {
+      color: '#d9f99d', vein: '#f7fee7', w0: 38, w1: 4.8, label: 'One-Shots & Specials',
+      mode: 'bough', side: 1,
+      pts: [[1810, 1500], [2110, 1480], [2455, 1418], [2825, 1350], [3140, 1320]],
+      labelAnchor: [3345, 1285],
+      labelDir: [0.9, 0.35],
+      subAngleBias: -0.1,
+      spread: 132
+    },
+    'LEGO & Crossovers': {
+      color: '#5eead4', vein: '#ccfbf1', w0: 26, w1: 3.6, label: 'LEGO & Crossovers',
+      mode: 'bough', side: 1,
+      pts: [[1812, 1575], [2145, 1630], [2505, 1645], [2845, 1605], [3090, 1565]],
+      labelAnchor: [3245, 1685],
+      labelDir: [0.65, 1],
+      subAngleBias: 0.18,
+      spread: 86
+    },
+    'Documentaries & Extras': {
+      color: '#84cc16', vein: '#d9f99d', w0: 24, w1: 3.4, label: 'Documentaries & Extras',
+      mode: 'bough', side: 1,
+      pts: [[1810, 1625], [2040, 1710], [2290, 1765], [2525, 1755], [2715, 1720]],
+      labelAnchor: [2740, 1898],
+      labelDir: [0.6, 0.8],
+      subAngleBias: 0.22,
+      spread: 82
+    },
+    'Legacy & Archive Roots': {
+      color: '#eab308', vein: '#fef08a', w0: 58, w1: 6, label: 'Legacy & Archive Roots',
+      mode: 'roots', side: 0,
+      pts: [[1800, 1760], [1800, 1980], [1800, 2240]],
+      labelAnchor: [1800, 2378],
+      labelDir: [0, 1]
+    }
   };
 
   function classifyUniverse(it) {
@@ -58,10 +153,158 @@
     if (u.includes('defenders') || (u.includes('marvel television') && !u.includes('mcu')) || /agents of s\.h\.i\.e\.l\.d\.|agent carter|inhumans|runaways|cloak & dagger|helstrom|legion|the gifted/.test(t)) {
       return 'Marvel TV & Defenders';
     }
-    if (u.includes('blade') || u.includes('earth-828') || u.includes('eric bana') || u.includes('legacy marvel') || /fantastic four: first steps|blade|punisher/.test(t) || (it.id === 61 || it.id === 94)) {
+    if (u.includes('blade') || u.includes('earth-828') || u.includes('eric bana') || u.includes('legacy marvel') || /fantastic four: first steps|blade|punisher/.test(t) || it.id === 61 || it.id === 94) {
       return 'Multiverse Variants';
     }
     return 'Earth-616 · MCU';
+  }
+
+  function hash(n) {
+    const x = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+    return x - Math.floor(x);
+  }
+
+  // Convert control waypoints to smooth Catmull-Rom cubic Bezier segments
+  function catmullToCubicSegments(pts, tension = 0.5) {
+    const segs = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[Math.max(0, i - 1)];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = pts[Math.min(pts.length - 1, i + 2)];
+      const c1 = [
+        p1[0] + (p2[0] - p0[0]) * (tension / 3),
+        p1[1] + (p2[1] - p0[1]) * (tension / 3)
+      ];
+      const c2 = [
+        p2[0] - (p3[0] - p1[0]) * (tension / 3),
+        p2[1] - (p3[1] - p1[1]) * (tension / 3)
+      ];
+      segs.push([p1, c1, c2, p2]);
+    }
+    return segs;
+  }
+
+  function cubicPoint(a, b, c, d, t) {
+    const u = 1 - t;
+    return [
+      u * u * u * a[0] + 3 * u * u * t * b[0] + 3 * u * t * t * c[0] + t * t * t * d[0],
+      u * u * u * a[1] + 3 * u * u * t * b[1] + 3 * u * t * t * c[1] + t * t * t * d[1]
+    ];
+  }
+
+  function cubicTan(a, b, c, d, t) {
+    const u = 1 - t;
+    const dx = 3 * u * u * (b[0] - a[0]) + 6 * u * t * (c[0] - b[0]) + 3 * t * t * (d[0] - c[0]);
+    const dy = 3 * u * u * (b[1] - a[1]) + 6 * u * t * (c[1] - b[1]) + 3 * t * t * (d[1] - c[1]);
+    const len = Math.hypot(dx, dy) || 1;
+    return [dx / len, dy / len];
+  }
+
+  // Sample evenly parameterized points + tangents + normals along any smooth waypoint spline
+  function sampleSpline(pts, totalSteps = 44) {
+    const segs = catmullToCubicSegments(pts, 0.52);
+    const samples = [];
+    for (let i = 0; i <= totalSteps; i++) {
+      const u = i / totalSteps;
+      const scaled = u * segs.length;
+      const idx = Math.min(segs.length - 1, Math.floor(scaled));
+      const localT = idx === segs.length - 1 && u === 1 ? 1 : scaled - idx;
+      const [a, b, c, d] = segs[idx];
+      const [x, y] = cubicPoint(a, b, c, d, localT);
+      const [tx, ty] = cubicTan(a, b, c, d, localT);
+      samples.push({ x, y, tx, ty, nx: -ty, ny: tx, t: u });
+    }
+    return { segs, samples };
+  }
+
+  function splineStrokePath(segs) {
+    if (!segs.length) return '';
+    let d = `M ${segs[0][0][0].toFixed(1)} ${segs[0][0][1].toFixed(1)}`;
+    for (let i = 0; i < segs.length; i++) {
+      const [, c1, c2, p2] = segs[i];
+      d += ` C ${c1[0].toFixed(1)} ${c1[1].toFixed(1)}, ${c2[0].toFixed(1)} ${c2[1].toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+    }
+    return d;
+  }
+
+  // Generate an organic tapered bark polygon with base shoulder flare & subtle gnarl
+  function taperedSplinePolygon(samples, w0, w1, flare = 0.32, gnarlSeed = 0) {
+    const left = [];
+    const right = [];
+    for (let i = 0; i < samples.length; i++) {
+      const s = samples[i];
+      const baseCurve = Math.pow(1 - s.t, 0.8);
+      const shoulder = flare * Math.pow(Math.max(0, 1 - s.t / 0.22), 2);
+      const swell = gnarlSeed ? Math.sin(s.t * Math.PI * 5 + gnarlSeed) * 0.06 * (1 - s.t) : 0;
+      const hw = Math.max(1.0, (w1 + (w0 - w1) * baseCurve) * (1 + shoulder + swell) * 0.5);
+      left.push(`${(s.x + s.nx * hw).toFixed(1)},${(s.y + s.ny * hw).toFixed(1)}`);
+      right.unshift(`${(s.x - s.nx * hw).toFixed(1)},${(s.y - s.ny * hw).toFixed(1)}`);
+    }
+    return `M ${left[0]} L ${left.slice(1).join(' L ')} L ${right.join(' L ')} Z`;
+  }
+
+  function botanicalLeafSvg(x, y, angDeg, scale, fill, op) {
+    return `<path transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${angDeg.toFixed(1)}) scale(${scale.toFixed(2)})" d="M0,0 C6,-11 10,-24 0,-38 C-10,-24 -6,-11 0,0 Z" fill="${fill}" fill-opacity="${op}"/>`;
+  }
+
+  // Smooth trunk half-width silhouette (wide root flare, graceful waist, flared fork crown)
+  function trunkHalfWidth(y) {
+    if (y >= 1840) return 165;
+    if (y >= 1560) {
+      const t = (1840 - y) / 280;
+      return 165 - 80 * Math.sin(t * Math.PI * 0.5);
+    }
+    if (y >= 1220) {
+      const t = (1560 - y) / 340;
+      return 85 + 22 * Math.sin(t * Math.PI * 0.72);
+    }
+    const t = Math.min(1, (1220 - y) / 480);
+    return Math.max(22, 98 * (1 - 0.75 * t));
+  }
+
+  // Generate secondary forked sub-branch off a parent spline sample
+  function createSubBranch(parentSample, side, length, bend, parentWidth, seed) {
+    const baseAng = Math.atan2(parentSample.ty, parentSample.tx);
+    const branchAng = baseAng + side * (0.52 + hash(seed) * 0.24);
+    const p0 = [
+      parentSample.x - parentSample.tx * 8,
+      parentSample.y - parentSample.ty * 8
+    ];
+    const d1 = length * 0.36;
+    const d2 = length * 0.72;
+    const p1 = [
+      p0[0] + Math.cos(branchAng) * d1,
+      p0[1] + Math.sin(branchAng) * d1 - bend * 0.28
+    ];
+    const p2 = [
+      p0[0] + Math.cos(branchAng + side * 0.14) * d2,
+      p0[1] + Math.sin(branchAng + side * 0.14) * d2 - bend * 0.72
+    ];
+    const p3 = [
+      p0[0] + Math.cos(branchAng + side * 0.26) * length,
+      p0[1] + Math.sin(branchAng + side * 0.26) * length - bend
+    ];
+    const sp = sampleSpline([p0, p1, p2, p3], 22);
+    return {
+      ...sp,
+      w0: Math.max(8, parentWidth * 0.56),
+      w1: 2.2
+    };
+  }
+
+  function nearestPointOnSkeleton(x, y, skeletonPoints) {
+    let best = skeletonPoints[0];
+    let bestD = Infinity;
+    for (let i = 0; i < skeletonPoints.length; i++) {
+      const p = skeletonPoints[i];
+      const d = (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y);
+      if (d < bestD) {
+        bestD = d;
+        best = p;
+      }
+    }
+    return best;
   }
 
   const items = Array.isArray(window.MARVEL_DATA) ? window.MARVEL_DATA : (typeof MARVEL_DATA !== 'undefined' ? MARVEL_DATA : []);
@@ -77,11 +320,8 @@
   let searchQuery = '';
   let activeModalId = null;
 
-  let scale = 0.35;
-  let panX = 0;
-  let panY = 0;
-  let isPanning = false;
-  let dragStartX = 0, dragStartY = 0, panStartX = 0, panStartY = 0;
+  let scale = 0.32, panX = 0, panY = 0;
+  let isPanning = false, dragStartX = 0, dragStartY = 0, panStartX = 0, panStartY = 0;
 
   const yggViewport = document.getElementById('yggViewport');
   const yggWorld = document.getElementById('yggWorld');
@@ -152,19 +392,20 @@
   }
 
   function fitTree() {
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const padTop = vw <= 960 ? 112 : 104;
-    const padBottom = 38;
-    const usableH = Math.max(240, vh - padTop - padBottom);
-    scale = Math.max(0.18, Math.min((vw - 24) / WORLD_W, usableH / WORLD_H, 0.72));
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const padTop = vw <= 960 ? 225 : 118;
+    const padBottom = vw <= 960 ? 64 : 26;
+    const usableH = Math.max(220, vh - padTop - padBottom);
+    const minScale = vw < 680 ? 0.095 : 0.18;
+    scale = Math.max(minScale, Math.min((vw - 20) / WORLD_W, usableH / WORLD_H, 0.72));
     panX = (vw - WORLD_W * scale) / 2;
     panY = padTop + (usableH - WORLD_H * scale) / 2;
     applyTransform();
   }
 
   function zoomAt(cx, cy, factor) {
-    const next = Math.max(0.18, Math.min(2.4, scale * factor));
+    const minScale = window.innerWidth < 680 ? 0.095 : 0.18;
+    const next = Math.max(minScale, Math.min(2.6, scale * factor));
     const ratio = next / scale;
     panX = cx - (cx - panX) * ratio;
     panY = cy - (cy - panY) * ratio;
@@ -172,7 +413,6 @@
     applyTransform();
   }
 
-  // Organic grid distribution within each painted bough zone + mathematical collision solver
   function buildTree() {
     const byUniv = new Map();
     Object.keys(UNIVERSES).forEach(k => byUniv.set(k, []));
@@ -182,92 +422,386 @@
       byUniv.get(u).push(it);
     });
 
+    // --- 1. Build Organic Primary Limbs, Forked Sub-Branches & Gnarled Roots ---
+    const universeSkeletons = new Map();
+    const barkPaths = [];
+    const auraPaths = [];
+    const veinPaths = [];
+    const tendrilPaths = [];
+    const foliage = [];
+
+    // Gnarled winding primary roots flowing seamlessly downward from INSIDE the trunk waist!
+    const rootWaypoints = [
+      { w0: 68, w1: 7, pts: [[1775, 1615], [1740, 1745], [1565, 1860], [1295, 1938], [970, 2008], [610, 2110], [320, 2235]] },
+      { w0: 56, w1: 6, pts: [[1782, 1635], [1748, 1770], [1565, 1898], [1340, 2026], [1050, 2125], [760, 2255]] },
+      { w0: 46, w1: 5.5, pts: [[1790, 1650], [1762, 1790], [1640, 1940], [1480, 2055], [1285, 2190], [1120, 2295]] },
+      { w0: 40, w1: 5, pts: [[1796, 1665], [1780, 1805], [1725, 1965], [1670, 2115], [1580, 2255], [1495, 2325]] },
+      { w0: 46, w1: 6, pts: [[1800, 1665], [1802, 1810], [1782, 1965], [1822, 2115], [1795, 2265]] },
+      { w0: 40, w1: 5, pts: [[1804, 1665], [1820, 1805], [1875, 1965], [1930, 2115], [2020, 2255], [2105, 2325]] },
+      { w0: 46, w1: 5.5, pts: [[1810, 1650], [1838, 1790], [1960, 1940], [2120, 2055], [2315, 2190], [2480, 2295]] },
+      { w0: 56, w1: 6, pts: [[1818, 1635], [1852, 1770], [2035, 1898], [2260, 2026], [2550, 2125], [2840, 2255]] },
+      { w0: 68, w1: 7, pts: [[1825, 1615], [1860, 1745], [2035, 1860], [2305, 1938], [2630, 2008], [2990, 2110], [3280, 2235]] },
+      { w0: 36, w1: 4.5, pts: [[1765, 1670], [1710, 1775], [1460, 1835], [1165, 1880], [860, 1945], [565, 1985]] },
+      { w0: 36, w1: 4.5, pts: [[1835, 1670], [1890, 1775], [2140, 1835], [2435, 1880], [2740, 1945], [3035, 1985]] }
+    ];
+
+    const rootSkel = [];
+    rootWaypoints.forEach((rd, idx) => {
+      const sp = sampleSpline(rd.pts, 34);
+      const poly = taperedSplinePolygon(sp.samples, rd.w0, rd.w1, 0.35, idx * 1.4);
+      const stroke = splineStrokePath(sp.segs);
+      barkPaths.push(`<path d="${poly}" fill="url(#rootBarkGrad)"/>`);
+      auraPaths.push(`<path d="${stroke}" stroke="#ca8a04" stroke-width="${(rd.w0 * 0.55).toFixed(1)}" opacity="0.16"/>`);
+      veinPaths.push(`<path class="ygg-vein" data-univ="Legacy &amp; Archive Roots" d="${stroke}" stroke="url(#rootVeinGrad)" stroke-width="${(Math.max(2.2, 5.2 - idx * 0.25)).toFixed(1)}" opacity="0.72"/>`);
+      sp.samples.forEach(s => { if (s.t >= 0.22 && s.t <= 0.94) rootSkel.push(s); });
+
+      // Secondary curling rootlets splitting naturally off each primary root
+      [0.36, 0.64].forEach((ft, k) => {
+        const s = sp.samples[Math.round(ft * (sp.samples.length - 1))];
+        const side = (idx + k) % 2 === 0 ? 1 : -1;
+        const rLen = 115 + hash(idx * 17 + k) * 95;
+        const rAng = Math.atan2(s.ty, s.tx) + side * (0.36 + hash(idx * 9 + k) * 0.2);
+        const rPts = [
+          [s.x, s.y],
+          [s.x + Math.cos(rAng) * rLen * 0.45, s.y + Math.sin(rAng) * rLen * 0.45 + 14],
+          [s.x + Math.cos(rAng + side * 0.16) * rLen, s.y + Math.sin(rAng + side * 0.16) * rLen + 22]
+        ];
+        const rsp = sampleSpline(rPts, 16);
+        barkPaths.push(`<path d="${taperedSplinePolygon(rsp.samples, 16, 2, 0.15, idx + k)}" fill="url(#rootBarkGrad)"/>`);
+        veinPaths.push(`<path class="ygg-vein" data-univ="Legacy &amp; Archive Roots" d="${splineStrokePath(rsp.segs)}" stroke="#eab308" stroke-width="1.8" opacity="0.5"/>`);
+        rsp.samples.forEach(rs => { if (rs.t >= 0.3 && rs.t <= 0.95) rootSkel.push(rs); });
+      });
+    });
+    universeSkeletons.set('Legacy & Archive Roots', rootSkel);
+
+    // Massive seamless curved living trunk silhouette (flared root skirt -> graceful waist -> forked canopy)
+    const trunkLeft = [];
+    const trunkRight = [];
+    for (let i = 0; i <= 36; i++) {
+      const y = 1850 - (i / 36) * 1120;
+      const hw = trunkHalfWidth(y);
+      const sway = Math.sin((1850 - y) / 340) * 14;
+      trunkLeft.push(`${(CX + sway - hw).toFixed(1)},${y.toFixed(1)}`);
+      trunkRight.unshift(`${(CX + sway + hw).toFixed(1)},${y.toFixed(1)}`);
+    }
+    barkPaths.push(`<path d="M ${trunkLeft[0]} L ${trunkLeft.slice(1).join(' L ')} L ${trunkRight.join(' L ')} Z" fill="url(#trunkBarkGrad)"/>`);
+
+    // 7 Intertwined Braided Living Trunk Strands (sweeping organically from root flare into upper canopy)
+    const braidSpecs = [
+      { pts: [[1675, 1855], [1710, 1630], [1828, 1380], [1755, 1110], [1808, 820], [1798, 490]], w: 58, vw: 5.4, c: '#a3e635' },
+      { pts: [[1925, 1855], [1890, 1630], [1772, 1380], [1845, 1110], [1792, 820], [1802, 490]], w: 58, vw: 5.4, c: '#10b981' },
+      { pts: [[1735, 1865], [1780, 1600], [1848, 1320], [1782, 1020], [1822, 690], [1800, 320]], w: 46, vw: 4.0, c: '#eab308' },
+      { pts: [[1865, 1865], [1820, 1600], [1752, 1320], [1818, 1020], [1778, 690], [1800, 320]], w: 46, vw: 4.0, c: '#34d399' },
+      { pts: [[1800, 1875], [1758, 1590], [1835, 1310], [1775, 980], [1812, 620], [1800, 240]], w: 38, vw: 2.8, c: '#fef9c3' }
+    ];
+    braidSpecs.forEach((bs, idx) => {
+      const sp = sampleSpline(bs.pts, 46);
+      const st = splineStrokePath(sp.segs);
+      barkPaths.push(`<path d="${taperedSplinePolygon(sp.samples, bs.w, 8, 0.25, idx * 2.1)}" fill="url(#barkGrad)" opacity="0.88"/>`);
+      auraPaths.push(`<path d="${st}" stroke="${bs.c}" stroke-width="${(bs.w * 0.6).toFixed(1)}" opacity="0.14"/>`);
+      veinPaths.push(`<path d="${st}" stroke="${bs.c}" stroke-width="${bs.vw}" opacity="${idx === 4 ? 0.78 : 0.68}"/>`);
+    });
+
+    // Primary Universe Boughs + Royal Forked Crown Arms + Secondary Sub-Branches
+    const crownArms = [
+      { pts: [[1792, 1140], [1695, 950], [1565, 765], [1465, 575], [1455, 420]], w0: 34, w1: 4.5 },
+      { pts: [[1795, 1030], [1725, 815], [1635, 600], [1615, 415], [1665, 295]], w0: 28, w1: 4.0 },
+      { pts: [[1808, 1140], [1905, 950], [2035, 765], [2135, 575], [2145, 420]], w0: 34, w1: 4.5 },
+      { pts: [[1805, 1030], [1875, 815], [1965, 600], [1985, 415], [1935, 295]], w0: 28, w1: 4.0 }
+    ];
+
+    Object.entries(UNIVERSES).forEach(([univName, cfg], uIdx) => {
+      if (cfg.mode === 'roots') return;
+      const skel = [];
+      const primarySp = sampleSpline(cfg.pts, 38);
+      const primaryPoly = taperedSplinePolygon(primarySp.samples, cfg.w0, cfg.w1, 0.42, uIdx * 1.7 + 0.5);
+      const primaryStroke = splineStrokePath(primarySp.segs);
+
+      barkPaths.push(`<path d="${primaryPoly}" fill="url(#barkGrad)"/>`);
+      auraPaths.push(`<path d="${primaryStroke}" stroke="${cfg.color}" stroke-width="${(cfg.w0 * 0.72).toFixed(1)}" opacity="0.16"/>`);
+      veinPaths.push(`<path class="ygg-vein" data-univ="${escapeHtml(univName)}" d="${primaryStroke}" stroke="${cfg.color}" stroke-width="${Math.max(2.6, cfg.w1 * 0.75).toFixed(1)}" opacity="0.82"/>`);
+      primarySp.samples.forEach(s => { if (s.t >= 0.2 && s.t <= 0.98) skel.push(s); });
+
+      // Crown adds 4 graceful cathedral oak arms flanking the central apex spire
+      const allLimbsForSubs = [primarySp];
+      if (cfg.mode === 'crown') {
+        crownArms.forEach((arm, ai) => {
+          const asp = sampleSpline(arm.pts, 28);
+          barkPaths.push(`<path d="${taperedSplinePolygon(asp.samples, arm.w0, arm.w1, 0.36, ai * 1.3)}" fill="url(#barkGrad)"/>`);
+          auraPaths.push(`<path d="${splineStrokePath(asp.segs)}" stroke="${cfg.color}" stroke-width="${(arm.w0 * 0.7).toFixed(1)}" opacity="0.15"/>`);
+          veinPaths.push(`<path class="ygg-vein" data-univ="${escapeHtml(univName)}" d="${splineStrokePath(asp.segs)}" stroke="${cfg.vein}" stroke-width="3.0" opacity="0.72"/>`);
+          asp.samples.forEach(s => { if (s.t >= 0.2 && s.t <= 0.98) skel.push(s); });
+          allLimbsForSubs.push(asp);
+        });
+      }
+
+      // Sprout organic secondary sub-branches along every limb + decorative cosmic tendrils
+      allLimbsForSubs.forEach((limbSp, li) => {
+        const subTs = cfg.mode === 'crown' ? [0.35, 0.62, 0.84] : [0.28, 0.46, 0.64, 0.82];
+        subTs.forEach((st, si) => {
+          const s = limbSp.samples[Math.round(st * (limbSp.samples.length - 1))];
+          const side = (si + li) % 2 === 0 ? -1 : 1;
+          const parentW = cfg.w1 + (cfg.w0 - cfg.w1) * (1 - st);
+          const len = (cfg.mode === 'crown' ? 120 : 145) + hash(uIdx * 31 + li * 11 + si * 7) * 95;
+          const bend = (cfg.subAngleBias || 0) * 90 + (si % 2 === 0 ? 22 : -14);
+          const sub = createSubBranch(s, side, len, bend, parentW, uIdx * 100 + li * 20 + si);
+          barkPaths.push(`<path d="${taperedSplinePolygon(sub.samples, sub.w0, sub.w1, 0.24, si)}" fill="url(#barkGrad)" opacity="0.95"/>`);
+          veinPaths.push(`<path class="ygg-vein" data-univ="${escapeHtml(univName)}" d="${splineStrokePath(sub.segs)}" stroke="${cfg.color}" stroke-width="1.8" opacity="0.52"/>`);
+          sub.samples.forEach(ss => { if (ss.t >= 0.18 && ss.t <= 0.98) skel.push(ss); });
+
+          // Lush botanical leaf sprays sprouting softly off each secondary sub-branch!
+          const leafCount = cfg.mode === 'crown' ? 8 : 7;
+          for (let k = 0; k < leafCount; k++) {
+            const lt = 0.25 + (k / leafCount) * 0.78;
+            const lp = sub.samples[Math.min(sub.samples.length - 1, Math.round(lt * (sub.samples.length - 1)))];
+            const ang = Math.atan2(lp.ty, lp.tx) * 180 / Math.PI + (k % 2 === 0 ? 45 : -45) + (hash(uIdx * 53 + si * 19 + k) - 0.5) * 40;
+            const sc = 0.7 + hash(uIdx * 23 + k * 7 + si) * 0.85;
+            const op = (0.1 + hash(uIdx * 13 + k + si) * 0.16).toFixed(2);
+            const lc = k % 3 === 0 ? cfg.vein : (k % 2 === 0 ? cfg.color : '#10b981');
+            foliage.push(botanicalLeafSvg(lp.x + (hash(k + si) - 0.5) * 26, lp.y + (hash(k * 3 + si) - 0.5) * 26, ang + 90, sc, lc, op));
+          }
+        });
+
+        // Graceful Loki cosmic filaments trailing beyond each limb tip
+        const tip = limbSp.samples[limbSp.samples.length - 1];
+        const tipAng = Math.atan2(tip.ty, tip.tx);
+        [-1, 1].forEach((side, ci) => {
+          const flen = 110 + hash(uIdx * 41 + li * 17 + ci) * 120;
+          const a1 = tipAng + side * (0.28 + hash(uIdx + ci) * 0.18);
+          const a2 = tipAng + side * (0.58 + hash(uIdx * 3 + ci) * 0.2);
+          const ex1 = tip.x + Math.cos(a1) * flen * 0.55;
+          const ey1 = tip.y + Math.sin(a1) * flen * 0.55 - 12;
+          const ex2 = tip.x + Math.cos(a2) * flen;
+          const ey2 = tip.y + Math.sin(a2) * flen - 26;
+          tendrilPaths.push(`<path d="M ${tip.x.toFixed(1)} ${tip.y.toFixed(1)} Q ${ex1.toFixed(1)} ${ey1.toFixed(1)} ${ex2.toFixed(1)} ${ey2.toFixed(1)}" stroke="${cfg.color}" stroke-width="${ci === 0 ? 1.8 : 1.3}" opacity="${ci === 0 ? 0.36 : 0.24}"/>`);
+        });
+      });
+
+      universeSkeletons.set(univName, skel);
+    });
+
+    // --- 2. Organic Branch-Hugging Placement of All 303 Title Medallions ---
     const nodes = [];
-
-    byUniv.forEach((list, univName) => {
-      const cfg = UNIVERSES[univName];
-      const [x1, y1, x2, y2] = cfg.zone;
-      const w = x2 - x1;
-      const h = y2 - y1;
+    Object.entries(UNIVERSES).forEach(([univName, cfg]) => {
+      const list = byUniv.get(univName) || [];
       const n = list.length;
+      const skel = universeSkeletons.get(univName) || [];
 
-      if (univName === 'Legacy & Archive Roots') {
-        // Fan symmetrically across BOTH left and right painted golden buttress roots (skip central soil)
+      if (cfg.mode === 'crown') {
+        // Golden-angle lush elliptical dome wrapping cleanly around the 5 royal crown arms
+        const golden = 2.3999632297;
+        list.forEach((it, idx) => {
+          const rNorm = Math.sqrt((idx + 0.5) / Math.max(1, n));
+          const theta = idx * golden;
+          const x = CX + Math.cos(theta) * rNorm * 405;
+          const y = 650 + Math.sin(theta) * rNorm * 355 - (1 - rNorm) * 20;
+          nodes.push({ it, univ: univName, x, y, tx: x, ty: y, color: cfg.color, skel });
+        });
+      } else if (cfg.mode === 'roots') {
+        // Symmetrical flowing double terrace hugging the gnarled winding golden roots
         list.forEach((it, idx) => {
           const isLeft = idx % 2 === 0;
           const rank = Math.floor(idx / 2);
           const half = Math.ceil(n / 2);
-          const cols = Math.ceil(Math.sqrt(half * 2.4));
-          const rows = Math.ceil(half / cols);
-          const col = rank % cols;
-          const row = Math.floor(rank / cols);
-          const fx = cols > 1 ? col / (cols - 1) : 0.5;
-          const fy = rows > 1 ? row / (rows - 1) : 0.5;
-          const x = isLeft ? (520 + fx * 1160) : (2160 + fx * 1160);
-          const y = 1715 + fy * 280 + Math.sin(idx * 1.4) * 18;
-          const sx = isLeft ? 1740 : 2100;
-          const sy = 1690;
-          nodes.push({ it, univ: univName, x, y, sx, sy, color: cfg.color, zone: isLeft ? [420, 1690, 1740, 2030] : [2100, 1690, 3420, 2030] });
+          const f = half > 1 ? rank / (half - 1) : 0.5;
+          const row = rank % 3;
+          const x = CX + (isLeft ? -1 : 1) * (250 + f * 1080 + (hash(it.id) - 0.5) * 45);
+          const y = 1915 + row * 120 + Math.sin(f * Math.PI) * 95 + (hash(it.id * 3) - 0.5) * 24;
+          nodes.push({ it, univ: univName, x, y, tx: x, ty: y, color: cfg.color, skel });
         });
-        return;
+      } else {
+        // Distribute organically along the branch + its forked sub-branches!
+        const sp = sampleSpline(cfg.pts, 36);
+        list.forEach((it, idx) => {
+          const f = (idx + 0.5) / Math.max(1, n);
+          const u = 0.28 + Math.min(0.98, f * 0.72 + (hash(it.id * 5) - 0.5) * 0.08);
+          const s = sp.samples[Math.max(0, Math.min(sp.samples.length - 1, Math.round(u * (sp.samples.length - 1))))];
+          const side = idx % 2 === 0 ? -1 : 1;
+          const wave = Math.sin(idx * 2.15 + hash(it.id) * 2) * 0.5 + 0.5;
+          const spread = (cfg.spread || 110) * (0.35 + wave * 0.85);
+          const x = s.x + s.nx * side * spread + (hash(it.id * 7) - 0.5) * 24;
+          const y = s.y + s.ny * side * spread + (hash(it.id * 11) - 0.5) * 20;
+          nodes.push({ it, univ: univName, x, y, tx: x, ty: y, color: cfg.color, skel });
+        });
       }
-
-      // Natural staggered phyllotaxis-inspired rows inside the painted bough rectangle
-      const aspect = w / Math.max(1, h);
-      const cols = Math.max(2, Math.ceil(Math.sqrt(n * aspect)));
-      const rows = Math.max(1, Math.ceil(n / cols));
-
-      list.forEach((it, idx) => {
-        const r = Math.floor(idx / cols);
-        const c = idx % cols;
-        const fc = cols > 1 ? c / (cols - 1) : 0.5;
-        const fr = rows > 1 ? r / (rows - 1) : 0.5;
-        const stagger = (r % 2 === 1 && cols > 2) ? (w / cols) * 0.28 : 0;
-        const x = x1 + fc * w + stagger * (fc > 0.8 ? -1 : 1) + Math.sin(idx * 2.1) * 14;
-        const y = y1 + fr * h + Math.cos(idx * 1.7) * 14;
-        nodes.push({ it, univ: univName, x, y, sx: cfg.anchor[0], sy: cfg.anchor[1], color: cfg.color, zone: cfg.zone });
-      });
     });
 
-    // Deterministic zero-overlap repulsion solver (65 iterations => 0 overlaps globally!)
-    for (let iter = 0; iter < 65; iter++) {
+    // --- 3. Mathematical Zero-Overlap Solver (Gentle Spring + Rigid Separation) ---
+    for (let iter = 0; iter < 95; iter++) {
+      // First 40 iterations gently pull nodes back near their branch cluster
+      if (iter < 40) {
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += (n.tx - n.x) * 0.025;
+          n.y += (n.ty - n.y) * 0.025;
+        }
+      }
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
-          const a = nodes[i];
-          const b = nodes[j];
-          const dx = b.x - a.x;
-          const dy = b.y - a.y;
+          const a = nodes[i], b = nodes[j];
+          const dx = b.x - a.x, dy = b.y - a.y;
           const dist = Math.hypot(dx, dy) || 0.01;
           if (dist < MIN_DIST) {
             const push = (MIN_DIST - dist) * 0.55;
-            const nx = dx / dist;
-            const ny = dy / dist;
-            a.x -= nx * push;
-            a.y -= ny * push;
-            b.x += nx * push;
-            b.y += ny * push;
+            const nx = dx / dist, ny = dy / dist;
+            a.x -= nx * push; a.y -= ny * push;
+            b.x += nx * push; b.y += ny * push;
           }
         }
       }
-      // Keep each leaf comfortably inside its painted world bounds
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
-        n.x = Math.max(115, Math.min(WORLD_W - 115, n.x));
-        n.y = Math.max(185, Math.min(WORLD_H - 125, n.y));
-        // Keep central trunk heartwood clear so the gorgeous braided bark shines through!
-        if (n.y > 900 && n.y < 1680 && Math.abs(n.x - 1920) < 210) {
-          n.x = n.x < 1920 ? 1710 : 2130;
+        n.x = Math.max(125, Math.min(WORLD_W - 125, n.x));
+        n.y = Math.max(210, Math.min(WORLD_H - 185, n.y));
+        // Keep central braided trunk corridor unobstructed & regal!
+        if (n.univ !== 'Earth-616 · MCU' && n.univ !== 'Legacy & Archive Roots' && n.y > 1060 && n.y < 1850) {
+          const clearHW = trunkHalfWidth(n.y) + 46;
+          if (Math.abs(n.x - CX) < clearHW) {
+            n.x = CX + (n.x < CX ? -clearHW : clearHW);
+          }
+        }
+        // Keep root medallions below root flare skirt so trunk stays sculptural
+        if (n.univ === 'Legacy & Archive Roots' && n.y < 1885) {
+          n.y = 1885;
         }
       }
     }
 
-    // Build ultra-delicate glowing filament twigs (no bulky pipes - lets real tree artwork shine!)
+    // Add soft subtle botanical leaf clusters right behind every canopy leaf medallion
+    nodes.forEach((n, idx) => {
+      if (n.univ === 'Legacy & Archive Roots') return;
+      for (let k = 0; k < 2; k++) {
+        const ang = hash(idx * 17 + k * 5) * 360;
+        const rad = 26 + hash(idx * 23 + k) * 24;
+        const fx = n.x + Math.cos(ang * Math.PI / 180) * rad;
+        const fy = n.y + Math.sin(ang * Math.PI / 180) * rad;
+        const sc = 0.65 + hash(idx * 11 + k) * 0.72;
+        foliage.push(botanicalLeafSvg(fx, fy, ang + 90, sc, n.color, (0.08 + hash(idx + k) * 0.08).toFixed(2)));
+      }
+    });
+
+    // --- 4. Assemble Pure-Vector Botanical SVG World Tree ---
+    const svg = [];
+    svg.push(`
+      <defs>
+        <filter id="yggGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="6.5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="yggAuraBlur" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="16"/>
+        </filter>
+        <filter id="yggSoft" x="-35%" y="-35%" width="170%" height="170%">
+          <feGaussianBlur stdDeviation="3.5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <linearGradient id="trunkBarkGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+          <stop offset="0%" stop-color="#35260c"/>
+          <stop offset="18%" stop-color="#14331f"/>
+          <stop offset="56%" stop-color="#113c27"/>
+          <stop offset="88%" stop-color="#1f5434"/>
+          <stop offset="100%" stop-color="#3f6212"/>
+        </linearGradient>
+        <linearGradient id="barkGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+          <stop offset="0%" stop-color="#133824"/>
+          <stop offset="48%" stop-color="#1a4e32"/>
+          <stop offset="100%" stop-color="#2e6830"/>
+        </linearGradient>
+        <linearGradient id="rootBarkGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+          <stop offset="0%" stop-color="#23331a"/>
+          <stop offset="42%" stop-color="#3f2d0f"/>
+          <stop offset="100%" stop-color="#211806"/>
+        </linearGradient>
+        <linearGradient id="rootVeinGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+          <stop offset="0%" stop-color="#a3e635"/>
+          <stop offset="38%" stop-color="#eab308"/>
+          <stop offset="100%" stop-color="#ca8a04"/>
+        </linearGradient>
+        <radialGradient id="canopyNebulaL" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+          <stop offset="55%" stop-color="#065f46" stop-opacity="0.1"/>
+          <stop offset="100%" stop-color="#020805" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="canopyNebulaR" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#84cc16" stop-opacity="0.19"/>
+          <stop offset="55%" stop-color="#065f46" stop-opacity="0.09"/>
+          <stop offset="100%" stop-color="#020805" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="canopyNebulaTop" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#bef264" stop-opacity="0.24"/>
+          <stop offset="45%" stop-color="#10b981" stop-opacity="0.11"/>
+          <stop offset="100%" stop-color="#020805" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="rootNebula" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#eab308" stop-opacity="0.22"/>
+          <stop offset="55%" stop-color="#713f12" stop-opacity="0.09"/>
+          <stop offset="100%" stop-color="#020805" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="apexStar" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fefce8" stop-opacity="1"/>
+          <stop offset="18%" stop-color="#bef264" stop-opacity="0.8"/>
+          <stop offset="55%" stop-color="#10b981" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#020805" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+    `);
+
+    // Layer 0: Painterly Multi-Lobed Cosmic World Tree Canopy Aura
+    svg.push('<g class="ygg-nebula">');
+    svg.push('<ellipse cx="1800" cy="680" rx="880" ry="520" fill="url(#canopyNebulaTop)"/>');
+    svg.push('<ellipse cx="1020" cy="1160" rx="760" ry="480" fill="url(#canopyNebulaL)"/>');
+    svg.push('<ellipse cx="2580" cy="1150" rx="760" ry="470" fill="url(#canopyNebulaR)"/>');
+    svg.push('<ellipse cx="1800" cy="1970" rx="1150" ry="340" fill="url(#rootNebula)"/>');
+    svg.push('</g>');
+
+    // Subtle End-of-Time Starfield & Floating Magic Pollen Motes
+    svg.push('<g class="ygg-stars">');
+    for (let s = 0; s < 280; s++) {
+      const sx = Math.round(hash(s + 3) * WORLD_W);
+      const sy = Math.round(hash(s + 229) * WORLD_H);
+      const sr = (0.7 + hash(s + 467) * 2.1).toFixed(1);
+      const so = (0.14 + hash(s + 711) * 0.56).toFixed(2);
+      const sc = s % 7 === 0 ? '#fef08a' : (s % 4 === 0 ? '#bef264' : '#a7f3d0');
+      svg.push(`<circle cx="${sx}" cy="${sy}" r="${sr}" fill="${sc}" opacity="${so}"/>`);
+    }
+    svg.push('</g>');
+
+    // Ultra-refined Citadel at the End of Time concentric timeline arcs
+    svg.push('<g fill="none" stroke-linecap="round">');
+    svg.push('<ellipse cx="1800" cy="1080" rx="1540" ry="860" stroke="#84cc16" stroke-opacity="0.045" stroke-width="1.8" stroke-dasharray="10 20"/>');
+    svg.push('<ellipse cx="1800" cy="1020" rx="1120" ry="670" stroke="#10b981" stroke-opacity="0.06" stroke-width="1.5"/>');
+    svg.push('<circle cx="1800" cy="700" r="460" stroke="#bef264" stroke-opacity="0.05" stroke-width="1.4" stroke-dasharray="6 14"/>');
+    svg.push('</g>');
+
+    // Layer 1: Wide Soft Bioluminescent Back-Aura Around Tree Limbs
+    svg.push(`<g class="ygg-aura" filter="url(#yggAuraBlur)" fill="none" stroke-linecap="round">${auraPaths.join('')}</g>`);
+
+    // Layer 2: Delicate Layered Botanical Foliage Leaves
+    svg.push(`<g class="ygg-foliage">${foliage.join('')}</g>`);
+
+    // Layer 3: Sculpted Tapered Bark Polygons (Roots + Braided Trunk + Boughs + Sub-Branches)
+    svg.push(`<g class="ygg-bark" stroke="#2c6f48" stroke-opacity="0.14" stroke-width="1" stroke-linejoin="round">${barkPaths.join('')}</g>`);
+
+    // Layer 4: Luminous Loki Timeline Energy Veins + Outer Curling Cosmic Tendrils
+    svg.push(`<g class="ygg-veins-layer" filter="url(#yggGlow)" fill="none" stroke-linecap="round">${veinPaths.join('')}${tendrilPaths.join('')}</g>`);
+
+    // Crown Apex Star Burst
+    svg.push('<circle class="ygg-apex-pulse" cx="1800" cy="235" r="105" fill="url(#apexStar)"/>');
+    svg.push('<path d="M 1800 194 L 1807 228 L 1842 235 L 1807 242 L 1800 276 L 1793 242 L 1758 235 L 1793 228 Z" fill="#fefce8" filter="url(#yggSoft)"/>');
+
+    // Layer 5: Short Curved Botanical Twigs Linking Each Medallion Straight to Its Branch!
     const twigs = [];
     const leaves = [];
     nodes.forEach(n => {
-      const mx = (n.sx + n.x) / 2;
-      const my = (n.sy + n.y) / 2 - 22;
-      twigs.push(`<path class="ygg-twig" data-univ="${escapeHtml(n.univ)}" d="M ${n.sx.toFixed(1)} ${n.sy.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${n.x.toFixed(1)} ${n.y.toFixed(1)}" fill="none" stroke="${n.color}" stroke-opacity="0.16" stroke-width="1.35"/>`);
+      const anchor = n.skel && n.skel.length ? nearestPointOnSkeleton(n.x, n.y, n.skel) : { x: n.tx, y: n.ty };
+      const dx = n.x - anchor.x;
+      const dy = n.y - anchor.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const bend = Math.min(26, len * 0.24) * (hash(n.it.id * 19) > 0.5 ? 1 : -1);
+      const mx = (anchor.x + n.x) * 0.5 - (dy / len) * bend;
+      const my = (anchor.y + n.y) * 0.5 + (dx / len) * bend;
+      twigs.push(`<path class="ygg-twig" data-univ="${escapeHtml(n.univ)}" d="M ${anchor.x.toFixed(1)} ${anchor.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${n.x.toFixed(1)} ${n.y.toFixed(1)}" fill="none" stroke="${n.color}" stroke-opacity="0.46" stroke-width="2.1" stroke-linecap="round"/>`);
+
       const essCls = ESSENTIAL_IDS.has(n.it.id) ? ' is-essential' : '';
       const fb = n.it.poster_portrait_fallback || `poster/portrait/${n.it.id}.jpg`;
       leaves.push(
@@ -276,11 +810,21 @@
         </button>`
       );
     });
+    svg.push(`<g class="ygg-twigs-layer">${twigs.join('')}</g>`);
 
-    yggTreeSvg.innerHTML = `<g class="ygg-twigs-layer">${twigs.join('')}</g>`;
-    yggLeavesLayer.innerHTML = leaves.join('');
+    // Subtle rising cosmic firefly motes in foreground sky
+    svg.push('<g class="ygg-motes" filter="url(#yggSoft)">');
+    for (let m = 0; m < 44; m++) {
+      const mx = Math.round(380 + hash(m * 13 + 7) * 2840);
+      const my = Math.round(280 + hash(m * 29 + 11) * 1950);
+      const mr = (1.6 + hash(m * 7 + 3) * 2.4).toFixed(1);
+      const mc = m % 3 === 0 ? '#fef08a' : (m % 2 === 0 ? '#bef264' : '#6ee7b7');
+      svg.push(`<circle cx="${mx}" cy="${my}" r="${mr}" fill="${mc}" opacity="${(0.32 + hash(m * 5) * 0.4).toFixed(2)}"/>`);
+    }
+    svg.push('</g>');
 
-    // Render subtle antique-gold universe labels + populate custom Universe dropdown
+    // --- 5. Guaranteed Zero-Overlap Universe Branch Labels + Fine Tip Connectors ---
+    const labelConnectors = [];
     const labelsHtml = [];
     const ddItems = [
       `<button type="button" class="ygg-dd-opt is-selected" role="option" data-univ="all" data-color="#a3e635">
@@ -289,9 +833,46 @@
       </button>`
     ];
 
+    function rectHitsAnyNode(cx, cy, halfW, halfH) {
+      const pad = LEAF_SIZE * 0.5 + 22;
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        if (Math.abs(n.x - cx) < halfW + pad && Math.abs(n.y - cy) < halfH + pad) return true;
+      }
+      return false;
+    }
+
     Object.entries(UNIVERSES).forEach(([name, cfg]) => {
       const cnt = (byUniv.get(name) || []).length;
-      labelsHtml.push(`<div class="ygg-branch-label" data-univ="${escapeHtml(name)}" style="left:${cfg.labelPos[0]}px;top:${cfg.labelPos[1]}px;--bc:${cfg.color};">${escapeHtml(cfg.label)}<small>${cnt}</small></div>`);
+      const tipPt = cfg.pts[cfg.pts.length - 1];
+      const estHalfW = (cfg.label.length * 14.5 + 98) * 0.5;
+      const estHalfH = 34;
+      let lx = cfg.labelAnchor[0];
+      let ly = cfg.labelAnchor[1];
+      const [dx, dy] = cfg.labelDir || [0, -1];
+      const dLen = Math.hypot(dx, dy) || 1;
+      const ux = dx / dLen, uy = dy / dLen;
+      for (let tries = 0; tries < 30 && rectHitsAnyNode(lx, ly, estHalfW, estHalfH); tries++) {
+        lx += ux * 28;
+        ly += uy * 28;
+      }
+      // If horizontal edge clamped us while still overlapping a node, lift vertically clear!
+      const clX = Math.max(estHalfW + 24, Math.min(WORLD_W - estHalfW - 24, lx));
+      if (clX !== lx) {
+        lx = clX;
+        const vDir = ly > 1200 ? 1 : -1;
+        for (let tries = 0; tries < 24 && rectHitsAnyNode(lx, ly, estHalfW, estHalfH); tries++) {
+          ly += vDir * 24;
+        }
+      }
+      ly = Math.max(66, Math.min(WORLD_H - 42, ly));
+
+      if (cfg.mode !== 'crown' && cfg.mode !== 'roots') {
+        labelConnectors.push(`<line class="ygg-label-link" data-univ="${escapeHtml(name)}" x1="${tipPt[0].toFixed(1)}" y1="${tipPt[1].toFixed(1)}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" stroke="${cfg.color}" stroke-opacity="0.34" stroke-width="1.5" stroke-dasharray="4 6"/>`);
+        labelConnectors.push(`<circle cx="${tipPt[0].toFixed(1)}" cy="${tipPt[1].toFixed(1)}" r="4" fill="${cfg.vein}" opacity="0.78"/>`);
+      }
+
+      labelsHtml.push(`<div class="ygg-branch-label" data-univ="${escapeHtml(name)}" style="left:${lx.toFixed(1)}px;top:${ly.toFixed(1)}px;--bc:${cfg.color};"><i class="ygg-lbl-dot"></i><span>${escapeHtml(cfg.label)}</span><small>${cnt}</small></div>`);
       ddItems.push(
         `<button type="button" class="ygg-dd-opt" role="option" data-univ="${escapeHtml(name)}" data-color="${cfg.color}">
           <span class="ygg-dd-opt-left"><i class="ygg-dd-opt-dot" style="background:${cfg.color};box-shadow:0 0 8px ${cfg.color};"></i><span>${escapeHtml(cfg.label)}</span></span>
@@ -299,22 +880,22 @@
         </button>`
       );
     });
+    svg.push(`<g class="ygg-label-links">${labelConnectors.join('')}</g>`);
 
+    yggTreeSvg.innerHTML = svg.join('');
+    yggLeavesLayer.innerHTML = leaves.join('');
     yggLabelsLayer.innerHTML = labelsHtml.join('');
     yggUniverseMenu.innerHTML = ddItems.join('');
   }
 
   function applyFiltersAndState() {
     const q = searchQuery.trim().toLowerCase();
-
     yggLeavesLayer.querySelectorAll('.ygg-leaf').forEach(leaf => {
       const id = parseInt(leaf.dataset.id, 10);
       const it = itemsById.get(id);
       if (!it) return;
       const u = universeById.get(id);
-      const w = watchedSet.has(id);
-      const wg = watchingSet.has(id);
-      const sk = skippedSet.has(id);
+      const w = watchedSet.has(id), wg = watchingSet.has(id), sk = skippedSet.has(id);
       leaf.classList.toggle('is-watched', w);
       leaf.classList.toggle('is-watching', wg);
       leaf.classList.toggle('is-skipped', sk);
@@ -327,16 +908,20 @@
       if (show && activeStatus === 'skipped' && !sk) show = false;
       if (show && activeStatus === 'remaining' && (w || sk)) show = false;
       if (show && q && !`${it.title} ${it.year} ${u} ${it.category} ${it.description || ''}`.toLowerCase().includes(q)) show = false;
-
       leaf.classList.toggle('is-dimmed', !show);
     });
 
     yggLabelsLayer.querySelectorAll('.ygg-branch-label').forEach(lbl => {
       lbl.classList.toggle('is-dimmed', activeUniverse !== 'all' && lbl.dataset.univ !== activeUniverse);
     });
-
+    yggTreeSvg.querySelectorAll('.ygg-label-link').forEach(ln => {
+      ln.setAttribute('stroke-opacity', (activeUniverse === 'all' || ln.dataset.univ === activeUniverse) ? '0.34' : '0.05');
+    });
     yggTreeSvg.querySelectorAll('.ygg-twig').forEach(tw => {
-      tw.setAttribute('stroke-opacity', (activeUniverse === 'all' || tw.dataset.univ === activeUniverse) ? '0.16' : '0.03');
+      tw.setAttribute('stroke-opacity', (activeUniverse === 'all' || tw.dataset.univ === activeUniverse) ? '0.46' : '0.05');
+    });
+    yggTreeSvg.querySelectorAll('.ygg-vein').forEach(v => {
+      v.setAttribute('opacity', (activeUniverse === 'all' || v.dataset.univ === activeUniverse) ? '0.82' : '0.16');
     });
   }
 
@@ -355,8 +940,7 @@
 
   function moveTooltip(e) {
     if (yggTooltip.hidden) return;
-    let x = e.clientX + 18;
-    let y = e.clientY + 14;
+    let x = e.clientX + 18, y = e.clientY + 14;
     if (x + 290 > window.innerWidth) x = e.clientX - 298;
     if (y + 116 > window.innerHeight) y = e.clientY - 120;
     yggTooltip.style.left = `${Math.max(12, x)}px`;
@@ -494,27 +1078,20 @@
       openModal(parseInt(leaf.dataset.id, 10));
     });
 
-    yggUniverseBtn.addEventListener('click', e => {
-      e.stopPropagation();
-      toggleUniverseDd();
-    });
+    yggUniverseBtn.addEventListener('click', e => { e.stopPropagation(); toggleUniverseDd(); });
     yggUniverseMenu.addEventListener('click', e => {
       const opt = e.target.closest('.ygg-dd-opt');
       if (!opt) return;
       activeUniverse = opt.dataset.univ;
       const color = opt.dataset.color || '#a3e635';
-      const label = opt.querySelector('.ygg-dd-opt-left span').textContent.trim();
-      const cnt = opt.querySelector('.ygg-dd-opt-count').textContent.trim();
-      yggUniverseLabel.textContent = `${label} (${cnt})`;
+      yggUniverseLabel.textContent = `${opt.querySelector('.ygg-dd-opt-left span').textContent.trim()} (${opt.querySelector('.ygg-dd-opt-count').textContent.trim()})`;
       yggUniverseDot.style.background = color;
       yggUniverseDot.style.boxShadow = `0 0 8px ${color}`;
       yggUniverseMenu.querySelectorAll('.ygg-dd-opt').forEach(b => b.classList.toggle('is-selected', b === opt));
       toggleUniverseDd(false);
       applyFiltersAndState();
     });
-    document.addEventListener('click', e => {
-      if (!yggUniverseDd.contains(e.target)) toggleUniverseDd(false);
-    });
+    document.addEventListener('click', e => { if (!yggUniverseDd.contains(e.target)) toggleUniverseDd(false); });
 
     document.getElementById('yggStatusFilters').addEventListener('click', e => {
       const btn = e.target.closest('.ygg-st-chip');
@@ -570,9 +1147,7 @@
 
     yggModalClose.addEventListener('click', closeModal);
     yggDetailModal.addEventListener('click', e => { if (e.target === yggDetailModal) closeModal(); });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { closeModal(); toggleUniverseDd(false); }
-    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); toggleUniverseDd(false); } });
     window.addEventListener('resize', fitTree, { passive: true });
   }
 
