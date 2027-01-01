@@ -17,9 +17,9 @@ The **Marvel Multiverse Roadmap** is engineered using pure Vanilla Web technolog
 │          ┌────────────────────────────────────┼──────┐ │
 │          ▼                                    ▼      │ │
 │   LocalStorage                        DOM Updates    │ │
-│   - Watched IDs                       - Sticky HUD   │ │
-│   - Skipped IDs                       - Focus/View   │ │
-│   - Star Ratings & View Mode          - Rating Modal │ │
+│   - Watched / Watching / Skipped      - Sticky HUD   │ │
+│   - Episode Progress & Roadmaps       - Focus/View   │ │
+│   - Star Ratings & View Mode          - Modals       │ │
 └───────────────────────────────────────────────┼────────┘
                                                 │ fetch()
                                                 ▼
@@ -59,8 +59,8 @@ The interface adapts seamlessly across all display form factors without layout d
 * **Desktop (> 1024px)**: Dual alternating timeline with central 600px gradient rail, 520px cards, and spacious ambient hero canvas.
 * **Tablets (681px - 1024px)**: Single rail layout with cards constrained to `max-width: 580px` to maintain cinematic aspect ratio.
 * **Mobile (≤ 680px)**: Header actions switch to symmetric touch-friendly rows, cards convert to vertical column banners with top-rounded media (`border-radius: var(--radius-lg) var(--radius-lg) 0 0`), and floating buttons integrate iOS safe-area insets (`env(safe-area-inset-bottom)`).
-* **Compact Mobile (≤ 480px)**: Timeline rail shifts inward to `20px` and node to `28px`, saving `20px+` of width; all three action buttons (**Mark watched**, **Skip**, **Trailer**) lock to equal widths and a uniform `33px` height.
-* **Ultra-Small Displays (≤ 360px)**: Timeline rail compacts to `15px`, and card action buttons wrap gracefully (full-width **Mark watched** top row, side-by-side **Skip** and **Trailer** bottom row).
+* **Compact Mobile (≤ 480px)**: Timeline rail shifts inward to `20px` and node to `28px`, saving `20px+` of width; action buttons (**Watched**, **Watching**, **Skip**, **Trailer**) align symmetrically at equal widths.
+* **Ultra-Small Displays (≤ 360px)**: Timeline rail compacts to `15px`, and card action buttons wrap gracefully into balanced 2x2 rows.
 
 ---
 
@@ -71,7 +71,7 @@ The application maintains a strict z-index stacking model to prevent card overla
 | Layer | CSS Class / Selector | `z-index` | Purpose |
 | :--- | :--- | :---: | :--- |
 | **Toast Notifications** | `.toast-container` | `1100` | Always on top of all modals and menus |
-| **Shared Dialog Overlays** | `.modal-overlay` (`#trailerModal`, `#ratingModal`) | `1000` | Fullscreen backdrop dialogs for trailers & 1-10 star rating |
+| **Shared Dialog Overlays** | `.modal-overlay` (`#trailerModal`, `#ratingModal`, `#episodeModal`, `#roadmapBuilderModal`) | `1000` | Fullscreen backdrop dialogs for trailers, star rating, episode tracking, and custom roadmaps |
 | **Online Presence Badge** | `.online-presence` | `100` | Fixed top-right live visitor indicator |
 | **Floating Navigation** | `.floating-fab` | `95` | Bottom-left & bottom-right jump FABs |
 | **Sticky HUD Rail** | `.sticky-hud-rail` | `90` | Floats cleanly above all scrolling cards |

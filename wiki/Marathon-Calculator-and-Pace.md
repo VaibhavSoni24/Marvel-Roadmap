@@ -51,11 +51,17 @@ $$\text{Completion Percentage} = \text{round}\left( \frac{|\text{Watched}_{\text
 
 ## 💾 LocalStorage Persistence & Migration
 
-Every toggle and rating is stored privately in your browser's local storage under:
+Every toggle, episode marker, custom roadmap, and rating is stored privately in your browser's local storage under:
 * `marvel_roadmap_watched_v1`: Set of watched title IDs.
+* `marvel_roadmap_watching_v1`: Set of currently watching title IDs (ratings remain locked while watching).
 * `marvel_roadmap_skipped_v1`: Set of skipped title IDs.
 * `marvel_roadmap_ratings_v1`: Map of personal star ratings (`{ [id]: rating }`).
+* `marvel_roadmap_episodes_v1`: Map of current episode numbers for multi-episode series marked as **Watching**.
+* `marvel_roadmap_custom_roadmaps_v1`: User-created custom roadmaps (managed via `#customRoadmapDropdown`, drag-and-drop reorder, and **Organize in Watch Order**).
+* `marvel_roadmap_view_mode_v1`: Preferred view density (`detailed` or `compact`).
 * `marvel_roadmap_migrated_v2_284`: The original one-time migration marker preserving legacy v1 IDs (`1-122`) in the expanded chronological catalogue. The key remains unchanged for returning users.
+
+All of these progress keys can be backed up or moved between browser origins via **Export Progress** and **Import Progress** in the footer, strictly client-side with no remote server storage.
 
 ### One-Click Reset
 If you want to start fresh or wipe test progress, click **Reset All Progress** in the website footer.

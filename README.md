@@ -78,7 +78,8 @@
   - Displays the available reference score for each title, or an anticipated label when no rating is available.
   - Sleek single-button trigger opening the shared **1-10 Star Rating Modal** featuring title poster preview, progressive golden star fills, live rating tier labels (`Good Watch`, `Must-Watch`, `Masterpiece`), keyboard navigation, and instant local persistence.
 - **💾 100% LocalStorage Persistence**:
-  - Tracks **Mark as Watched**, **Skip**, **Personal Ratings**, and preferred **View Density** (`Detailed` vs `Compact Grid`) directly on your device.
+  - Tracks **Watched**, **Watching** (with per-episode progress for multi-episode series inside a custom-scrolled `#episodeModal`), **Skip**, **Personal Ratings** (disabled while watching/unwatched), **Custom Roadmaps** (centered `+ Create Roadmap` button with custom dropdown menu, drag-and-drop reorder, custom builder filter dropdowns, and one-click **Organize in Watch Order**), and preferred **View Density** (`Detailed` vs `Compact Grid`) directly on your device.
+  - Complete **Export Progress** and **Import Progress** JSON backups serialize and restore every local state key (`watched`, `watching`, `skipped`, `ratings`, `episodes`, and `customRoadmaps`) strictly inside browser `localStorage`.
   - One-click **Reset All Progress** in footer.
 - **👥 Real-Time Online Presence Pulse**:
   - Dynamic live counter (`● 1 online`) powered by a lightweight Vercel Serverless heartbeat endpoint (`/api/presence`) reflecting active concurrent browser sessions on the instance.
@@ -113,7 +114,7 @@ Watch progress and ratings use browser `localStorage`, which is isolated by webs
 > To move your existing progress once:
 > 1. Open the old Vercel address and choose **Export Progress** in the footer. Keep the downloaded JSON backup private.
 > 2. Open `https://marvelroadmap.gravitontva.dev/`, choose **Import Progress**, and select that backup. Import replaces progress already saved on the custom domain after confirmation.
-> 3. Confirm watched, skipped, and rated titles are present before setting up a redirect from the old address.
+> 3. Confirm watched, watching, episode progress, skipped, rated titles, and custom roadmaps are present before setting up a redirect from the old address.
 
 A redirect does not merge storage. After migration, configure it in Vercel under **Project Settings > Domains**: edit the old Vercel hostname and set **Redirect to** to `marvelroadmap.gravitontva.dev`. A standard redirect cannot test whether its destination is healthy or automatically fall back, and both hostnames currently use the same Vercel deployment. Ongoing synchronization between different origins would require a shared backend or account system.
 
